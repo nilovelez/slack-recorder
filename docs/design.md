@@ -93,7 +93,7 @@ Status: done manually in December 2026, see [phase-0-recon.md](phase-0-recon.md)
 
 ## Open questions
 
-- ~~What stable attributes does the huddle DOM offer today to identify participants, who is speaking and the shared screen?~~ Answered in [phase-0-recon.md](phase-0-recon.md), except who is sharing.
+- ~~What stable attributes does the huddle DOM offer today to identify participants, who is speaking and the shared screen?~~ Answered in [phase-0-recon.md](phase-0-recon.md); who is sharing comes from React props, not from DOM attributes.
 - Can the UI be made to keep the presenter's video at good resolution while the screen is shared?
 - Final format: WebM directly, or MP4 conversion in the browser?
 - Where and how will the meetup recordings be published?

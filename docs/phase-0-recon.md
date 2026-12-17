@@ -68,7 +68,37 @@ Each participant is a tile in the grid:
 - **It arrived at 1920×1080 at about 15 fps while displayed at 519×292**: Slack sends the screen share at full resolution regardless of the window size.
 - Camera tiles keep their own videos while the screen is shared.
 - Related elements: `[data-qa="huddles-drawing-canvas"]` (drawing over the shared screen), `[data-qa="huddle_toolbar_screenshare_button"]`.
-- **Who is sharing is not exposed in the DOM**: the container only has `aria-label="Ver más grande"` and no tile is marked. First version: put the active speaker in the corner. To investigate: React props, or Slack's own notices.
+- **Who is sharing is not exposed in the DOM attributes**: the container only has `aria-label="Ver más grande"` and no tile is marked.
+
+### Who is sharing (React props)
+
+The screen share `<video>`'s React fiber (`__reactFiber$<random>` expando on the element) leads, a few levels up, to a `VideoElement` component whose props include:
+
+- `isRemoteScreenshare: true`
+- `peerId` / `id`: the sharer's per-session peer UUID
+- `peer`: `{ id, userId, isMicrophoneEnabled, isCameraEnabled, isScreenshareEnabled, isDrawEnabled, contentShareSource, joinIndex, tileIds, ... }`, with `userId` the sharer's Slack user ID and `contentShareSource` such as `desktop:screen`.
+
+An ancestor also carries `contentViewType: "screenshare"`. The `peerId` matches the sharer's tile attribute `data-huddle-tile-peer-id`, so the sharer's camera tile can be found from the DOM once the peer ID is known:
+
+```js
+const fiberOf = el => el[Object.keys(el).find(k => k.startsWith('__reactFiber$'))];
+function findProp(el, key, maxDepth = 30) {
+  for (let f = fiberOf(el), i = 0; f && i < maxDepth; f = f.return, i++) {
+    const p = f.memoizedProps;
+    if (p && typeof p === 'object' && p[key]) return p[key];
+  }
+  return null;
+}
+const shareVideo = doc.querySelector('[data-qa="huddle_screenshare_zoom_viewer"] video');
+const sharer = findProp(shareVideo, 'peer'); // sharer.userId, sharer.id
+const sharerTile = doc.querySelector(`[data-huddle-tile-peer-id="${sharer.id}"]`);
+```
+
+Caveats:
+
+- The React expandos are JavaScript properties, which are **not visible from a content script's isolated world**. Reading them needs a script running in the page's `MAIN` world (`"world": "MAIN"` in the manifest), which then passes the result to the isolated script (for example through a `data-*` attribute or a `CustomEvent`).
+- Fiber structure and prop names are Slack internals and more fragile than `data-qa`. Fallback when they cannot be read: put the active speaker in the corner.
+- The tile wrappers' own fibers do not carry `peer` within a few levels; only the video components were checked.
 
 ## Active speaker
 
@@ -101,6 +131,6 @@ Drawing a tile's `<video>` (from the child window) onto a `<canvas>` created in 
 | Who is speaking? | Class `p-huddle_peer_tile__active_speaker` |
 | Canvas readable? | Yes |
 | Audio? | One mixed stream, `<audio data-qa="p-huddle_audio">` in the main tab |
-| Who is sharing? | **Open**: not in the DOM |
+| Who is sharing? | Not in DOM attributes; React props of the share `<video>` give `peer.userId` and `peerId` (= tile `data-huddle-tile-peer-id`). Needs a `MAIN` world script |
 | Content script injection into the child window | **Open**: to be verified in Phase 1 |
 | Behavior with the huddle window minimized or hidden | **Open** |
