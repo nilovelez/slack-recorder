@@ -40,6 +40,6 @@ DM huddle, screen share then camera, a pause in the middle, stopped from the bar
 
 - ffprobe: H.264 1920×1080 and AAC stereo 48 kHz; 43.36 s video, 43.24 s audio; 1266 frames, 29.2 fps on average; 4.0 Mb/s overall. VLC reads it as a regular MP4.
 - **Pause:** the only gap in the video timestamps is 0.16 s at 34.7 s, so the paused time is cut out, as intended.
-- **Audio:** about −20 to −25 dB mean while people spoke. Stretches of digital silence (−90 dB) are Slack sending nothing while nobody speaks, not the pause: the video kept changing over them.
+- **Audio:** about −20 to −25 dB mean while people spoke. Stretches of digital silence (−90 dB), most likely Slack sending nothing while nobody speaks; they are not the pause, since the video kept changing over them.
 - Reported by the user: screen share quality very good; the speaker's camera somewhat softer (Slack sends it at 960×540) but more than acceptable, above all as the small corner picture.
-- **Problem:** a green frame around the shared screen. See below.
+- **Problem:** a thin green frame around the shared screen, a few pixels wide on all four edges. The compositor draws nothing green in the screen share shot (green is only the speaker highlight in the grid), so it comes in the screen share video itself: most likely the sharing indicator that the presenter's app draws around the shared screen, which gets captured too. Not fixed yet.
