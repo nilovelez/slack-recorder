@@ -85,7 +85,10 @@ SR.createRecorder = async ({ canvas, audioTrack, fps = 30, title = 'huddle' }) =
   const stream = new MediaStream([videoTrack, audioTrack]);
   const recorder = new MediaRecorder(stream, {
     mimeType: format.type,
-    videoBitsPerSecond: 4_000_000,
+    // 3 Mb/s target: Chrome's encoder overshoots by about a quarter on moving
+    // content (5 Mb/s measured with a 4 Mb/s target), and 5 Mb/s is the usual
+    // ceiling for uploads such as WordPress.tv. About 1 GB for a 40-minute talk.
+    videoBitsPerSecond: 3_000_000,
     audioBitsPerSecond: 128_000,
   });
 

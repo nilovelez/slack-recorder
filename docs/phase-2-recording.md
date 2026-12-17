@@ -28,7 +28,7 @@ Checked from the main tab's JavaScript on the live huddle window, Chrome 159 on 
 | File | Role |
 |---|---|
 | `content/audio.js` | Web Audio mix in the huddle window: the attendees' `MediaStream` from the main tab's `<audio>` (through `window.opener`, re-checked every 2 s in case Slack replaces it) plus the recording person's microphone (`getUserMedia` with echo cancellation), whose gain drops to 0 while they are muted in Slack |
-| `content/recorder.js` | `MediaRecorder` on the canvas (`captureStream(30)`) plus the mixed audio track, MP4 H.264 + AAC at 4 Mbps video / 128 kbps audio, 1 s chunks. A blob worker writes them to OPFS (`slack-recorder/`) with `createSyncAccessHandle()`, which writes in place; `createWritable()` only commits on close, so a closed window would lose everything. On stop, the file is clicked as `<a download>` into the downloads folder. Files older than a day are removed from OPFS when a new recording starts |
+| `content/recorder.js` | `MediaRecorder` on the canvas (`captureStream(30)`) plus the mixed audio track, MP4 H.264 + AAC at 3 Mb/s video (target; see below) / 128 kb/s audio, 1 s chunks. A blob worker writes them to OPFS (`slack-recorder/`) with `createSyncAccessHandle()`, which writes in place; `createWritable()` only commits on close, so a closed window would lose everything. On stop, the file is clicked as `<a download>` into the downloads folder. Files older than a day are removed from OPFS when a new recording starts |
 | `content/controls.js` | Floating bar at the top of the huddle window: Record, Pause/Resume, Stop, elapsed time and size, Preview. While recording, closing the huddle window asks for confirmation |
 | `content/preview.js` | The preview popup, now opened from the bar |
 
@@ -66,7 +66,7 @@ DM huddle, screen share then camera, a pause in the middle, stopped from the bar
 - ffprobe: H.264 High 4.0 1920×1080 and AAC LC stereo 48 kHz; video 1854.04 s, audio 1853.97 s; 53 335 frames, **28.8 fps** on average with the huddle window hidden; no gap over 0.2 s in the video timestamps; a keyframe every ~3.5 s.
 - The display of the test machine turned off for about six minutes (the system itself did not sleep, the remote desktop app prevents it). Nothing shows in the recording.
 - Memory stayed flat: Chrome's total resident memory barely moved (2.25 → 2.36 GB), since chunks go to OPFS.
-- **Size depends on the content:** about 0.6 MB a minute (0.1 Mb/s) while nothing moved, and about 37 MB a minute (5 Mb/s, above the 4 Mb/s target) from minute 17 on, with moving content on the shared screen. Worst case around 2.2 GB an hour.
+- **Size depends on the content:** about 0.6 MB a minute (0.1 Mb/s) while nothing moved, and about 37 MB a minute (5 Mb/s, above the 4 Mb/s target) from minute 17 on, with moving content on the shared screen. Worst case around 2.2 GB an hour. **Changed afterwards to a 3 Mb/s target**, so the overshoot stays under 5 Mb/s, the usual ceiling for uploads such as WordPress.tv: about 1 GB for a 40-minute talk. Resolution stays at 1080p for now; 720p is an option for later.
 - **The main tab in the background could not be tested:** even with another tab in front, the Slack tab reported `visible`, most likely because the browser automation keeps the tab it controls active. To test by hand, without the automation attached.
 
 ### Stale screen share in a hidden window (fixed)
@@ -80,5 +80,6 @@ Fix: a `<video>` (screen share or camera) only counts if its stream has a video 
 The presenter clapped three times twice early on and three times at the end, after stopping the share.
 
 - Early claps: the audio shows three sharp peaks at 737.3, 738.3–738.5 and 739.8–740.0 s. In the corner camera (camera at about 15 fps, so each frame is repeated), the hands meet at about 738.6–738.9 and 739.3–739.5 s, which would put the audio **about 0.3–0.4 s behind the video**. Rough: motion blur and the low camera frame rate make the contact frames hard to pin down.
-- End claps: barely audible in the recording (a few weak peaks around 1836 s), most likely removed by Slack's noise suppression, which treats claps as noise. Not usable for sync.
-- A likely cause, if confirmed: the attendees' audio is one mixed stream played through Slack's jitter buffer, with no lip sync to the camera videos, which the compositor draws as soon as they decode. To compare with what the presenter saw.
+- End claps: barely audible in the recording (a few weak peaks around 1836 s). The presenter clapped behind a Shure SM58, whose cardioid pattern rejects sound from behind, and Slack's noise suppression removed what was left. Not usable for sync.
+- A likely cause, if confirmed: the attendees' audio is one mixed stream played through Slack's jitter buffer, with no lip sync to the camera videos, which the compositor draws as soon as they decode.
+- The presenter judged sound and picture quality more than acceptable for meetup recordings. The sync measure is left in the [backlog](backlog.md) for a cleaner test.
