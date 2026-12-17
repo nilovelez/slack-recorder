@@ -1,6 +1,14 @@
 # Extension
 
-Diagnostic build for now: a content script that reports, in the console and as `data-sr-*` attributes on `<html>`, every Slack document it is injected into, including the huddle child window.
+Work in progress (Phase 1). In the huddle window, the content scripts track the huddle state (participants, cameras, active speaker, screen share) and, in diagnostic mode, log every change to the console and mirror it on `<html data-sr-state>`.
+
+## Content scripts
+
+- `content/selectors.js`: every Slack selector, in one place.
+- `content/huddle-state.js`: huddle state tracker; it activates only in the huddle window and observes its whole document.
+- `content/main.js`: entry point.
+
+The huddle window must be in its expanded view: the compact view has no participant tiles.
 
 ## Load it
 

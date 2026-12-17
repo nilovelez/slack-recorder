@@ -68,6 +68,37 @@ Conditions observed:
 
 Closing the huddle window does not leave the huddle: Slack moves it to a bar at the bottom of the main tab, with 40×40 px tiles. Only the active speaker's tile had a `<video>` there (still receiving 960×540), so a recording needs the huddle window open.
 
+## Huddle window views (found in Phase 1)
+
+The huddle window has two view modes, switched with the title bar button "Cambiar vista":
+
+| Mode | What is rendered |
+|---|---|
+| Expanded | Participant grid with tiles (`huddle_peer_tile_userId_*`); screen share as a large view or as a grid tile |
+| Compact ("miniplayer") | No tiles: `.p-huddle_compact_av_pane` with `.p-presented_items_pane`, the screen share and a small floating camera (`.p-presented_items_pane__video`, 90×90) with no user ID |
+
+A new huddle window opened in compact mode in a two-person DM huddle with a screen share. **Only the expanded view gives per-participant data**, so recording needs it. The extension tells them apart by whether there are participant tiles.
+
+- The title bar icons are not a reliable sign of the mode: `[data-qa="window-expand"]` is used both by "Cambiar vista" (in compact mode) and by the "Pantalla completa" button.
+- The grid is not always inside `[data-qa="huddle_window_content_container"]`; in one expanded layout it sat outside it, next to a `.p-huddle_compact_av_pane`. Observers must cover the whole huddle window document.
+
+The screen share `<video>` sits in a different place in each view, still at 1920×1080:
+
+| View | Container | `<video>` class |
+|---|---|---|
+| Expanded, screen share focused | `[data-qa="huddle_screenshare_zoom_viewer"]` | `p-huddles_screenshare_zoom_viewer--drawable` |
+| Expanded, grid | `[data-qa="huddle_screenshare_tile"]` inside the grid, a tile like the participants' | `p-huddle_screenshare_tile__video` |
+| Compact | `.p-presented_items_pane__slider_content` | `p-presented_items_pane__screenshare` |
+
+The common factor is the word `screenshare` in the video's class, so the extension uses `video[class*="screenshare"]`.
+
+**In the expanded grid, who is sharing is in the DOM.** The screen share tile is a `<button data-qa="huddle_screenshare_tile">` with:
+
+- `id="huddle-grid-gridcell-<peerId>"`, where `<peerId>` is the sharer's peer ID, the same as the `data-huddle-tile-peer-id` of their participant tile (whose own `id` is `huddle-grid-gridcell-<peerId>_<userId>`);
+- `aria-label="Ver la pantalla de <Name>"` (localized) and visible text "<Name> Compartir pantalla".
+
+With the screen share focused (zoom viewer) there is no such tile, and the sharer only comes from React props (see below).
+
 ## Participants
 
 Each participant is a tile in the grid:
