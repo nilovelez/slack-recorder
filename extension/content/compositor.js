@@ -51,12 +51,66 @@ SR.createCompositor = ({
     ctx.drawImage(video, sx, sy, sw, sh, x, y, w, h);
   }
 
-  // Fits the whole video inside the rect, letterboxed.
-  function drawContain(video, x, y, w, h) {
+  // Fits the whole video inside the rect, letterboxed. With `edge`, that many
+  // source pixels on each side are covered in black instead of drawn; the rest
+  // keeps the same scale, so a video the size of the canvas stays pixel for
+  // pixel.
+  function drawContain(video, x, y, w, h, edge = 0) {
     const scale = Math.min(w / video.videoWidth, h / video.videoHeight);
     const dw = video.videoWidth * scale;
     const dh = video.videoHeight * scale;
-    ctx.drawImage(video, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    const dx = x + (w - dw) / 2;
+    const dy = y + (h - dh) / 2;
+    if (!edge) {
+      ctx.drawImage(video, dx, dy, dw, dh);
+      return;
+    }
+    ctx.fillStyle = '#000';
+    ctx.fillRect(dx, dy, dw, dh);
+    const e = edge * scale;
+    ctx.drawImage(
+      video,
+      edge, edge, video.videoWidth - edge * 2, video.videoHeight - edge * 2,
+      dx + e, dy + e, dw - e * 2, dh - e * 2
+    );
+  }
+
+  // Sharing indicator frame ---------------------------------------------------
+
+  // The Slack desktop app on Windows draws a 3 px #00F533 frame around a shared
+  // screen, and the screen capture sends it along (5 px with H.264 chroma
+  // bleeding). It is looked for every couple of seconds on a few edge pixels,
+  // and covered only when it is there.
+  const SHARING_FRAME_PX = 5;
+  const SHARING_FRAME_CHECK_MS = 2000;
+  const probe = document.createElement('canvas');
+  probe.width = 1;
+  probe.height = 1;
+  const probeCtx = probe.getContext('2d', { willReadFrequently: true });
+  let sharingFrame = { video: null, checkedAt: 0, found: false };
+
+  function hasSharingFrame(video) {
+    const now = performance.now();
+    if (sharingFrame.video === video && now - sharingFrame.checkedAt < SHARING_FRAME_CHECK_MS) {
+      return sharingFrame.found;
+    }
+    const W = video.videoWidth;
+    const H = video.videoHeight;
+    const points = [];
+    for (const f of [0.2, 0.4, 0.6, 0.8]) {
+      const px = Math.round(W * f);
+      const py = Math.round(H * f);
+      points.push([px, 1], [px, H - 2], [1, py], [W - 2, py]);
+    }
+    let green = 0;
+    for (const [px, py] of points) {
+      probeCtx.drawImage(video, px, py, 1, 1, 0, 0, 1, 1);
+      const [r, g, b] = probeCtx.getImageData(0, 0, 1, 1).data;
+      if (g > 170 && r < 90 && b < 120) green += 1;
+    }
+    // All four edges, allowing a couple of misses from compression.
+    sharingFrame = { video, checkedAt: now, found: green >= points.length - 2 };
+    return sharingFrame.found;
   }
 
   function initials(name) {
@@ -147,7 +201,9 @@ SR.createCompositor = ({
 
   function drawScreenshare(state, shot) {
     const video = huddle.screenshareVideo();
-    if (usable(video)) drawContain(video, 0, 0, width, height);
+    if (usable(video)) {
+      drawContain(video, 0, 0, width, height, hasSharingFrame(video) ? SHARING_FRAME_PX : 0);
+    }
     if (!shot.pipUserId) return;
     // Looked up by user ID, not through the participants: in the compact view
     // there are none, only a floating camera tagged by react-peers.js.
