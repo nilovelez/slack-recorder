@@ -55,6 +55,7 @@ globalThis.SR = globalThis.SR || {};
       SR.compositor.onPerf((p) => {
         document.documentElement.dataset.srPerf = JSON.stringify({
           ...p,
+          frozenFrames: SR.compositor.frozenFrames,
           visibility: document.visibilityState,
         });
       });

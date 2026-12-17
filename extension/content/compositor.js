@@ -5,7 +5,13 @@
 // its videos keep receiving frames.
 globalThis.SR = globalThis.SR || {};
 
-SR.createCompositor = ({ width = 1920, height = 1080, fps = 30, transitionMs = 400 } = {}) => {
+SR.createCompositor = ({
+  width = 1920,
+  height = 1080,
+  fps = 30,
+  transitionMs = 400,
+  holdEmptyMs = 1000,
+} = {}) => {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -23,6 +29,8 @@ SR.createCompositor = ({ width = 1920, height = 1080, fps = 30, transitionMs = 4
   let current = null;
   let previous = null;
   let transitionStart = 0;
+  let lastContentAt = 0;
+  let frozenFrames = 0;
   let clock = null;
   let clockKind = null;
   const listeners = new Set();
@@ -165,6 +173,15 @@ SR.createCompositor = ({ width = 1920, height = 1080, fps = 30, transitionMs = 4
   function frame() {
     const now = performance.now();
     const state = huddle.get();
+    // When Slack re-renders the huddle view (for example when a screen share
+    // stops) the participant tiles disappear for an instant. Hold the last
+    // frame instead of fading through an empty shot, unless it lasts.
+    if (state && state.hasTiles) {
+      lastContentAt = now;
+    } else if (lastContentAt && now - lastContentAt < holdEmptyMs) {
+      frozenFrames += 1;
+      return;
+    }
     const shot = director.update(state, now);
     if (!current || shot.key !== current.key) {
       previous = current;
@@ -262,6 +279,10 @@ SR.createCompositor = ({ width = 1920, height = 1080, fps = 30, transitionMs = 4
     },
     get shot() {
       return current;
+    },
+    // Frames held because the huddle view was empty for an instant.
+    get frozenFrames() {
+      return frozenFrames;
     },
     // fn(shot) is called on every shot change.
     onShot(fn) {
