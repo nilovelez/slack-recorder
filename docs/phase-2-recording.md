@@ -76,7 +76,7 @@ After the presenter stopped sharing, the last minute of the recording stayed on 
 
 Fix: a `<video>` (screen share or camera) only counts if its stream has a video track whose `readyState` is `live`, and the state is re-read every second as well, since a track can end without any DOM change. Checked on the stale element (rejected) and the live camera (kept), and then live: a share stopped with the huddle window minimized left the same empty `<video>` (0×0, no tracks) in the DOM, and the shot went from `screenshare` to `grid` within a couple of seconds.
 
-### Screen shares and cameras that start while the huddle window is hidden (open)
+### Screen shares and cameras that start while the huddle window is hidden
 
 With the huddle window minimized, a new screen share is **not rendered**: Slack reported the share, but the window kept only the empty `<video>` left by the previous one (0×0, no tracks), so there was nothing to record. As soon as the window was restored, the share appeared (1920×1080, live track) and the shot switched to it.
 
@@ -93,7 +93,11 @@ Tested further the same day, logging every second from the main tab whether the 
 | ~20:38 | camera on again, still covered | **not rendered** |
 | 20:38:26 | window uncovered | screen share and camera live at once |
 
-**While the huddle window is not visible on screen, covered or minimized, Slack renders nothing that starts afterwards**, neither screen shares nor cameras. What was already playing keeps coming. Not tested yet: a window that is only partly covered, which Chrome should still report as visible.
+**While the huddle window is not visible on screen, covered or minimized, Slack renders nothing that starts afterwards**, neither screen shares nor cameras. What was already playing keeps coming.
+
+**A sliver is enough.** With another window covering all but a vertical strip of about 10–15 px on the left of the huddle window, Chrome kept reporting it `visible`, and a new screen share (20:42:42 and 20:42:58) and a camera turned back on (20:42:50) were rendered at once. Chrome only reports a window hidden when none of it shows: minimized, fully covered, or on another desktop.
+
+Decision for the first version: tell the person recording to keep the huddle window visible, even if small or mostly covered, and not to minimize it. Decided on 2026-12-17.
 
 ### Shared desktop audio
 
