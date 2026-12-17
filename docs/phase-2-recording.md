@@ -74,7 +74,7 @@ DM huddle, screen share then camera, a pause in the middle, stopped from the bar
 
 After the presenter stopped sharing, the last minute of the recording stayed on the screen share shot: an empty background with the camera in the corner, instead of the grid or the speaker. With the huddle window minimized, Slack had left the screen share `<video>` in the DOM, still with its `MediaStream` but with no video track (0×0). The tracker only checked that the element existed.
 
-Fix: a `<video>` (screen share or camera) only counts if its stream has a video track whose `readyState` is `live`, and the state is re-read every second as well, since a track can end without any DOM change. Checked on the stale element (rejected) and the live camera (kept); still to test live by stopping a share with the window minimized.
+Fix: a `<video>` (screen share or camera) only counts if its stream has a video track whose `readyState` is `live`, and the state is re-read every second as well, since a track can end without any DOM change. Checked on the stale element (rejected) and the live camera (kept), and then live: a share stopped with the huddle window minimized left the same empty `<video>` (0×0, no tracks) in the DOM, and the shot went from `screenshare` to `grid` within a couple of seconds.
 
 ### Audio and video sync
 
