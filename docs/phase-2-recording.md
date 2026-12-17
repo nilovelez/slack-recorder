@@ -76,11 +76,24 @@ After the presenter stopped sharing, the last minute of the recording stayed on 
 
 Fix: a `<video>` (screen share or camera) only counts if its stream has a video track whose `readyState` is `live`, and the state is re-read every second as well, since a track can end without any DOM change. Checked on the stale element (rejected) and the live camera (kept), and then live: a share stopped with the huddle window minimized left the same empty `<video>` (0×0, no tracks) in the DOM, and the shot went from `screenshare` to `grid` within a couple of seconds.
 
-### A screen share that starts while the huddle window is minimized (open)
+### Screen shares and cameras that start while the huddle window is hidden (open)
 
 With the huddle window minimized, a new screen share is **not rendered**: Slack reported the share, but the window kept only the empty `<video>` left by the previous one (0×0, no tracks), so there was nothing to record. As soon as the window was restored, the share appeared (1920×1080, live track) and the shot switched to it.
 
-So minimizing the huddle window is only safe while nothing new starts. Cameras that were already on kept their frames in the long test; whether a camera turned on while minimized behaves like the screen share, and whether a window that is only covered (also `hidden`) behaves like a minimized one, is still to test.
+Tested further the same day, logging every second from the main tab whether the huddle window was visible and whether the screen share and the camera had a live track:
+
+| Time (UTC) | Action | Result |
+|---|---|---|
+| 20:35:50 | camera off, window minimized | camera `<video>` empty |
+| ~20:36 | camera on again, still minimized | **not rendered** |
+| 20:36:06 | window restored | camera live at once |
+| 20:37:57 | window covered by another window (not minimized) | `hidden` |
+| ~20:38 | screen share started, window covered | **not rendered** |
+| 20:38:13 | camera off, window covered | camera `<video>` empty |
+| ~20:38 | camera on again, still covered | **not rendered** |
+| 20:38:26 | window uncovered | screen share and camera live at once |
+
+**While the huddle window is not visible on screen, covered or minimized, Slack renders nothing that starts afterwards**, neither screen shares nor cameras. What was already playing keeps coming. Not tested yet: a window that is only partly covered, which Chrome should still report as visible.
 
 ### Shared desktop audio
 
