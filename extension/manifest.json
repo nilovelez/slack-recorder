@@ -1,15 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Slack Huddle Recorder",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Composes Slack huddles (grid, active speaker, screen share) into a single video.",
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
   "content_scripts": [
     {
       "matches": ["https://app.slack.com/*"],
       "js": [
         "content/selectors.js",
         "content/huddle-state.js",
-        "content/main.js"
+        "content/main.js",
+        "content/dev-reload.js"
       ],
       "run_at": "document_start",
       "all_frames": true,

@@ -7,6 +7,7 @@ Work in progress (Phase 1). In the huddle window, the content scripts track the 
 - `content/selectors.js`: every Slack selector, in one place.
 - `content/huddle-state.js`: huddle state tracker; it activates only in the huddle window and observes its whole document.
 - `content/main.js`: entry point.
+- `content/dev-reload.js` + `background/service-worker.js`: development reload hook. In diagnostic mode, setting `data-sr-dev-reload` on `<html>` reloads the extension from disk; for example, from the main tab, `huddleWindow.document.documentElement.dataset.srDevReload = Date.now()`. It is an attribute, not a message, because Slack's `document.open()` on the huddle window erases event listeners. Remove before distributing. It only works in documents that got the content scripts: a Slack tab opened before the extension was loaded did not, the huddle window opened afterwards does. Requests and errors are marked on `<html data-sr-reload-requested>` and `data-sr-reload-error`. The loaded version is on `<html data-sr-version>`.
 - `content/sharer.js` (MAIN world): reads who is sharing the screen from React props and writes it as `data-sr-sharer-*` attributes on the screen share `<video>`.
 
 The huddle window must be in its expanded view: the compact view has no participant tiles.

@@ -20,6 +20,10 @@ globalThis.SR = globalThis.SR || {};
     };
   }
 
+  if (SR.debug && document.documentElement) {
+    document.documentElement.dataset.srVersion = chrome.runtime.getManifest().version;
+  }
+
   SR.huddleState.subscribe((state) => {
     if (!SR.debug) return;
     const summary = summarize(state);
