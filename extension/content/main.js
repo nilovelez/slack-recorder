@@ -32,5 +32,27 @@ globalThis.SR = globalThis.SR || {};
     if (root) root.dataset.srState = JSON.stringify(summary);
   });
 
+  // Start composing the first time the huddle view shows participant tiles.
+  // For now this happens on its own; Phase 2 puts it behind the record button.
+  const stopWaiting = SR.huddleState.subscribe((state) => {
+    if (!state || !state.hasTiles || SR.compositor) return;
+    stopWaiting();
+    SR.compositor = SR.createCompositor();
+    SR.compositor.onShot((shot) => {
+      if (!SR.debug) return;
+      console.info(PREFIX, 'shot', shot.key);
+      document.documentElement.dataset.srShot = shot.key;
+    });
+    SR.compositor.start();
+    if (SR.debug) {
+      // Expose the canvas (hidden) so it can be inspected from outside.
+      const canvas = SR.compositor.canvas;
+      canvas.id = 'sr-compositor-canvas';
+      canvas.style.display = 'none';
+      document.body.appendChild(canvas);
+      document.documentElement.dataset.srClock = SR.compositor.clockKind;
+    }
+  });
+
   SR.huddleState.start();
 })();

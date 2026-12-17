@@ -102,5 +102,13 @@ SR.huddleState = (() => {
       listeners.add(fn);
       return () => listeners.delete(fn);
     },
+    // Live lookups for drawing: Slack can swap <video> elements without any
+    // change in the state signature, so the compositor asks the DOM every frame.
+    videoFor(userId) {
+      return document.querySelector(`[data-qa="${S.tileUserIdPrefix}${userId}"] ${S.tileVideo}`);
+    },
+    screenshareVideo() {
+      return document.querySelector(S.screenshareVideo);
+    },
   };
 })();

@@ -1,0 +1,49 @@
+# Phase 1: live composition
+
+Started on 2026-12-17. Phase 0 findings are in [phase-0-recon.md](phase-0-recon.md).
+
+## Architecture
+
+Everything runs in the **huddle window** (the `about:blank` child window that shows the cameras and the screen share), where the extension's content scripts are injected:
+
+| File | World | Role |
+|---|---|---|
+| `content/selectors.js` | isolated | Every Slack selector |
+| `content/huddle-state.js` | isolated | Huddle state from the DOM: participants, cameras, active speaker, screen share and sharer |
+| `content/sharer.js` | MAIN | Who is sharing, from React props, written as `data-sr-sharer-*` on the screen share `<video>` |
+| `content/layout.js` | isolated | The director: which shot to show |
+| `content/compositor.js` | isolated | Draws the shots on a 1920×1080 canvas, clocked from a worker |
+| `content/main.js` | isolated | Wiring and diagnostic mode |
+| `content/dev-reload.js` + `background/service-worker.js` | isolated / worker | Development reload hook |
+
+The audio lives in the main tab; it is Phase 2.
+
+## The director
+
+- **Screen share active:** the shared screen, fitted (letterboxed) to the frame, with a picture-in-picture camera in the bottom-right corner (20 % of the width): the sharer's camera, or if it is off the current speaker's, or none.
+- **Speaker:** a participant becomes the speaker after speaking for **1.5 s** in a row, and stays until someone else qualifies or **5 s** of silence. Their camera fills the frame; without a camera, a card with their initials.
+- **Grid:** everyone, in 16:9 cells, centered, with names; the person speaking gets a green border.
+- **Shot changes** cross-fade over 400 ms.
+
+Tested in Node with a simulated sequence of states (interjections shorter than the hold, silence back to grid, screen share by someone with and without a camera), and in a live huddle.
+
+## Clock
+
+The compositor draws on ticks from a worker created from a blob URL (`setInterval` at 33 ms inside the worker). Slack's CSP allows `blob:` scripts, and it works in the huddle window (`data-sr-clock="worker"`). If the worker cannot be created, it falls back to page timers.
+
+The compositor reads the DOM every frame for the `<video>` elements (`huddleState.videoFor()` / `screenshareVideo()`) instead of keeping references, since Slack can swap them.
+
+## Diagnostic mode
+
+With `SR.debug` on (the default for now), the huddle window's `<html>` carries:
+
+- `data-sr-version`: loaded extension version;
+- `data-sr-state`: huddle state summary;
+- `data-sr-shot`: current shot (`grid`, `speaker:<userId>`, `screenshare:<pipUserId>`);
+- `data-sr-clock`: clock in use.
+
+The canvas is attached hidden as `#sr-compositor-canvas`, so it can be read from the main tab with `toDataURL()`.
+
+## Live test log
+
+- 2026-12-17, DM huddle, two participants, one camera, screen share by the participant with the camera: shot `screenshare:<sharer>`, screen share full frame and the sharer's camera in the corner, worker clock.

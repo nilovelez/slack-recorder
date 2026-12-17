@@ -1,0 +1,246 @@
+// Composes the huddle on a canvas, following the director's shots.
+//
+// It is clocked from a worker: the huddle window's requestAnimationFrame stops
+// when the window is covered or minimized (see docs/phase-0-recon.md), while
+// its videos keep receiving frames.
+globalThis.SR = globalThis.SR || {};
+
+SR.createCompositor = ({ width = 1920, height = 1080, fps = 30, transitionMs = 400 } = {}) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const director = SR.createDirector();
+  const huddle = SR.huddleState;
+
+  const BACKGROUND = '#121212';
+  const CARD = '#2b2b2b';
+  const TEXT = '#ffffff';
+  const SPEAKING = '#2bac76';
+  const GAP = 16;
+  const MARGIN = 32;
+
+  let current = null;
+  let previous = null;
+  let transitionStart = 0;
+  let clock = null;
+  let clockKind = null;
+  const listeners = new Set();
+
+  // Drawing helpers ---------------------------------------------------------
+
+  function usable(video) {
+    return Boolean(video && video.readyState >= 2 && video.videoWidth > 0);
+  }
+
+  // Fills the rect with the video, cropping what does not fit.
+  function drawCover(video, x, y, w, h) {
+    const scale = Math.max(w / video.videoWidth, h / video.videoHeight);
+    const sw = w / scale;
+    const sh = h / scale;
+    const sx = (video.videoWidth - sw) / 2;
+    const sy = (video.videoHeight - sh) / 2;
+    ctx.drawImage(video, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  // Fits the whole video inside the rect, letterboxed.
+  function drawContain(video, x, y, w, h) {
+    const scale = Math.min(w / video.videoWidth, h / video.videoHeight);
+    const dw = video.videoWidth * scale;
+    const dh = video.videoHeight * scale;
+    ctx.drawImage(video, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
+
+  function initials(name) {
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((word) => word[0].toUpperCase())
+      .join('');
+  }
+
+  // Card for a participant without a usable camera.
+  function drawCard(participant, x, y, w, h) {
+    ctx.fillStyle = CARD;
+    ctx.fillRect(x, y, w, h);
+    const radius = Math.min(w, h) * 0.18;
+    ctx.fillStyle = '#4a4a4a';
+    ctx.beginPath();
+    ctx.arc(x + w / 2, y + h / 2, radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = TEXT;
+    ctx.font = `600 ${Math.round(radius * 0.8)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(initials(participant.name), x + w / 2, y + h / 2);
+  }
+
+  function drawName(participant, x, y, w, h) {
+    const size = Math.max(16, Math.round(Math.min(w, h) * 0.05));
+    ctx.font = `500 ${size}px system-ui, sans-serif`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const padding = size * 0.6;
+    const textWidth = ctx.measureText(participant.name).width;
+    const boxH = size * 1.8;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    ctx.fillRect(x + padding, y + h - boxH - padding, textWidth + padding * 2, boxH);
+    ctx.fillStyle = TEXT;
+    ctx.fillText(participant.name, x + padding * 2, y + h - boxH / 2 - padding);
+  }
+
+  function drawParticipant(participant, x, y, w, h, { highlight = false } = {}) {
+    const video = huddle.videoFor(participant.userId);
+    if (usable(video)) drawCover(video, x, y, w, h);
+    else drawCard(participant, x, y, w, h);
+    drawName(participant, x, y, w, h);
+    if (highlight && participant.speaking) {
+      ctx.strokeStyle = SPEAKING;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(x + 3, y + 3, w - 6, h - 6);
+    }
+  }
+
+  // Shots -------------------------------------------------------------------
+
+  function drawGrid(state) {
+    const people = state.participants;
+    const n = people.length;
+    const cols = Math.ceil(Math.sqrt(n));
+    const rows = Math.ceil(n / cols);
+    const areaW = width - MARGIN * 2;
+    const areaH = height - MARGIN * 2;
+    // 16:9 cells, as large as fit.
+    let cellW = (areaW - GAP * (cols - 1)) / cols;
+    let cellH = cellW * 9 / 16;
+    if (cellH * rows + GAP * (rows - 1) > areaH) {
+      cellH = (areaH - GAP * (rows - 1)) / rows;
+      cellW = cellH * 16 / 9;
+    }
+    const totalH = cellH * rows + GAP * (rows - 1);
+    const top = (height - totalH) / 2;
+    people.forEach((p, i) => {
+      const row = Math.floor(i / cols);
+      const inRow = row === rows - 1 ? n - row * cols : cols;
+      const rowW = cellW * inRow + GAP * (inRow - 1);
+      const left = (width - rowW) / 2;
+      const col = i - row * cols;
+      drawParticipant(p, left + col * (cellW + GAP), top + row * (cellH + GAP), cellW, cellH, {
+        highlight: true,
+      });
+    });
+  }
+
+  function drawSpeaker(state, shot) {
+    const p = state.participants.find((x) => x.userId === shot.userId);
+    if (p) drawParticipant(p, 0, 0, width, height);
+  }
+
+  function drawScreenshare(state, shot) {
+    const video = huddle.screenshareVideo();
+    if (usable(video)) drawContain(video, 0, 0, width, height);
+    if (!shot.pipUserId) return;
+    const p = state.participants.find((x) => x.userId === shot.pipUserId);
+    const pipVideo = p && huddle.videoFor(p.userId);
+    if (!usable(pipVideo)) return;
+    const w = Math.round(width * 0.2);
+    const h = Math.round(w * 9 / 16);
+    const x = width - w - MARGIN;
+    const y = height - h - MARGIN;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(x - 3, y - 3, w + 6, h + 6);
+    drawCover(pipVideo, x, y, w, h);
+  }
+
+  function drawShot(shot, state) {
+    if (!shot || shot.kind === 'empty') return;
+    if (shot.kind === 'grid') drawGrid(state);
+    else if (shot.kind === 'speaker') drawSpeaker(state, shot);
+    else if (shot.kind === 'screenshare') drawScreenshare(state, shot);
+  }
+
+  // Frame -------------------------------------------------------------------
+
+  function frame() {
+    const now = performance.now();
+    const state = huddle.get();
+    const shot = director.update(state, now);
+    if (!current || shot.key !== current.key) {
+      previous = current;
+      current = shot;
+      transitionStart = now;
+      for (const fn of listeners) fn(shot);
+    } else {
+      current = shot;
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = BACKGROUND;
+    ctx.fillRect(0, 0, width, height);
+    const t = Math.min(1, (now - transitionStart) / transitionMs);
+    if (previous && t < 1) {
+      drawShot(previous, state);
+      ctx.globalAlpha = t;
+      ctx.fillStyle = BACKGROUND;
+      ctx.fillRect(0, 0, width, height);
+      drawShot(current, state);
+      ctx.globalAlpha = 1;
+    } else {
+      previous = null;
+      drawShot(current, state);
+    }
+  }
+
+  // Clock -------------------------------------------------------------------
+
+  const WORKER_SOURCE = `
+    let timer = null;
+    onmessage = (event) => {
+      clearInterval(timer);
+      if (event.data && event.data.interval) {
+        timer = setInterval(() => postMessage(0), event.data.interval);
+      }
+    };
+  `;
+
+  function startClock() {
+    const interval = Math.round(1000 / fps);
+    try {
+      const url = URL.createObjectURL(new Blob([WORKER_SOURCE], { type: 'text/javascript' }));
+      const worker = new Worker(url);
+      URL.revokeObjectURL(url);
+      worker.onmessage = frame;
+      worker.postMessage({ interval });
+      clock = { stop: () => worker.terminate() };
+      clockKind = 'worker';
+    } catch (error) {
+      // Fallback: page timers, throttled when the window is hidden.
+      const timer = setInterval(frame, interval);
+      clock = { stop: () => clearInterval(timer) };
+      clockKind = `interval (worker failed: ${error.message})`;
+    }
+  }
+
+  return {
+    canvas,
+    start() {
+      if (!clock) startClock();
+    },
+    stop() {
+      if (clock) clock.stop();
+      clock = null;
+    },
+    get clockKind() {
+      return clockKind;
+    },
+    get shot() {
+      return current;
+    },
+    // fn(shot) is called on every shot change.
+    onShot(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+  };
+};
