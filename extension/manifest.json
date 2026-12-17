@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Slack Huddle Recorder (diagnostic)",
+  "version": "0.0.1",
+  "description": "Diagnostic build: checks where content scripts are injected in Slack huddles.",
+  "content_scripts": [
+    {
+      "matches": ["https://app.slack.com/*"],
+      "js": ["content/diagnostic.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

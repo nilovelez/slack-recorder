@@ -41,7 +41,32 @@ try {
 // wins[0] is the huddle window
 ```
 
-This depends on Slack's internals and is only meant for diagnostics. For the extension, the cleaner path is a content script injected into the child window directly (`match_about_blank` / `match_origin_as_fallback` with `all_frames`), which still has to be verified.
+This depends on Slack's internals and is only meant for diagnostics.
+
+#### Content script injection into the child window (verified)
+
+The extension does not need that trick. A content script declared with:
+
+```json
+{
+  "matches": ["https://app.slack.com/*"],
+  "run_at": "document_start",
+  "all_frames": true,
+  "match_about_blank": true,
+  "match_origin_as_fallback": true
+}
+```
+
+**is injected into the huddle child window** and sees its DOM: the diagnostic script in [`extension/`](../extension/) marked the child window's `<html>` and counted its `<video>` elements (3 of 3) from its isolated world.
+
+Conditions observed:
+
+- Content scripts only reach documents created **after** the extension is loaded. A huddle window that was already open got nothing; closing it and opening it again with "Abrir la junta en una ventana nueva" did. The same applies to the main tab, which needs a reload (and reloading it leaves the huddle).
+- The extension runs in the child window as a separate instance from the one in the main tab, so the two have to talk to each other (for example through `chrome.runtime` messaging or a shared `BroadcastChannel`), or the compositor has to live in one of them and reach the other's elements.
+
+#### With the huddle window closed
+
+Closing the huddle window does not leave the huddle: Slack moves it to a bar at the bottom of the main tab, with 40×40 px tiles. Only the active speaker's tile had a `<video>` there (still receiving 960×540), so a recording needs the huddle window open.
 
 ## Participants
 
@@ -151,6 +176,6 @@ Measured for 5 s per state with a screen share and three cameras active. Frames 
 | Canvas readable? | Yes |
 | Audio? | One mixed stream, `<audio data-qa="p-huddle_audio">` in the main tab |
 | Who is sharing? | Not in DOM attributes; React props of the share `<video>` give `peer.userId` and `peerId` (= tile `data-huddle-tile-peer-id`). Needs a `MAIN` world script |
-| Content script injection into the child window | **Open**: to be verified in Phase 1 |
+| Content script injection into the child window | Works with `match_about_blank` + `match_origin_as_fallback` + `all_frames`, for windows opened after the extension loads |
 | Behavior with the huddle window covered or minimized | Videos keep getting frames and can be drawn; the huddle window's `requestAnimationFrame` and `requestVideoFrameCallback` stop |
 | Behavior with the main tab in the background | **Open**: to be tested in Phase 1 |
