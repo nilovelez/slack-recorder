@@ -38,26 +38,44 @@ SR.huddleState = (() => {
     if (shareTile && shareTile.id.startsWith(S.screenshareTileIdPrefix)) {
       sharerPeerId = shareTile.id.slice(S.screenshareTileIdPrefix.length);
     }
-    if (!sharerPeerId && shareVideo) sharerPeerId = shareVideo.getAttribute(S.sharerPeerIdAttr);
+    if (!sharerPeerId && shareVideo) sharerPeerId = shareVideo.getAttribute(S.peerIdAttr);
     const sharer = sharerPeerId ? participants.find((p) => p.peerId === sharerPeerId) : null;
+    let sharerUserId = sharer ? sharer.userId : null;
+    if (!sharerUserId && shareVideo) sharerUserId = shareVideo.getAttribute(S.peerUserIdAttr);
+
+    // Users with a camera: from the tiles, plus camera videos outside any tile
+    // (the floating camera of the compact view), identified by react-peers.js.
+    const cameraUserIds = new Set(participants.filter((p) => p.hasVideo).map((p) => p.userId));
+    for (const video of document.querySelectorAll(S.huddleVideo)) {
+      if (video.matches(S.screenshareVideo)) continue;
+      const userId = video.getAttribute(S.peerUserIdAttr);
+      if (userId) cameraUserIds.add(userId);
+    }
+
+    const toggle = document.querySelector(S.viewToggleButton);
+    const compact = Boolean(toggle && toggle.querySelector(S.compactViewIcon));
+
     return {
-      // Participant tiles only exist in the expanded view of the huddle window.
+      // The compact view has no participant tiles (Slack switches to it when a
+      // screen share starts); only the expanded view has them.
+      compact,
       hasTiles: participants.length > 0,
       participants,
+      cameraUserIds: [...cameraUserIds].sort(),
       speakingIds: participants.filter((p) => p.speaking).map((p) => p.userId),
       // The sharer comes from the grid's screen share tile when there is one,
-      // otherwise from the attributes sharer.js writes from React props.
+      // otherwise from the attributes react-peers.js writes from React props.
       // sharerUserId is null when neither is available.
-      screenshare: shareVideo
-        ? { video: shareVideo, sharerPeerId, sharerUserId: sharer ? sharer.userId : null }
-        : null,
+      screenshare: shareVideo ? { video: shareVideo, sharerPeerId, sharerUserId } : null,
     };
   }
 
   function signatureOf(s) {
     return JSON.stringify([
+      s.compact,
       s.participants.map((p) => [p.userId, p.peerId, p.name, p.hasVideo, p.speaking]),
-      s.screenshare ? [s.screenshare.video.className, s.screenshare.sharerPeerId] : null,
+      s.cameraUserIds,
+      s.screenshare ? [s.screenshare.video.className, s.screenshare.sharerUserId] : null,
     ]);
   }
 
@@ -76,7 +94,7 @@ SR.huddleState = (() => {
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ['class', 'data-qa', 'id', S.tilePeerIdAttr, S.sharerPeerIdAttr],
+      attributeFilter: ['class', 'data-qa', 'id', S.tilePeerIdAttr, S.peerIdAttr, S.peerUserIdAttr],
     });
     update();
   }
@@ -105,7 +123,21 @@ SR.huddleState = (() => {
     // Live lookups for drawing: Slack can swap <video> elements without any
     // change in the state signature, so the compositor asks the DOM every frame.
     videoFor(userId) {
-      return document.querySelector(`[data-qa="${S.tileUserIdPrefix}${userId}"] ${S.tileVideo}`);
+      const inTile = document.querySelector(`[data-qa="${S.tileUserIdPrefix}${userId}"] ${S.tileVideo}`);
+      if (inTile) return inTile;
+      // A camera outside the tiles, such as the compact view's floating camera.
+      for (const video of document.querySelectorAll(`video[${S.peerUserIdAttr}="${userId}"]`)) {
+        if (!video.matches(S.screenshareVideo)) return video;
+      }
+      return null;
+    },
+    // Clicks the view toggle if the huddle window is in its compact view.
+    // Returns whether it clicked.
+    expandView() {
+      const toggle = document.querySelector(S.viewToggleButton);
+      if (!toggle || !toggle.querySelector(S.compactViewIcon)) return false;
+      toggle.click();
+      return true;
     },
     screenshareVideo() {
       return document.querySelector(S.screenshareVideo);

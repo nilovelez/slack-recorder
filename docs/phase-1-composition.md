@@ -10,9 +10,11 @@ Everything runs in the **huddle window** (the `about:blank` child window that sh
 |---|---|---|
 | `content/selectors.js` | isolated | Every Slack selector |
 | `content/huddle-state.js` | isolated | Huddle state from the DOM: participants, cameras, active speaker, screen share and sharer |
-| `content/sharer.js` | MAIN | Who is sharing, from React props, written as `data-sr-sharer-*` on the screen share `<video>` |
+| `content/react-peers.js` | MAIN | Each `<video>`'s participant, from React props, written as `data-sr-peer-*`; on the screen share it is the sharer |
 | `content/layout.js` | isolated | The director: which shot to show |
 | `content/compositor.js` | isolated | Draws the shots on a 1920×1080 canvas, clocked from a worker |
+| `content/preview.js` | isolated | Live preview button and popup |
+| `content/view-keeper.js` | isolated | Switches the huddle window back to its expanded view |
 | `content/main.js` | isolated | Wiring and diagnostic mode |
 | `content/dev-reload.js` + `background/service-worker.js` | isolated / worker | Development reload hook |
 
@@ -24,8 +26,18 @@ The audio lives in the main tab; it is Phase 2.
 - **Speaker:** a participant becomes the speaker after speaking for **1.5 s** in a row, and stays until someone else qualifies or **5 s** of silence. Their camera fills the frame; without a camera, a card with their initials.
 - **Grid:** everyone, in 16:9 cells, centered, with names; the person speaking gets a green border.
 - **Shot changes** cross-fade over 400 ms.
+- **Compact view:** only the screen share shot can be composed there (no tiles, so no grid and no speaker detection). Its corner camera is found by user ID, which also matches the compact view's floating camera.
 
-Tested in Node with a simulated sequence of states (interjections shorter than the hold, silence back to grid, screen share by someone with and without a camera), and in a live huddle.
+Tested in Node with a simulated sequence of states (interjections shorter than the hold, silence back to grid, screen share by someone with and without a camera, compact view with and without a known camera), and in a live huddle.
+
+## Compact view
+
+Slack can switch the huddle window to its compact view when a screen share starts (it did on every new share in one session, and not at all in the next one). Two measures, both in place:
+
+1. **The screen share shot works in the compact view**, as above, so the composition never goes empty while a screen is shared.
+2. **`view-keeper.js` switches the view back**: when the title bar toggle shows the compact icon, it waits 1.5 s and clicks it, at most 3 times a minute so it never fights Slack in a loop.
+
+Live test (screen share on, the view switched to compact on purpose with the toggle): the shot stayed `screenshare:<sharer>` with the sharer's floating camera in the corner, and about 1.8 s later the view was expanded again, with no frozen or empty frames.
 
 ## Clock
 
@@ -40,7 +52,9 @@ With `SR.debug` on (the default for now), the huddle window's `<html>` carries:
 - `data-sr-version`: loaded extension version;
 - `data-sr-state`: huddle state summary;
 - `data-sr-shot`: current shot (`grid`, `speaker:<userId>`, `screenshare:<pipUserId>`);
-- `data-sr-clock`: clock in use.
+- `data-sr-clock`: clock in use;
+- `data-sr-perf`: frames per second, drawing time, frozen frames;
+- `data-sr-view-expands`: clicks on the view toggle in the last minute.
 
 The canvas is attached hidden as `#sr-compositor-canvas`, so it can be read from the main tab with `toDataURL()`.
 
@@ -94,4 +108,4 @@ CPU: drawing takes about 20 ms per second of the main thread. Chrome's total CPU
 ## Known issues
 
 - **Brief `empty` shot when the screen share stops.** For a moment Slack's re-render leaves no participant tiles, and the director went `grid → empty → grid` within the same second, fading through the background. Fixed: when the huddle view has no tiles for less than 1 s (`holdEmptyMs`), the compositor skips drawing and the last frame stays on the canvas. Held frames are counted in `data-sr-perf` (`frozenFrames`).
-- **Slack switches the huddle window to compact mode when a screen share starts.** Found while testing the fix above: on each new screen share the window shrank to 807×527 and went to the compact view, with no participant tiles. Only the screen share `<video>` (`p-presented_items_pane__screenshare`) and an unidentified floating camera (`p-presented_items_pane__video`) are left, so the director goes to `empty` after the 1 s hold. In the first live test this did not show because the window had been switched back to the expanded view by hand after the share started. Pending decision: switch the view back automatically, or compose the screen share shot from the compact view.
+- **Slack switches the huddle window to compact mode when a screen share starts.** Found while testing the fix above: on each new screen share the window shrank to 807×527 and went to the compact view, with no participant tiles. Only the screen share `<video>` (`p-presented_items_pane__screenshare`) and an unidentified floating camera (`p-presented_items_pane__video`) are left, so the director went to `empty` after the 1 s hold. In the first live test this did not show because the window had been switched back to the expanded view by hand after the share started. Fixed with both measures in [Compact view](#compact-view).

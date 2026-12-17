@@ -156,7 +156,9 @@ Caveats:
 - Fiber structure and prop names are Slack internals and more fragile than `data-qa`. Fallback when they cannot be read: put the active speaker in the corner.
 - The tile wrappers' own fibers do not carry `peer` within a few levels; only the video components were checked.
 
-Implemented in `extension/content/sharer.js`, declared with `"world": "MAIN"` plus `match_about_blank` and `match_origin_as_fallback`: **MAIN world content scripts are injected into the huddle child window too.** It writes `data-sr-sharer-peer-id` and `data-sr-sharer-user-id` on the screen share `<video>`, and the isolated world picks them up. Verified with the screen share focused in the zoom viewer, where the DOM has no other clue.
+Implemented in `extension/content/react-peers.js` (first as `sharer.js`), declared with `"world": "MAIN"` plus `match_about_blank` and `match_origin_as_fallback`: **MAIN world content scripts are injected into the huddle child window too.** It writes `data-sr-peer-id` and `data-sr-peer-user-id` on every huddle `<video>`, and the isolated world picks them up; on the screen share video they identify the sharer. Verified with the screen share focused in the zoom viewer, where the DOM has no other clue.
+
+Camera `<video>` elements carry the same `peer` prop (one level up), so this also identifies the compact view's floating camera, which sits outside any tile.
 
 ## Active speaker
 

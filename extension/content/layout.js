@@ -49,18 +49,20 @@ SR.createDirector = ({ speakerHoldMs = 1500, silenceToGridMs = 5000 } = {}) => {
   return {
     // Returns { kind, key, userId?, pipUserId? }. key changes when the shot changes.
     update(state, now) {
-      if (!state || !state.hasTiles) return { kind: 'empty', key: 'empty' };
+      // The screen share shot does not need participant tiles, so it also works
+      // in the compact view; the other shots do.
+      if (!state || (!state.hasTiles && !state.screenshare)) return { kind: 'empty', key: 'empty' };
       trackSpeaking(state, now);
       chooseSpeaker(state, now);
-      const byId = new Map(state.participants.map((p) => [p.userId, p]));
+      const hasCamera = (id) => Boolean(id) && state.cameraUserIds.includes(id);
 
       if (state.screenshare) {
-        const sharer = byId.get(state.screenshare.sharerUserId);
         let pipUserId = null;
-        if (sharer && sharer.hasVideo) pipUserId = sharer.userId;
-        else if (speaker && byId.get(speaker) && byId.get(speaker).hasVideo) pipUserId = speaker;
+        if (hasCamera(state.screenshare.sharerUserId)) pipUserId = state.screenshare.sharerUserId;
+        else if (hasCamera(speaker)) pipUserId = speaker;
         return { kind: 'screenshare', key: `screenshare:${pipUserId || ''}`, pipUserId };
       }
+      if (!state.hasTiles) return { kind: 'empty', key: 'empty' };
       if (speaker) return { kind: 'speaker', key: `speaker:${speaker}`, userId: speaker };
       return { kind: 'grid', key: 'grid' };
     },

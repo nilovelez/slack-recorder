@@ -22,9 +22,21 @@ SR.selectors = {
   // sharer's peer ID ("huddle-grid-gridcell-<peerId>").
   screenshareTile: '[data-qa="huddle_screenshare_tile"]',
   screenshareTileIdPrefix: 'huddle-grid-gridcell-',
-  // Written on the screen share <video> by sharer.js (MAIN world) from React props.
-  sharerPeerIdAttr: 'data-sr-sharer-peer-id',
-  sharerUserIdAttr: 'data-sr-sharer-user-id',
+
+  // Any huddle video (camera or screen share).
+  huddleVideo: 'video[data-qa="free-willy-video-element"]',
+  // Written on every huddle <video> by react-peers.js (MAIN world) from React
+  // props. On the screen share video they identify the sharer.
+  peerIdAttr: 'data-sr-peer-id',
+  peerUserIdAttr: 'data-sr-peer-user-id',
+
+  // View toggle ("Cambiar vista") in the huddle window's title bar. Its icon
+  // tells the mode: "window-expand" in the compact view, "window-contract" in
+  // the expanded one. (The "Pantalla completa" button elsewhere uses the
+  // window-expand icon too, so the scope matters.)
+  viewToggleButton: '.p-child_window_title_bar__custom_actions button',
+  compactViewIcon: '[data-qa="window-expand"]',
+
   // Mixed audio of the huddle (main tab).
   huddleAudio: 'audio[data-qa="p-huddle_audio"]',
 };

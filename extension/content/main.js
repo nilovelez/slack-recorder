@@ -9,7 +9,9 @@ globalThis.SR = globalThis.SR || {};
   function summarize(state) {
     if (!state) return null;
     return {
+      compact: state.compact,
       hasTiles: state.hasTiles,
+      cameras: state.cameraUserIds,
       participants: state.participants.map(
         (p) => `${p.name} (${p.userId})${p.hasVideo ? ' cam' : ''}${p.speaking ? ' SPEAKING' : ''}`
       ),
@@ -32,10 +34,19 @@ globalThis.SR = globalThis.SR || {};
     if (root) root.dataset.srState = JSON.stringify(summary);
   });
 
-  // Start composing the first time the huddle view shows participant tiles.
+  // Keep the huddle window in its expanded view (only this document ever has a
+  // huddle state, so this does nothing in the main tab).
+  SR.viewKeeper = SR.createViewKeeper();
+  SR.viewKeeper.onExpand((clicks) => {
+    if (!SR.debug) return;
+    console.info(PREFIX, 'switched the huddle window back to the expanded view', clicks);
+    document.documentElement.dataset.srViewExpands = String(clicks);
+  });
+
+  // Start composing the first time the huddle view shows something to compose.
   // For now this happens on its own; Phase 2 puts it behind the record button.
   const stopWaiting = SR.huddleState.subscribe((state) => {
-    if (!state || !state.hasTiles || SR.compositor) return;
+    if (!state || !(state.hasTiles || state.screenshare) || SR.compositor) return;
     stopWaiting();
     SR.compositor = SR.createCompositor();
     SR.compositor.onShot((shot) => {

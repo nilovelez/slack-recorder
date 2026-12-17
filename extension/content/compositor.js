@@ -149,8 +149,9 @@ SR.createCompositor = ({
     const video = huddle.screenshareVideo();
     if (usable(video)) drawContain(video, 0, 0, width, height);
     if (!shot.pipUserId) return;
-    const p = state.participants.find((x) => x.userId === shot.pipUserId);
-    const pipVideo = p && huddle.videoFor(p.userId);
+    // Looked up by user ID, not through the participants: in the compact view
+    // there are none, only a floating camera tagged by react-peers.js.
+    const pipVideo = huddle.videoFor(shot.pipUserId);
     if (!usable(pipVideo)) return;
     const w = Math.round(width * 0.2);
     const h = Math.round(w * 9 / 16);
@@ -176,7 +177,7 @@ SR.createCompositor = ({
     // When Slack re-renders the huddle view (for example when a screen share
     // stops) the participant tiles disappear for an instant. Hold the last
     // frame instead of fading through an empty shot, unless it lasts.
-    if (state && state.hasTiles) {
+    if (state && (state.hasTiles || state.screenshare)) {
       lastContentAt = now;
     } else if (lastContentAt && now - lastContentAt < holdEmptyMs) {
       frozenFrames += 1;
