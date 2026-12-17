@@ -37,6 +37,10 @@ SR.selectors = {
   viewToggleButton: '.p-child_window_title_bar__custom_actions button',
   compactViewIcon: '[data-qa="window-expand"]',
 
-  // Mixed audio of the huddle (main tab).
+  // Mixed audio of the huddle (main tab, the huddle window's opener).
   huddleAudio: 'audio[data-qa="p-huddle_audio"]',
+
+  // Present in the huddle toolbar while the person running the browser is
+  // muted ("huddle_mic_icon_mute" while the microphone is on).
+  selfMutedIcon: '[data-qa="huddle_mic_icon_unmute"]',
 };
