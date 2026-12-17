@@ -121,6 +121,25 @@ Observed with a `MutationObserver` on the grid (`attributes`, `subtree`, `childL
 
 Drawing a tile's `<video>` (from the child window) onto a `<canvas>` created in the main tab with `drawImage`, then reading it back with `getImageData`, works: **the canvas is not tainted**.
 
+## Huddle window visible, covered or minimized
+
+Measured for 5 s per state with a screen share and three cameras active. Frames were counted two ways: `requestVideoFrameCallback` on each `<video>`, and a 30 Hz `setInterval` **in the main tab** that draws each video to a small canvas and counts pixel changes (which is what a compositor would see). The main tab stayed visible and focused throughout.
+
+| | Visible | Covered by another window | Minimized |
+|---|---|---|---|
+| Huddle window `visibilityState` | `visible` | `hidden` | `hidden` |
+| `requestAnimationFrame` in the huddle window | 30 fps | 0 | 0 |
+| `requestVideoFrameCallback` (all videos) | 14–20 fps | 0 | 0 |
+| New frames via `drawImage`, cameras | ~24 / ~20 / ~14 fps | ~23 / ~20 / ~14 fps | ~23 / ~20 / ~15 fps |
+| New frames via `drawImage`, screen share | ~0.2 fps (static screen) | ~6 fps | ~4 fps |
+| `<video>` elements and tiles | 4 / 4 | 4 / 4 | 4 / 4 |
+
+- **The videos keep receiving frames** when the huddle window is covered or minimized, and Slack does not unmount them. Drawing them onto a canvas keeps working.
+- Everything tied to the huddle window's rendering stops: its `requestAnimationFrame` and every `requestVideoFrameCallback`. **The compositor must not be driven by the huddle window**; it needs its own clock in a context that stays active.
+- Screen share frame rate depends on how much the shared screen changes (Slack sends few frames for a static screen), not on the window state.
+- One camera dropped from 720×405 to 360×203 when the window was covered and stayed there; it may be Slack adapting to the hidden window or a network change. Not conclusive.
+- **Not tested yet:** the main tab hidden or in the background. Chrome throttles timers in background tabs (down to 1 Hz), which would affect a compositor clocked from the main tab. Phase 1 has to test this.
+
 ## Answered and open
 
 | Question | Answer |
@@ -133,4 +152,5 @@ Drawing a tile's `<video>` (from the child window) onto a `<canvas>` created in 
 | Audio? | One mixed stream, `<audio data-qa="p-huddle_audio">` in the main tab |
 | Who is sharing? | Not in DOM attributes; React props of the share `<video>` give `peer.userId` and `peerId` (= tile `data-huddle-tile-peer-id`). Needs a `MAIN` world script |
 | Content script injection into the child window | **Open**: to be verified in Phase 1 |
-| Behavior with the huddle window minimized or hidden | **Open** |
+| Behavior with the huddle window covered or minimized | Videos keep getting frames and can be drawn; the huddle window's `requestAnimationFrame` and `requestVideoFrameCallback` stop |
+| Behavior with the main tab in the background | **Open**: to be tested in Phase 1 |
