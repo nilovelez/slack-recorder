@@ -156,6 +156,8 @@ Caveats:
 - Fiber structure and prop names are Slack internals and more fragile than `data-qa`. Fallback when they cannot be read: put the active speaker in the corner.
 - The tile wrappers' own fibers do not carry `peer` within a few levels; only the video components were checked.
 
+Implemented in `extension/content/sharer.js`, declared with `"world": "MAIN"` plus `match_about_blank` and `match_origin_as_fallback`: **MAIN world content scripts are injected into the huddle child window too.** It writes `data-sr-sharer-peer-id` and `data-sr-sharer-user-id` on the screen share `<video>`, and the isolated world picks them up. Verified with the screen share focused in the zoom viewer, where the DOM has no other clue.
+
 ## Active speaker
 
 Observed with a `MutationObserver` on the grid (`attributes`, `subtree`, `childList`). When someone speaks, their tile gets:

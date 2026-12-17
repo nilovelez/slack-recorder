@@ -38,14 +38,16 @@ SR.huddleState = (() => {
     if (shareTile && shareTile.id.startsWith(S.screenshareTileIdPrefix)) {
       sharerPeerId = shareTile.id.slice(S.screenshareTileIdPrefix.length);
     }
+    if (!sharerPeerId && shareVideo) sharerPeerId = shareVideo.getAttribute(S.sharerPeerIdAttr);
     const sharer = sharerPeerId ? participants.find((p) => p.peerId === sharerPeerId) : null;
     return {
       // Participant tiles only exist in the expanded view of the huddle window.
       hasTiles: participants.length > 0,
       participants,
       speakingIds: participants.filter((p) => p.speaking).map((p) => p.userId),
-      // sharerUserId is null when the view does not tell (for example with the
-      // screen share focused); sharer.js fills that gap from React props.
+      // The sharer comes from the grid's screen share tile when there is one,
+      // otherwise from the attributes sharer.js writes from React props.
+      // sharerUserId is null when neither is available.
       screenshare: shareVideo
         ? { video: shareVideo, sharerPeerId, sharerUserId: sharer ? sharer.userId : null }
         : null,
@@ -74,7 +76,7 @@ SR.huddleState = (() => {
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ['class', 'data-qa', 'id', S.tilePeerIdAttr],
+      attributeFilter: ['class', 'data-qa', 'id', S.tilePeerIdAttr, S.sharerPeerIdAttr],
     });
     update();
   }

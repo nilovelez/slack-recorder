@@ -7,6 +7,7 @@ Work in progress (Phase 1). In the huddle window, the content scripts track the 
 - `content/selectors.js`: every Slack selector, in one place.
 - `content/huddle-state.js`: huddle state tracker; it activates only in the huddle window and observes its whole document.
 - `content/main.js`: entry point.
+- `content/sharer.js` (MAIN world): reads who is sharing the screen from React props and writes it as `data-sr-sharer-*` attributes on the screen share `<video>`.
 
 The huddle window must be in its expanded view: the compact view has no participant tiles.
 

@@ -22,6 +22,9 @@ SR.selectors = {
   // sharer's peer ID ("huddle-grid-gridcell-<peerId>").
   screenshareTile: '[data-qa="huddle_screenshare_tile"]',
   screenshareTileIdPrefix: 'huddle-grid-gridcell-',
+  // Written on the screen share <video> by sharer.js (MAIN world) from React props.
+  sharerPeerIdAttr: 'data-sr-sharer-peer-id',
+  sharerUserIdAttr: 'data-sr-sharer-user-id',
   // Mixed audio of the huddle (main tab).
   huddleAudio: 'audio[data-qa="p-huddle_audio"]',
 };
