@@ -101,6 +101,8 @@ Measured on 2026-12-17 on a Mac mini M1, DM huddle, one camera, grid shot, previ
 
 Canvas changes follow the camera's own frame rate (the dip at 5.1 min came from the camera, while the compositor kept drawing at 30 fps). The worker clock is not throttled when the huddle window is hidden, not even after the 5 minutes that trigger Chrome's intensive throttling of page timers, and the videos keep coming.
 
+**Correction from Phase 2:** this holds for videos that were already playing. Screen shares and cameras that *start* while the huddle window is fully hidden are not rendered by Slack until it shows again, so the window has to stay at least partly visible while recording (see [phase-2-recording.md](phase-2-recording.md#screen-shares-and-cameras-that-start-while-the-huddle-window-is-hidden)).
+
 The main Slack tab stayed visible during these tests. With the compositor in the huddle window it does not depend on the main tab, but the audio (Phase 2) will live there, so Phase 2 has to test the main tab in the background.
 
 CPU: drawing takes about 20 ms per second of the main thread. Chrome's total CPU, from `ps`, varied between 50 % and 127 % across all its processes (Slack, the huddle, the preview), too noisy to isolate the compositor. Still to measure: an on/off comparison, and a modest machine.
