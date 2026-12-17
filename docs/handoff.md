@@ -1,0 +1,55 @@
+# Handoff
+
+Where the project stands and how to pick it up. Last updated at the end of the session of 2026-12-17.
+
+## Status
+
+A Chrome extension (Manifest V3, unpacked, version 0.2.3) that records a Slack huddle opened in Chrome as one composed 1080p MP4, Zoom style:
+
+- **Phase 0, reconnaissance:** done. [phase-0-recon.md](phase-0-recon.md)
+- **Phase 1, live composition:** done. [phase-1-composition.md](phase-1-composition.md)
+- **Phase 2, recording:** done and tested, including a 31-minute recording. [phase-2-recording.md](phase-2-recording.md)
+- **Phase 3, usable by anyone:** planned and approved, not started. [phase-3-plan.md](phase-3-plan.md)
+
+The design is in [design.md](design.md), pending ideas in [backlog.md](backlog.md), dead ends and lessons in [lessons-learned.md](lessons-learned.md).
+
+Git: local repository, branch `main`, not connected to GitHub yet, nothing pushed.
+
+## What works today
+
+- Huddle state from Slack's DOM (participants, cameras, active speaker, screen share and sharer, compact or expanded view), in the huddle window.
+- Director: grid, active speaker (after 1.5 s; back to grid after 5 s of silence), screen share with the sharer's or speaker's camera in a corner; 400 ms cross-fades; empty blips held.
+- Compositor: 1920×1080 canvas at 30 fps, clocked from a worker, working with the huddle window covered or minimized.
+- Recording: canvas plus the attendees' mixed audio (from the main tab) plus the recording person's microphone (muted when muted in Slack); MP4 H.264 High + AAC, 3 Mb/s video target; chunks written to OPFS by a worker; saved to Downloads with no prompt when stopping.
+- Control bar in the huddle window: Record, Pause/Resume, Stop, time and size, Preview.
+- The Slack desktop app's green frame around shared screens is covered (pixel for pixel, only when detected).
+- Shared desktop audio (Slack's "share audio") is recorded, mixed with the voices.
+- The huddle window is switched back to its expanded view when Slack makes it compact.
+
+## Known limits
+
+- **The huddle window must stay at least partly visible while recording** (a 10–15 px sliver is enough). Fully covered or minimized, Slack renders no screen share or camera that starts afterwards. Phase 3 will tell users so.
+- Not tested: the main Slack tab in the background (the browser automation keeps it "visible"), huddles with many participants, a modest machine, screen sharing a window or tab, presenters on macOS or Slack in the browser.
+- If the person recording leaves the huddle while recording, the recording stays in OPFS and is not downloaded. First item of Phase 3.
+
+## Next step
+
+Phase 3, step 1: **never lose a recording**.
+
+1. Stop and save on its own when the person recording leaves the huddle or the huddle ends.
+2. Offer to save an interrupted recording left in OPFS. First check that an MP4 cut short by MediaRecorder still plays.
+
+Then step 2 (guidance: extension popup, hint in the Slack tab, non-blocking reminder when recording starts, clearer bar) and step 3 (release build without the diagnostic and development code; English and Spanish). The user will design the icon. Ask for as few permissions as possible.
+
+## How to resume the tests
+
+Test setup used so far: the Mac mini "Bender" records, with Chrome signed in to Slack as the test account (Manuel Stone, Make WordPress workspace); the user joins from another computer (Windows, Slack desktop app) with camera and screen share. Use a DM huddle between the two accounts, not a public channel.
+
+1. In Bender's Chrome, the extension is loaded unpacked from `extension/` (`chrome://extensions`, developer mode). Claude in Chrome is installed and connected; select the macOS browser for the session.
+2. The user starts a huddle; in the Slack tab, "Abrir la junta en una ventana nueva" opens the huddle window, where the control bar appears. Opening it needs a real click (the agent can click it with the browser automation).
+3. The huddle window is not a tab, so the browser automation cannot see it. From the main Slack tab's JavaScript, get it through Slack's style sheet sync (diagnostic trick, see [phase-0-recon.md](phase-0-recon.md#reaching-the-child-window-from-the-main-tab-diagnostic-only)), then read its `<html data-sr-*>` attributes: `data-sr-version`, `data-sr-state`, `data-sr-shot`, `data-sr-perf`, `data-sr-recording`.
+4. **Reload the extension without a human:** set `data-sr-dev-reload` on the huddle window's `<html>`, wait two seconds, close the huddle window and open it again (content scripts only reach windows opened after the reload). Bump `version` in `manifest.json` to check that the new code is the one running.
+5. Record and Stop can be clicked from the main tab with `button.click()` on the bar's buttons in the huddle window; the recording lands in `~/Downloads/huddle-<name>-<date>.mp4`.
+6. Check recordings with `ffprobe`/`ffmpeg` (installed with Homebrew on Bender, only for development). Helper scripts and test outputs are kept out of the repo, under `/Volumes/Datos/scratch/slack-recorder/`.
+
+Things to keep in mind: Slack's `document.open()` on the huddle window erases event listeners added before it (use `MutationObserver`s, or add listeners after the huddle view shows up); the main Slack tab opened before the extension was loaded has no content scripts until it is reloaded, and reloading it leaves the huddle.
