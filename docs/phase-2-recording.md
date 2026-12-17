@@ -22,3 +22,24 @@ Checked from the main tab's JavaScript on the live huddle window, Chrome 159 on 
 | MP4 in `MediaRecorder` | `video/mp4;codecs=avc1.640028,mp4a.40.2` and `video/mp4` supported; `video/mp4;codecs=avc1,mp4a` not. WebM (VP9 or H.264 + Opus) supported too |
 | OPFS in the huddle window | Available (`navigator.storage.getDirectory()`), 11 GB quota on the test machine; writing chunks with `createWritable()` works |
 | Download without a prompt | A blob URL of the OPFS file clicked as `<a download>` in the huddle window saved it straight to `~/Downloads` |
+
+## Implementation
+
+| File | Role |
+|---|---|
+| `content/audio.js` | Web Audio mix in the huddle window: the attendees' `MediaStream` from the main tab's `<audio>` (through `window.opener`, re-checked every 2 s in case Slack replaces it) plus the recording person's microphone (`getUserMedia` with echo cancellation), whose gain drops to 0 while they are muted in Slack |
+| `content/recorder.js` | `MediaRecorder` on the canvas (`captureStream(30)`) plus the mixed audio track, MP4 H.264 + AAC at 4 Mbps video / 128 kbps audio, 1 s chunks. A blob worker writes them to OPFS (`slack-recorder/`) with `createSyncAccessHandle()`, which writes in place; `createWritable()` only commits on close, so a closed window would lose everything. On stop, the file is clicked as `<a download>` into the downloads folder. Files older than a day are removed from OPFS when a new recording starts |
+| `content/controls.js` | Floating bar at the top of the huddle window: Record, Pause/Resume, Stop, elapsed time and size, Preview. While recording, closing the huddle window asks for confirmation |
+| `content/preview.js` | The preview popup, now opened from the bar |
+
+The file name comes from the huddle window title: `huddle-<channel or person>-<YYYY-MM-DD-HHMM>.mp4`.
+
+## First recording (2026-12-17)
+
+DM huddle, screen share then camera, a pause in the middle, stopped from the bar. Saved with no prompt to `~/Downloads/huddle-nilo-wceu-lead-org-2026-12-17-1956.mp4`, 21.6 MB.
+
+- ffprobe: H.264 1920×1080 and AAC stereo 48 kHz; 43.36 s video, 43.24 s audio; 1266 frames, 29.2 fps on average; 4.0 Mb/s overall. VLC reads it as a regular MP4.
+- **Pause:** the only gap in the video timestamps is 0.16 s at 34.7 s, so the paused time is cut out, as intended.
+- **Audio:** about −20 to −25 dB mean while people spoke. Stretches of digital silence (−90 dB) are Slack sending nothing while nobody speaks, not the pause: the video kept changing over them.
+- Reported by the user: screen share quality very good; the speaker's camera somewhat softer (Slack sends it at 960×540) but more than acceptable, above all as the small corner picture.
+- **Problem:** a green frame around the shared screen. See below.

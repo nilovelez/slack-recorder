@@ -1,14 +1,13 @@
-// Live preview of the composition: a small floating button in the huddle
-// window opens a popup that plays canvas.captureStream().
-// A button is needed because Chrome only opens popups on a user gesture.
+// Live preview of the composition: a popup that plays canvas.captureStream().
+// open() must run from a user gesture: Chrome only opens popups on one.
 globalThis.SR = globalThis.SR || {};
 
-SR.createPreviewButton = (compositor) => {
+SR.createPreview = (compositor) => {
   const POPUP_NAME = 'sr-preview';
   let popup = null;
   let stream = null;
 
-  function openPreview() {
+  function open() {
     if (popup && !popup.closed) {
       popup.focus();
       return;
@@ -28,27 +27,5 @@ SR.createPreviewButton = (compositor) => {
     doc.body.appendChild(video);
   }
 
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = 'Preview composition';
-  button.title = 'Slack Huddle Recorder: open a live preview of the composed video';
-  button.style.cssText = [
-    'position:fixed',
-    'top:8px',
-    'left:50%',
-    'transform:translateX(-50%)',
-    'z-index:2147483647',
-    'padding:4px 12px',
-    'border:0',
-    'border-radius:999px',
-    'background:#e01e5a',
-    'color:#fff',
-    'font:600 12px system-ui,sans-serif',
-    'cursor:pointer',
-    'opacity:0.85',
-  ].join(';');
-  button.addEventListener('click', openPreview);
-  document.body.appendChild(button);
-
-  return { button, openPreview };
+  return { open };
 };

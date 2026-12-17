@@ -43,8 +43,8 @@ globalThis.SR = globalThis.SR || {};
     document.documentElement.dataset.srViewExpands = String(clicks);
   });
 
-  // Start composing the first time the huddle view shows something to compose.
-  // For now this happens on its own; Phase 2 puts it behind the record button.
+  // Start composing the first time the huddle view shows something to compose,
+  // so the preview works before recording; drawing costs well under 1 ms a frame.
   const stopWaiting = SR.huddleState.subscribe((state) => {
     if (!state || !(state.hasTiles || state.screenshare) || SR.compositor) return;
     stopWaiting();
@@ -55,7 +55,8 @@ globalThis.SR = globalThis.SR || {};
       document.documentElement.dataset.srShot = shot.key;
     });
     SR.compositor.start();
-    SR.preview = SR.createPreviewButton(SR.compositor);
+    SR.preview = SR.createPreview(SR.compositor);
+    SR.controls = SR.createControls({ compositor: SR.compositor, preview: SR.preview });
     if (SR.debug) {
       // Expose the canvas (hidden) so it can be inspected from outside.
       const canvas = SR.compositor.canvas;

@@ -59,6 +59,8 @@ SR.huddleState = (() => {
       // The compact view has no participant tiles (Slack switches to it when a
       // screen share starts); only the expanded view has them.
       compact,
+      // Whether the person running the browser is muted in the huddle.
+      selfMuted: Boolean(document.querySelector(S.selfMutedIcon)),
       hasTiles: participants.length > 0,
       participants,
       cameraUserIds: [...cameraUserIds].sort(),
@@ -73,6 +75,7 @@ SR.huddleState = (() => {
   function signatureOf(s) {
     return JSON.stringify([
       s.compact,
+      s.selfMuted,
       s.participants.map((p) => [p.userId, p.peerId, p.name, p.hasVideo, p.speaking]),
       s.cameraUserIds,
       s.screenshare ? [s.screenshare.video.className, s.screenshare.sharerUserId] : null,
