@@ -42,4 +42,10 @@ DM huddle, screen share then camera, a pause in the middle, stopped from the bar
 - **Pause:** the only gap in the video timestamps is 0.16 s at 34.7 s, so the paused time is cut out, as intended.
 - **Audio:** about −20 to −25 dB mean while people spoke. Stretches of digital silence (−90 dB) where the speaker kept quiet on purpose to bring up the grid: Slack sends pure silence, not room noise, while nobody speaks. They are not the pause, since the video kept changing over them.
 - Reported by the user: screen share quality very good; the speaker's camera somewhat softer (Slack sends it at 960×540) but more than acceptable, above all as the small corner picture.
-- **Problem:** a thin green frame around the shared screen, a few pixels wide on all four edges. The compositor draws nothing green in the screen share shot (green is only the speaker highlight in the grid), so it comes in the screen share video itself: most likely the sharing indicator that the presenter's app draws around the shared screen, which gets captured too. Not fixed yet.
+- **Problem:** a thin green frame around the shared screen, a few pixels wide on all four edges. The compositor draws nothing green in the screen share shot (green is only the speaker highlight in the grid), so it comes in the screen share video itself. Not fixed yet.
+
+### The green frame
+
+- The presenter (Slack desktop app on Windows, sharing a whole 1920×1080 screen) sees a `#00F533` frame, exactly 3 px wide, drawn around the shared screen while sharing; a screenshot of their own screen shows it, so it is an overlay on the screen that the screen capture picks up.
+- In the received video (1920×1080), on all four edges, pixels 0–2 are that green (`#00f534`, `#00f331`…), and pixels 3–4 still carry dark green from H.264 chroma bleeding (`#004000`, `#04270d`). Clean content starts at pixel 5.
+- Slack's own UI does not hide it: the `<video>` has `object-fit: contain` and no clipping on it or its containers. It shows at about 650 px wide in the huddle window, where the 3 px frame shrinks below a pixel, which is why it goes unnoticed in meetings.
