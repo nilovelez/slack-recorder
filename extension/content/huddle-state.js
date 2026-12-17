@@ -15,6 +15,22 @@ SR.huddleState = (() => {
   let state = null;
   let signature = '';
 
+  // A <video> only counts if its stream still has a live video track. With the
+  // huddle window hidden, Slack can leave a screen share <video> in the DOM
+  // after the share stops, with its stream emptied of tracks.
+  function isLive(video) {
+    const stream = video && video.srcObject;
+    if (!stream || typeof stream.getVideoTracks !== 'function') return false;
+    return stream.getVideoTracks().some((track) => track.readyState === 'live');
+  }
+
+  function liveScreenshareVideo() {
+    for (const video of document.querySelectorAll(S.screenshareVideo)) {
+      if (isLive(video)) return video;
+    }
+    return null;
+  }
+
   function readParticipant(tile) {
     const userId = tile.getAttribute('data-qa').slice(S.tileUserIdPrefix.length);
     const nameEl = tile.querySelector(S.tileName);
@@ -25,14 +41,14 @@ SR.huddleState = (() => {
       peerId: tile.getAttribute(S.tilePeerIdAttr),
       name,
       video,
-      hasVideo: Boolean(video),
+      hasVideo: isLive(video),
       speaking: Boolean(tile.querySelector(S.activeSpeaker)),
     };
   }
 
   function read() {
     const participants = [...document.querySelectorAll(S.tile)].map(readParticipant);
-    const shareVideo = document.querySelector(S.screenshareVideo);
+    const shareVideo = liveScreenshareVideo();
     let sharerPeerId = null;
     const shareTile = document.querySelector(S.screenshareTile);
     if (shareTile && shareTile.id.startsWith(S.screenshareTileIdPrefix)) {
@@ -47,7 +63,7 @@ SR.huddleState = (() => {
     // (the floating camera of the compact view), identified by react-peers.js.
     const cameraUserIds = new Set(participants.filter((p) => p.hasVideo).map((p) => p.userId));
     for (const video of document.querySelectorAll(S.huddleVideo)) {
-      if (video.matches(S.screenshareVideo)) continue;
+      if (video.matches(S.screenshareVideo) || !isLive(video)) continue;
       const userId = video.getAttribute(S.peerUserIdAttr);
       if (userId) cameraUserIds.add(userId);
     }
@@ -99,6 +115,8 @@ SR.huddleState = (() => {
       attributes: true,
       attributeFilter: ['class', 'data-qa', 'id', S.tilePeerIdAttr, S.peerIdAttr, S.peerUserIdAttr],
     });
+    // Tracks can end without any DOM change, so re-read every second too.
+    setInterval(update, 1000);
     update();
   }
 
@@ -127,10 +145,10 @@ SR.huddleState = (() => {
     // change in the state signature, so the compositor asks the DOM every frame.
     videoFor(userId) {
       const inTile = document.querySelector(`[data-qa="${S.tileUserIdPrefix}${userId}"] ${S.tileVideo}`);
-      if (inTile) return inTile;
+      if (isLive(inTile)) return inTile;
       // A camera outside the tiles, such as the compact view's floating camera.
       for (const video of document.querySelectorAll(`video[${S.peerUserIdAttr}="${userId}"]`)) {
-        if (!video.matches(S.screenshareVideo)) return video;
+        if (!video.matches(S.screenshareVideo) && isLive(video)) return video;
       }
       return null;
     },
@@ -143,7 +161,7 @@ SR.huddleState = (() => {
       return true;
     },
     screenshareVideo() {
-      return document.querySelector(S.screenshareVideo);
+      return liveScreenshareVideo();
     },
   };
 })();

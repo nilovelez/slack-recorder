@@ -49,3 +49,36 @@ DM huddle, screen share then camera, a pause in the middle, stopped from the bar
 - The presenter (Slack desktop app on Windows, sharing a whole 1920×1080 screen) sees a `#00F533` frame, exactly 3 px wide, drawn around the shared screen while sharing; a screenshot of their own screen shows it, so it is an overlay on the screen that the screen capture picks up.
 - In the received video (1920×1080), on all four edges, pixels 0–2 are that green (`#00f534`, `#00f331`…), and pixels 3–4 still carry dark green from H.264 chroma bleeding (`#004000`, `#04270d`). Clean content starts at pixel 5.
 - Slack's own UI does not hide it: the `<video>` has `object-fit: contain` and no clipping on it or its containers. It shows at about 650 px wide in the huddle window, where the 3 px frame shrinks below a pixel, which is why it goes unnoticed in meetings.
+
+## Long recording (2026-12-17)
+
+30.9 minutes, DM huddle, the huddle window minimized the whole time, the presenter sharing a screen most of it and away from the camera for the first quarter of an hour. Stopped from the bar by the agent.
+
+| Elapsed | Size | Compositor | Audio | Chrome, all processes |
+|---|---|---|---|---|
+| 13.3 min | 38 MB | 30.3 fps, window hidden | attendees connected, microphone on | 2.25 GB, 66 % CPU |
+| 18.1 min | 99 MB | 30.3 fps | connected | 2.36 GB, 59 % CPU |
+| 20.4 min | 187 MB | 30.3 fps | connected | |
+| 27.8 min | 468 MB | 30.3 fps | connected | |
+| 30.9 min | 576 MB | 30.3 fps | connected | |
+
+- **Saved in about 1 s** after Stop: 576 MB to `~/Downloads/huddle-nilo-wceu-lead-org-2026-12-17-2018.mp4`.
+- ffprobe: H.264 High 4.0 1920×1080 and AAC LC stereo 48 kHz; video 1854.04 s, audio 1853.97 s; 53 335 frames, **28.8 fps** on average with the huddle window hidden; no gap over 0.2 s in the video timestamps; a keyframe every ~3.5 s.
+- The display of the test machine turned off for about six minutes (the system itself did not sleep, the remote desktop app prevents it). Nothing shows in the recording.
+- Memory stayed flat: Chrome's total resident memory barely moved (2.25 → 2.36 GB), since chunks go to OPFS.
+- **Size depends on the content:** about 0.6 MB a minute (0.1 Mb/s) while nothing moved, and about 37 MB a minute (5 Mb/s, above the 4 Mb/s target) from minute 17 on, with moving content on the shared screen. Worst case around 2.2 GB an hour.
+- **The main tab in the background could not be tested:** even with another tab in front, the Slack tab reported `visible`, most likely because the browser automation keeps the tab it controls active. To test by hand, without the automation attached.
+
+### Stale screen share in a hidden window (fixed)
+
+After the presenter stopped sharing, the last minute of the recording stayed on the screen share shot: an empty background with the camera in the corner, instead of the grid or the speaker. With the huddle window minimized, Slack had left the screen share `<video>` in the DOM, still with its `MediaStream` but with no video track (0×0). The tracker only checked that the element existed.
+
+Fix: a `<video>` (screen share or camera) only counts if its stream has a video track whose `readyState` is `live`, and the state is re-read every second as well, since a track can end without any DOM change. Checked on the stale element (rejected) and the live camera (kept); still to test live by stopping a share with the window minimized.
+
+### Audio and video sync
+
+The presenter clapped three times twice early on and three times at the end, after stopping the share.
+
+- Early claps: the audio shows three sharp peaks at 737.3, 738.3–738.5 and 739.8–740.0 s. In the corner camera (camera at about 15 fps, so each frame is repeated), the hands meet at about 738.6–738.9 and 739.3–739.5 s, which would put the audio **about 0.3–0.4 s behind the video**. Rough: motion blur and the low camera frame rate make the contact frames hard to pin down.
+- End claps: barely audible in the recording (a few weak peaks around 1836 s), most likely removed by Slack's noise suppression, which treats claps as noise. Not usable for sync.
+- A likely cause, if confirmed: the attendees' audio is one mixed stream played through Slack's jitter buffer, with no lip sync to the camera videos, which the compositor draws as soon as they decode. To compare with what the presenter saw.
