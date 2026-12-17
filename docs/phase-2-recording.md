@@ -42,7 +42,7 @@ DM huddle, screen share then camera, a pause in the middle, stopped from the bar
 - **Pause:** the only gap in the video timestamps is 0.16 s at 34.7 s, so the paused time is cut out, as intended.
 - **Audio:** about −20 to −25 dB mean while people spoke. Stretches of digital silence (−90 dB) where the speaker kept quiet on purpose to bring up the grid: Slack sends pure silence, not room noise, while nobody speaks. They are not the pause, since the video kept changing over them.
 - Reported by the user: screen share quality very good; the speaker's camera somewhat softer (Slack sends it at 960×540) but more than acceptable, above all as the small corner picture.
-- **Problem:** a thin green frame around the shared screen, a few pixels wide on all four edges. The compositor draws nothing green in the screen share shot (green is only the speaker highlight in the grid), so it comes in the screen share video itself. Not fixed yet.
+- **Problem:** a thin green frame around the shared screen, a few pixels wide on all four edges. The compositor draws nothing green in the screen share shot (green is only the speaker highlight in the grid), so it comes in the screen share video itself. Left in the [backlog](backlog.md) until the screen sharing edge cases are tested.
 
 ### The green frame
 
