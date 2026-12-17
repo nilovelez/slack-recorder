@@ -76,6 +76,16 @@ After the presenter stopped sharing, the last minute of the recording stayed on 
 
 Fix: a `<video>` (screen share or camera) only counts if its stream has a video track whose `readyState` is `live`, and the state is re-read every second as well, since a track can end without any DOM change. Checked on the stale element (rejected) and the live camera (kept), and then live: a share stopped with the huddle window minimized left the same empty `<video>` (0×0, no tracks) in the DOM, and the shot went from `screenshare` to `grid` within a couple of seconds.
 
+### A screen share that starts while the huddle window is minimized (open)
+
+With the huddle window minimized, a new screen share is **not rendered**: Slack reported the share, but the window kept only the empty `<video>` left by the previous one (0×0, no tracks), so there was nothing to record. As soon as the window was restored, the share appeared (1920×1080, live track) and the shot switched to it.
+
+So minimizing the huddle window is only safe while nothing new starts. Cameras that were already on kept their frames in the long test; whether a camera turned on while minimized behaves like the screen share, and whether a window that is only covered (also `hidden`) behaves like a minimized one, is still to test.
+
+### Shared desktop audio
+
+The presenter shared a full screen with a game and Slack's "share audio" option on, and fired a couple of shots during a 66-second recording. The screen share stream carries only a video track; the desktop audio arrives mixed into the same single `remote audio` track as the voices, which the recording already takes. In the file: a steady low background (about −60 dB, where Slack otherwise sends pure silence) and loud peaks around 50–60 s. The presenter listened to it and confirmed the game sound is there.
+
 ### Audio and video sync
 
 The presenter clapped three times twice early on and three times at the end, after stopping the share.
