@@ -52,6 +52,12 @@ globalThis.SR = globalThis.SR || {};
       canvas.style.display = 'none';
       document.body.appendChild(canvas);
       document.documentElement.dataset.srClock = SR.compositor.clockKind;
+      SR.compositor.onPerf((p) => {
+        document.documentElement.dataset.srPerf = JSON.stringify({
+          ...p,
+          visibility: document.visibilityState,
+        });
+      });
     }
   });
 

@@ -192,6 +192,32 @@ SR.createCompositor = ({ width = 1920, height = 1080, fps = 30, transitionMs = 4
     }
   }
 
+  // Performance -------------------------------------------------------------
+
+  // Frames drawn per second and average drawing time, over ~2 s windows.
+  const perf = { windowStart: 0, frames: 0, drawMs: 0, last: null };
+  const perfListeners = new Set();
+
+  function measuredFrame() {
+    const start = performance.now();
+    frame();
+    const end = performance.now();
+    if (!perf.windowStart) perf.windowStart = start;
+    perf.frames += 1;
+    perf.drawMs += end - start;
+    const elapsed = end - perf.windowStart;
+    if (elapsed >= 2000) {
+      perf.last = {
+        fps: +(perf.frames * 1000 / elapsed).toFixed(1),
+        drawMs: +(perf.drawMs / perf.frames).toFixed(2),
+      };
+      perf.windowStart = end;
+      perf.frames = 0;
+      perf.drawMs = 0;
+      for (const fn of perfListeners) fn(perf.last);
+    }
+  }
+
   // Clock -------------------------------------------------------------------
 
   const WORKER_SOURCE = `
@@ -210,13 +236,13 @@ SR.createCompositor = ({ width = 1920, height = 1080, fps = 30, transitionMs = 4
       const url = URL.createObjectURL(new Blob([WORKER_SOURCE], { type: 'text/javascript' }));
       const worker = new Worker(url);
       URL.revokeObjectURL(url);
-      worker.onmessage = frame;
+      worker.onmessage = measuredFrame;
       worker.postMessage({ interval });
       clock = { stop: () => worker.terminate() };
       clockKind = 'worker';
     } catch (error) {
       // Fallback: page timers, throttled when the window is hidden.
-      const timer = setInterval(frame, interval);
+      const timer = setInterval(measuredFrame, interval);
       clock = { stop: () => clearInterval(timer) };
       clockKind = `interval (worker failed: ${error.message})`;
     }
@@ -241,6 +267,11 @@ SR.createCompositor = ({ width = 1920, height = 1080, fps = 30, transitionMs = 4
     onShot(fn) {
       listeners.add(fn);
       return () => listeners.delete(fn);
+    },
+    // fn({ fps, drawMs }) is called about every 2 s.
+    onPerf(fn) {
+      perfListeners.add(fn);
+      return () => perfListeners.delete(fn);
     },
   };
 };

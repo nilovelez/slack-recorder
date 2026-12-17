@@ -71,6 +71,26 @@ The canvas is attached hidden as `#sr-compositor-canvas`, so it can be read from
 
   The participant without a camera showed as an initials card in the grid.
 
+## Robustness
+
+The compositor publishes, about every 2 s, the frames it drew per second and the average drawing time (`data-sr-perf` in diagnostic mode). From the main tab, the canvas was also sampled at 30 Hz to count frames that actually changed.
+
+Measured on 2026-12-17 on a Mac mini M1, DM huddle, one camera, grid shot, preview popup open:
+
+| Huddle window | `visibilityState` | Frames drawn | Drawing time | Canvas changes |
+|---|---|---|---|---|
+| Visible | `visible` | 30.3 fps | 0.65 ms | ~24/s |
+| Covered by another window | `hidden` | 30.3 fps | 0.59 ms | ~24/s |
+| Minimized | `hidden` | 30.3 fps | 0.50 ms | ~23/s |
+| Minimized, 5.1 min | `hidden` | 30.3 fps | 0.56 ms | ~19/s |
+| Minimized, 6.5 min | `hidden` | 30.3 fps | 0.70 ms | ~24/s |
+
+Canvas changes follow the camera's own frame rate (the dip at 5.1 min came from the camera, while the compositor kept drawing at 30 fps). The worker clock is not throttled when the huddle window is hidden, not even after the 5 minutes that trigger Chrome's intensive throttling of page timers, and the videos keep coming.
+
+The main Slack tab stayed visible during these tests. With the compositor in the huddle window it does not depend on the main tab, but the audio (Phase 2) will live there, so Phase 2 has to test the main tab in the background.
+
+CPU: drawing takes about 20 ms per second of the main thread. Chrome's total CPU, from `ps`, varied between 50 % and 127 % across all its processes (Slack, the huddle, the preview), too noisy to isolate the compositor. Still to measure: an on/off comparison, and a modest machine.
+
 ## Known issues
 
 - **Brief `empty` shot when the screen share stops.** For a moment Slack's re-render leaves no participant tiles, and the director goes `grid → empty → grid` within the same second, which fades through the background. Fix: ignore an `empty` state shorter than about a second and keep the last shot.
