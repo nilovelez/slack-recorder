@@ -1,0 +1,106 @@
+# Phase 0: huddle DOM reconnaissance
+
+Done on 2026-12-17 in Chrome on macOS, in a real huddle in the Make WordPress Slack (`app.slack.com`, Spanish UI), with four participants: the recording account without a camera, three with cameras, and one of them sharing their screen. Everything was inspected read-only from the page's JavaScript context.
+
+Selectors and classes below are what Slack served that day. They will change: they must live in a single `selectors.js` module.
+
+## Where things live
+
+The huddle is split across **two windows of the same browsing context**:
+
+| What | Where |
+|---|---|
+| Huddle connection and mixed audio | The main Slack tab (`app.slack.com/client/...`) |
+| Video tiles, screen share, active speaker | A **child window** opened by the main tab |
+
+### The huddle child window
+
+- The huddle view (cameras, screen share) is not rendered in the main tab. With the huddle collapsed, the main tab has **no `<video>` elements at all**, only the bottom bar (`[data-qa="huddle_bottom_bar_content"]`).
+- The button `[data-qa="huddle_bottom_bar_open_in_new_window_button"]` opens the huddle window, or brings it to the front if it is already open ("Traer la junta al frente").
+- The child window is created by Slack's `openWindow()` with `window.open(url, undefined, features)` and then populated by the main tab's React (it calls `ensureDoctype()` on it and copies the main tab's style sheets into it). Its `location.href` reports the main tab's URL; it has no URL of its own and is not a separate tab, so tab-based tooling (such as the Claude in Chrome tab group) does not see it.
+- Slack keeps child windows in an internal registry (`childWindowManager`, `windowCache[...].childWindowRef`) that is not exposed globally.
+- Window size during the test: 904×501.
+
+#### Reaching the child window from the main tab (diagnostic only)
+
+The only global that touches the registry is `window.syncStyleSheetsToChildWindows(styleSheet)`, which iterates over the child windows and calls `Array.from(child.document.head.querySelectorAll('link[rel=stylesheet]'))`. Wrapping `Array.from` for one call captures the child window:
+
+```js
+const orig = Array.from, wins = [];
+Array.from = function (x, ...rest) {
+  try {
+    if (x && x[0] && x[0].ownerDocument !== document) wins.push(x[0].ownerDocument.defaultView);
+  } catch (e) {}
+  return orig.call(this, x, ...rest);
+};
+try {
+  window.syncStyleSheetsToChildWindows({ dataset: {}, href: 'probe-none' });
+} finally {
+  Array.from = orig;
+}
+// wins[0] is the huddle window
+```
+
+This depends on Slack's internals and is only meant for diagnostics. For the extension, the cleaner path is a content script injected into the child window directly (`match_about_blank` / `match_origin_as_fallback` with `all_frames`), which still has to be verified.
+
+## Participants
+
+Each participant is a tile in the grid:
+
+- Grid: `[data-qa="huddle_grid_component"]` (`role="grid"`), rows `[data-qa^="huddle-grid_row"]`, tile wrappers `.p-huddle_grid_component__tile`.
+- Tile: `[data-qa^="huddle_peer_tile_userId_"]`, class `p-huddle_peer_tile`, `role="gridcell"`.
+  - The Slack user ID is the suffix of `data-qa` (for example `huddle_peer_tile_userId_U2SRWHG4C`).
+  - `data-huddle-tile-peer-id`: a per-session peer UUID, or `self` for the account running the browser.
+  - `aria-label`: "Ver el perfil de <Name>" (localized).
+  - A descendant `aria-label` gives the media state: "el vídeo está activado, el audio está activado" (localized).
+- Participants without a camera have no `<video>`, only their avatar.
+
+## Camera video
+
+- One `<video data-qa="free-willy-video-element" class="p-calls_video p-huddle_peer_tile__video">` inside each tile with an active camera (`autoplay`, `playsinline`, `muted`).
+- `srcObject` is a `MediaStream` with a single video track labelled `remote video`.
+- Resolution depends on what Slack decides to send. With 158 px tiles: 960×540, 640×360, 480×270 and 720×405, at 10 to 25 fps.
+
+## Screen share
+
+- A separate `<video data-qa="free-willy-video-element" class="p-calls_video p-huddles_screenshare_zoom_viewer--drawable">`, outside the grid:
+  `.p-huddle_content_active_view` → `.p-huddle_content_active_view__active_screenshare__container` (`role="gridcell"`) → button `aria-label="Ver más grande"` → `[data-qa="huddle_screenshare_zoom_viewer"]` → `.p-huddle_content_active_view__active_screenshare` → `<video>`.
+- **It arrived at 1920×1080 at about 15 fps while displayed at 519×292**: Slack sends the screen share at full resolution regardless of the window size.
+- Camera tiles keep their own videos while the screen is shared.
+- Related elements: `[data-qa="huddles-drawing-canvas"]` (drawing over the shared screen), `[data-qa="huddle_toolbar_screenshare_button"]`.
+- **Who is sharing is not exposed in the DOM**: the container only has `aria-label="Ver más grande"` and no tile is marked. First version: put the active speaker in the corner. To investigate: React props, or Slack's own notices.
+
+## Active speaker
+
+Observed with a `MutationObserver` on the grid (`attributes`, `subtree`, `childList`). When someone speaks, their tile gets:
+
+- `p-huddle_peer_tile__active_speaker` (plus `p-huddle_peer_tile__active_speaker_comp...`) on `.p-huddle_peer_tile__video_or_avatar_container`;
+- `p-huddle_peer_tile__overlay--active_speaker` on `.p-huddle_peer_tile__name_overlay`;
+- an `<img>` pointing to `active_speaker-*.gif` in the name overlay.
+
+`p-huddle_peer_tile__name_overlay--unmuted` marks an unmuted microphone. The indicator keeps working while the screen is shared.
+
+## Audio
+
+- A single `<audio data-qa="p-huddle_audio" class="p-huddle_audio">` attached to the main tab's `<body>`.
+- `srcObject` is a `MediaStream` with one track labelled `remote audio`: mono, 48 kHz. All attendees arrive **as a single mix**, so the active speaker must come from the DOM.
+- It can be captured from `srcObject` directly, without `chrome.tabCapture`, which also keeps Slack's notification sounds out of the recording.
+- The recording account's own microphone is not in that stream.
+
+## Canvas composition
+
+Drawing a tile's `<video>` (from the child window) onto a `<canvas>` created in the main tab with `drawImage`, then reading it back with `getImageData`, works: **the canvas is not tainted**.
+
+## Answered and open
+
+| Question | Answer |
+|---|---|
+| Accessible `<video>` elements? | Yes, in the huddle child window, with `MediaStream` |
+| Which participant owns each video? | `data-qa="huddle_peer_tile_userId_<ID>"` + name in `aria-label` |
+| Screen share identifiable? | Yes: `huddle_screenshare_zoom_viewer`, at 1080p |
+| Who is speaking? | Class `p-huddle_peer_tile__active_speaker` |
+| Canvas readable? | Yes |
+| Audio? | One mixed stream, `<audio data-qa="p-huddle_audio">` in the main tab |
+| Who is sharing? | **Open**: not in the DOM |
+| Content script injection into the child window | **Open**: to be verified in Phase 1 |
+| Behavior with the huddle window minimized or hidden | **Open** |
