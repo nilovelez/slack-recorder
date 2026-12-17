@@ -44,6 +44,7 @@ globalThis.SR = globalThis.SR || {};
       document.documentElement.dataset.srShot = shot.key;
     });
     SR.compositor.start();
+    SR.preview = SR.createPreviewButton(SR.compositor);
     if (SR.debug) {
       // Expose the canvas (hidden) so it can be inspected from outside.
       const canvas = SR.compositor.canvas;

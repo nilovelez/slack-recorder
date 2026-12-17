@@ -44,6 +44,33 @@ With `SR.debug` on (the default for now), the huddle window's `<html>` carries:
 
 The canvas is attached hidden as `#sr-compositor-canvas`, so it can be read from the main tab with `toDataURL()`.
 
+## Preview
+
+`content/preview.js` adds a small floating button, "Preview composition", at the top center of the huddle window. It opens a popup that plays `canvas.captureStream(30)` in a `<video>`. It has to be a button: Chrome only opens popups on a real user gesture, and the agent cannot click inside the huddle window.
+
 ## Live test log
 
 - 2026-12-17, DM huddle, two participants, one camera, screen share by the participant with the camera: shot `screenshare:<sharer>`, screen share full frame and the sharer's camera in the corner, worker clock.
+- 2026-12-17, same huddle, all four states through the preview popup, watched over a remote desktop connection. Reported as smooth, transitions included. Shot log (UTC):
+
+  ```
+  17:31:32 screenshare:U2SRWHG4C
+  18:14:50 grid                       (screen share stopped)
+  18:14:50 empty
+  18:14:50 grid
+  18:15:11 speaker:U2SRWHG4C          (speaking)
+  18:15:23 grid                       (silence)
+  18:15:43 screenshare:U2SRWHG4C
+  18:16:38 speaker:U2SRWHG4C
+  18:16:54 grid
+  18:16:59 speaker:U2SRWHG4C
+  18:17:13 grid
+  18:17:39 speaker:U2SRWHG4C
+  18:18:09 grid
+  ```
+
+  The participant without a camera showed as an initials card in the grid.
+
+## Known issues
+
+- **Brief `empty` shot when the screen share stops.** For a moment Slack's re-render leaves no participant tiles, and the director goes `grid → empty → grid` within the same second, which fades through the background. Fix: ignore an `empty` state shorter than about a second and keep the last shot.
