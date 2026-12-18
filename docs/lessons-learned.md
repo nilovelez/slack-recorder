@@ -37,3 +37,12 @@ Useful findings about the workflow, including dead ends and wrong assumptions.
 - **Keep a cheap logger running across steps.** A per-second logger was stopped right before a test the user then did without warning; a second, lighter logger still running caught the whole result.
 - **Logs catch what eyes miss.** The live test looked smooth, but the shot log showed a `grid → empty → grid` blip when the screen share stopped.
 - **Programmatic clicks do not open the huddle window.** `button.click()` on "Abrir la junta en una ventana nueva" did nothing: Chrome's popup blocker needs a real user gesture. Clicks inside the window, such as "Cambiar vista", do work programmatically. Two other members joined the test huddle in a public channel. Prefer a private channel or a DM for tests, and tell participants beforehand.
+
+## 2026-12-18: Phase 3, step 1 (never lose a recording)
+
+- **Check the file format before designing recovery.** Cutting a real recording at different bytes showed that a fragmented MP4 is readable when cut inside fragment data, but not at all when cut inside a fragment header (`moof`). Trimming to the last complete fragment fixes every case. Ten minutes with `head -c` and `ffprobe` settled what would otherwise have been a guess.
+- **Web Locks tell a live writer from a dead one.** A lock held by the huddle window while it records is released by Chrome when the window closes or crashes, and another window can wait on it. No heartbeats, no timeouts.
+- **A page that downloads twice with no click of its own gets a "download multiple files?" prompt.** A non-technical user would not know what to answer. Starting the download from the extension (`chrome.downloads.download`, which accepts the `blob:` URL the content script created in Slack's origin) avoids it. The user's "allow" on the test machine now hides it, so check the path in the logs, not on screen.
+- **A beforeunload prompt in the huddle window freezes the main tab too.** They share a renderer: a script in the main tab that closed the huddle window hung until the user answered the dialog. Closing it from a test script needs a deferred call (`setTimeout`), and dialogs need a human.
+- **Two Slack tabs on the test machine got in the way.** The user's own Slack tab took the saver role and the huddle, out of the agent's reach. Check which tabs are open before a live test.
+

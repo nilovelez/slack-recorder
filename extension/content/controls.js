@@ -133,7 +133,8 @@ SR.createControls = ({ compositor, preview }) => {
     render();
     try {
       const saved = await recorder.stop();
-      message = saved ? `Saved ${saved.fileName} (${(saved.bytes / 1e6).toFixed(1)} MB)` : '';
+      // The main Slack tab downloads it (see saver.js).
+      message = saved ? `Saving to Downloads: ${saved.fileName} (${(saved.bytes / 1e6).toFixed(1)} MB)` : '';
       console.info(PREFIX, 'saved', saved);
     } catch (error) {
       console.error(PREFIX, 'could not save the recording', error);

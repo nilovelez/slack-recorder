@@ -25,8 +25,39 @@ The complete file also logs "non monotonically increasing dts" warnings from the
 
 ### Conclusion
 
-A recording cut short is recoverable, but not always as it is: a cut inside a `moof` makes the whole file unreadable. **Recovery repairs the file first:** it walks the top-level boxes and truncates the file at the end of the last complete `moof` + `mdat` pair, which always gives a valid file (like the "fragment boundary" row). At most the last ~3 seconds are lost. This needs no library: box sizes are in the first 8 bytes of each box, and OPFS sync access handles can `truncate()` in place.
+A recording cut short is recoverable, but not always as it is: a cut inside a `moof` makes the whole file unreadable. **Recovery repairs the file first:** it walks the top-level boxes and truncates the file at the end of the last complete `moof` + `mdat` pair, which always gives a valid file (like the "fragment boundary" row). At most the last ~3 seconds are lost. This needs no library: box sizes are in the first 8 bytes of each box, and the download takes a `slice()` of the file up to that point, so the file in OPFS is not modified.
 
-## Watching the download (`downloads` permission)
+## Design (as built, version 0.3.1)
 
-Decided on 2026-12-18 (see the plan): the download is still started from the page with `<a download>`, and the service worker watches it with `chrome.downloads` to delete the OPFS file when Chrome reports it complete. Still to check in the implementation: that `chrome.downloads.onCreated` / `onChanged` see a download started by a content script from a `blob:` URL in Slack's origin, and how to match it to the recording (by file name).
+| Piece | What it does |
+|---|---|
+| `content/store.js` | OPFS helpers shared by both windows. Each recording is a media file plus a `<file>.json` sidecar with its state: `recording`, `finished`, `downloading` or `failed`. `playableLength()` walks the top-level MP4 boxes and returns the end of the last complete `moof` + `mdat` pair. |
+| `content/recorder.js` (huddle window) | Holds a Web Lock named after the file while it records and writes the sidecar only once the lock is held. On Stop it closes the file, sets the state to `finished` and releases the lock. It no longer downloads anything, and nothing is deleted by age. File names get `-2`, `-3`… if a recording with the same name is still in OPFS. |
+| `content/saver.js` (main Slack tab) | One tab per browser takes the saver role (Web Lock `slack-recorder:saver`). It scans OPFS when Slack loads and every 3 s. A `recording` file whose lock is held is watched (a lock request waits for it); when the lock is released it downloads the file, trimmed to its playable length if the state is still `recording`. A `finished` file is downloaded at once. On load, anything left behind (an unlocked `recording`, a `downloading` file whose download Chrome cannot confirm, a `failed` one, or a file with no sidecar) goes to a panel at the bottom right with **Save to Downloads** and **Discard** (which asks for confirmation). |
+| `background/service-worker.js` | Starts the download with `chrome.downloads.download()` (the `blob:` URL created by the content script in Slack's origin works) and answers status queries by download id, `blob:` URL or file name. It keeps no state. |
+
+The Web Lock is what tells "still recording" from "cut short": Chrome releases a lock when its document goes away, whether the window was closed, Slack closed it on leaving, or the renderer crashed.
+
+**Downloads are started by the extension, not by the page.** The first live test started them from the page with `<a download>`, and Chrome asked "download multiple files?" the second time the page downloaded something with no click of its own. Downloads started with `chrome.downloads.download()` do not get that prompt. The page path stays as a fallback if the service worker cannot be reached.
+
+## Live tests
+
+On 2026-12-18, Bender, DM huddle between the test account and the user, version 0.3.0 then 0.3.1.
+
+| Test | Result |
+|---|---|
+| Recordings from Phase 2 left in OPFS (no sidecar) | Panel on load, "A recording was left in the browser storage". **Save to Downloads**: downloaded, confirmed and removed from OPFS in 2 s; byte-identical to the original. Same again with the extension starting the download (0.3.1). |
+| **Discard** | After the confirmation (clicked by the user, since the dialog blocks the browser automation), the file was removed. |
+| Record 15 s, Stop | The main tab downloaded it right away (14.5 s, audio and video), then removed it from OPFS. |
+| Record, close the huddle window | Chrome showed the extension's "Leave site?" prompt (expected, it guards closing by hand). After confirming, the main tab saved it on its own, trimmed: 10.4 s of about 14, decodes cleanly. |
+| Record, Slack's "Salir de la junta" (leave) button | Slack closed the window with no prompt; the main tab saved it on its own, trimmed: 10.4 s of about 12. |
+| Record, reload the main Slack tab (simulated crash) | The huddle window died with it. After the reload the panel said "A recording was interrupted"; **Save to Downloads** gave 10.3 s, decodes cleanly. |
+| Record, the other participant leaves | Slack keeps the huddle and the window open with one person, so the recording goes on. Stop then saved 6 min 12 s normally. |
+
+At the end OPFS was empty.
+
+### Limits found
+
+- **Leaving or closing loses the last seconds.** The window is gone before the recorder can stop cleanly, so the file is trimmed to the last complete fragment: up to about 3.3 s plus the last 1-second chunk. In practice that is the "goodbye" at the very end. Backlog: stop cleanly when the leave button is pressed.
+- **Nothing ends a recording when everyone else leaves.** The person recording has to press Stop or leave. Backlog: stop on its own after some time alone in the huddle.
+- **A "Leave site?" prompt in the huddle window freezes the main tab too** (they share a renderer) until it is answered.

@@ -3,11 +3,10 @@
 // Chunks go to the origin private file system (OPFS) as they arrive, written
 // by a worker with a sync access handle, which writes in place: unlike
 // createWritable(), nothing waits for a final close, so what was recorded
-// survives if the window goes away. When recording stops, the file is saved
-// to the browser's downloads folder with no prompt.
+// survives if the window goes away. The recording's sidecar and Web Lock (see
+// store.js) tell the main Slack tab how it ended; the main tab saves it to
+// Downloads (see saver.js), because this window may be gone by then.
 globalThis.SR = globalThis.SR || {};
-
-SR.RECORDINGS_DIR = 'slack-recorder';
 
 SR.createRecorder = async ({ canvas, audioTrack, fps = 30, title = 'huddle' }) => {
   const MIME_TYPES = [
@@ -19,8 +18,36 @@ SR.createRecorder = async ({ canvas, audioTrack, fps = 30, title = 'huddle' }) =
   const format = MIME_TYPES.find((m) => MediaRecorder.isTypeSupported(m.type));
   if (!format) throw new Error('MediaRecorder supports none of the formats');
 
-  const fileName = `${fileBase(title)}.${format.ext}`;
-  await removeOldRecordings();
+  const store = SR.recordingStore;
+  // Never reuse the name of a recording still in OPFS (one started in the same
+  // minute may not be downloaded yet).
+  const base = fileBase(title);
+  let fileName = `${base}.${format.ext}`;
+  for (let n = 2; (await store.getFile(fileName)) || (await store.readMeta(fileName)); n += 1) {
+    fileName = `${base}-${n}.${format.ext}`;
+  }
+
+  // Hold the recording's lock until it stops (or this window goes away), and
+  // write the sidecar only once the lock is held, so the main tab never sees a
+  // "recording" file without its lock while it is being recorded.
+  let releaseLock = null;
+  await new Promise((locked, failed) => {
+    navigator.locks
+      .request(store.lockName(fileName), () => {
+        locked();
+        return new Promise((resolve) => {
+          releaseLock = resolve;
+        });
+      })
+      .catch(failed);
+  });
+  await store.writeMeta(fileName, {
+    file: fileName,
+    title,
+    mimeType: format.type,
+    state: 'recording',
+    startedAt: Date.now(),
+  });
 
   // Writer worker ---------------------------------------------------------------
 
@@ -76,8 +103,15 @@ SR.createRecorder = async ({ canvas, audioTrack, fps = 30, title = 'huddle' }) =
       }
     };
   });
-  writer.postMessage({ type: 'open', dir: SR.RECORDINGS_DIR, name: fileName });
-  await opened;
+  writer.postMessage({ type: 'open', dir: store.DIR, name: fileName });
+  try {
+    await opened;
+  } catch (error) {
+    writer.terminate();
+    await store.remove(fileName);
+    releaseLock();
+    throw error;
+  }
 
   // MediaRecorder ---------------------------------------------------------------
 
@@ -126,24 +160,11 @@ SR.createRecorder = async ({ canvas, audioTrack, fps = 30, title = 'huddle' }) =
     await closed;
     writer.terminate();
     videoTrack.stop();
-    return saveToDownloads();
-  }
-
-  async function saveToDownloads() {
-    const root = await navigator.storage.getDirectory();
-    const dir = await root.getDirectoryHandle(SR.RECORDINGS_DIR);
-    const file = await (await dir.getFileHandle(fileName)).getFile();
-    const href = URL.createObjectURL(file);
-    const a = document.createElement('a');
-    a.href = href;
-    a.download = fileName;
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    // The browser needs the URL until it has read the file.
-    setTimeout(() => URL.revokeObjectURL(href), 60_000);
-    return { fileName, bytes: file.size };
+    // The main tab is waiting for this lock: once released, it sees the
+    // "finished" state and saves the file to Downloads.
+    await store.updateMeta(fileName, { state: 'finished', stoppedAt: Date.now(), bytes: bytesWritten });
+    releaseLock();
+    return { fileName, bytes: bytesWritten };
   }
 
   return {
@@ -191,18 +212,5 @@ SR.createRecorder = async ({ canvas, audioTrack, fps = 30, title = 'huddle' }) =
     const pad = (n) => String(n).padStart(2, '0');
     const stamp = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
     return `huddle-${slug}-${stamp}`;
-  }
-
-  // Recordings stay in OPFS after being saved, in case the download failed.
-  // They are removed when a new recording starts, once older than a day.
-  async function removeOldRecordings() {
-    const root = await navigator.storage.getDirectory();
-    const dir = await root.getDirectoryHandle(SR.RECORDINGS_DIR, { create: true });
-    const limit = Date.now() - 24 * 3600 * 1000;
-    for await (const [name, handle] of dir.entries()) {
-      if (handle.kind !== 'file') continue;
-      const file = await handle.getFile();
-      if (file.lastModified < limit) await dir.removeEntry(name);
-    }
   }
 };
