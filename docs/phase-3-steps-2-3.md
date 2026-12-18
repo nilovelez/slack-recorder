@@ -60,6 +60,10 @@ No `tabs`, `storage`, `notifications`, `tabCapture` or `<all_urls>`.
 | Hint | With the huddle joined and its window closed, the bubble appeared above Slack's huddle bar. Clicking "Abrir en una ventana nueva" opened the huddle window, and the bubble went away. |
 | Popup | Rendered outside the extension with headless Chrome and the Spanish texts (the browser automation cannot open `chrome-extension://` pages). Fixed a width overflow (`box-sizing`). |
 
+## Release build test
+
+On 2026-12-18 the user loaded `dist/slack-huddle-recorder` (0.4.0) unpacked, with the development version turned off. In the main tab and the huddle window there were no `data-sr-*` attributes and no canvas in the page. A 10-second recording from the release build: the bar showed "● REC 00:00:08" and then "✓ Guardado en Descargas: …"; the file is 9.5 s, 1920×1080 H.264 + AAC, with both profile photos. Recording works with the canvas outside the page.
+
 ## Note for Phase 4
 
 Slack's trademark guidelines may not allow "Slack" at the start of a product name; names like "Huddle Recorder for Slack" are the usual form. To check before publishing.
