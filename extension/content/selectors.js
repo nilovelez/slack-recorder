@@ -14,6 +14,9 @@ SR.selectors = {
   tileName: '.p-huddle_peer_tile__name_overlay',
   tileVideo: 'video[data-qa="free-willy-video-element"]',
   activeSpeaker: '.p-huddle_peer_tile__active_speaker',
+  // Profile photo shown in the tile when there is no camera (served from
+  // ca.slack-edge.com, with no CORS headers: see avatars.js).
+  tileAvatar: 'img.c-base_icon',
 
   // Screen share. Its <video> sits in a different place in each view (zoom
   // viewer, grid tile, compact pane), but its class always mentions it.

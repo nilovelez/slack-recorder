@@ -122,11 +122,22 @@ SR.createCompositor = ({
       .join('');
   }
 
-  // Card for a participant without a usable camera.
+  // Card for a participant without a usable camera: their Slack profile photo
+  // in a circle, or their initials while it loads or if it cannot be loaded.
   function drawCard(participant, x, y, w, h) {
     ctx.fillStyle = CARD;
     ctx.fillRect(x, y, w, h);
     const radius = Math.min(w, h) * 0.18;
+    const photo = SR.avatars.get(participant.avatarUrl);
+    if (photo) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + h / 2, radius, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(photo, x + w / 2 - radius, y + h / 2 - radius, radius * 2, radius * 2);
+      ctx.restore();
+      return;
+    }
     ctx.fillStyle = '#4a4a4a';
     ctx.beginPath();
     ctx.arc(x + w / 2, y + h / 2, radius, 0, Math.PI * 2);

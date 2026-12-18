@@ -36,12 +36,14 @@ SR.huddleState = (() => {
     const nameEl = tile.querySelector(S.tileName);
     const name = (nameEl ? nameEl.textContent : tile.innerText).trim().split('\n')[0];
     const video = tile.querySelector(S.tileVideo);
+    const avatar = tile.querySelector(S.tileAvatar);
     return {
       userId,
       peerId: tile.getAttribute(S.tilePeerIdAttr),
       name,
       video,
       hasVideo: isLive(video),
+      avatarUrl: avatar && avatar.src ? avatar.src : null,
       speaking: Boolean(tile.querySelector(S.activeSpeaker)),
     };
   }
@@ -92,7 +94,7 @@ SR.huddleState = (() => {
     return JSON.stringify([
       s.compact,
       s.selfMuted,
-      s.participants.map((p) => [p.userId, p.peerId, p.name, p.hasVideo, p.speaking]),
+      s.participants.map((p) => [p.userId, p.peerId, p.name, p.hasVideo, p.speaking, p.avatarUrl]),
       s.cameraUserIds,
       s.screenshare ? [s.screenshare.video.className, s.screenshare.sharerUserId] : null,
     ]);

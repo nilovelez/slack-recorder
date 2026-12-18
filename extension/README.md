@@ -7,6 +7,7 @@ Work in progress (Phase 3). In the huddle window, the content scripts track the 
 - `content/selectors.js`: every Slack selector, in one place.
 - `content/huddle-state.js`: huddle state tracker; it activates only in the huddle window and observes its whole document.
 - `content/layout.js`: the director, which picks the shot (grid, speaker, screen share with picture-in-picture).
+- `content/avatars.js`: profile photos for the cards of participants without a camera, fetched by the service worker (Slack's CDN sends no CORS headers).
 - `content/compositor.js`: draws the shots on a 1920×1080 canvas, clocked from a worker.
 - `content/preview.js`: "Preview composition" button in the huddle window, which opens a popup with the composed video live.
 - `content/view-keeper.js`: switches the huddle window back to its expanded view when Slack makes it compact.
@@ -16,7 +17,7 @@ Work in progress (Phase 3). In the huddle window, the content scripts track the 
 - `content/controls.js`: floating Record / Pause / Stop bar in the huddle window.
 - `content/saver.js`: main Slack tab only; downloads finished and interrupted recordings, deletes them once Chrome confirms the download, and shows the recovery panel.
 - `content/main.js`: entry point; starts the compositor when the huddle view shows something to compose.
-- `background/service-worker.js`: starts downloads and reports their status (`downloads` permission).
+- `background/service-worker.js`: starts downloads and reports their status (`downloads` permission), and fetches profile photos (host permission for `*.slack-edge.com`).
 - `content/dev-reload.js` + `background/service-worker.js`: development reload hook. In diagnostic mode, setting `data-sr-dev-reload` on `<html>` reloads the extension from disk; for example, from the main tab, `huddleWindow.document.documentElement.dataset.srDevReload = Date.now()`. It is an attribute, not a message, because Slack's `document.open()` on the huddle window erases event listeners. Remove before distributing. It only works in documents that got the content scripts: a Slack tab opened before the extension was loaded did not, the huddle window opened afterwards does. Requests and errors are marked on `<html data-sr-reload-requested>` and `data-sr-reload-error`. The loaded version is on `<html data-sr-version>`.
 - `content/react-peers.js` (MAIN world): reads each huddle `<video>`'s participant from React props and writes it as `data-sr-peer-*` attributes; on the screen share video it is the sharer.
 

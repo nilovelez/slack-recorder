@@ -100,19 +100,15 @@ globalThis.SR = globalThis.SR || {};
       await download(name);
       return;
     }
-    if (meta.state === 'downloading') {
-      // Started before this tab was (re)loaded: was it completed?
+    if (meta.state === 'downloading' || meta.state === 'failed') {
+      // Started before this tab was (re)loaded: was it completed after all?
       const status = await downloadStatus({ fileName: name });
       if (status.found && status.state === 'complete' && status.exists) {
         await store.remove(name);
         event(name, 'download confirmed, removed');
       } else {
-        ask(entry, 'not-saved');
+        ask(entry, meta.state === 'failed' ? 'failed' : 'not-saved');
       }
-      return;
-    }
-    if (meta.state === 'failed') {
-      ask(entry, 'failed');
     }
   }
 
@@ -168,6 +164,14 @@ globalThis.SR = globalThis.SR || {};
     for (;;) {
       await sleep(STATUS_MS);
       const status = await downloadStatus(query);
+      if (status.orphaned) {
+        // The extension was reloaded or updated while Slack was open: this
+        // script can no longer ask about the download. Leave it as
+        // "downloading"; the next Slack load checks it by file name.
+        handling.delete(name);
+        event(name, 'cannot confirm the download (extension reloaded); left for the next Slack load');
+        return;
+      }
       if (status.found && status.state === 'complete') {
         URL.revokeObjectURL(url);
         await store.remove(name);
@@ -192,7 +196,8 @@ globalThis.SR = globalThis.SR || {};
 
   async function downloadStatus(query) {
     const status = await sendToWorker({ type: 'sr-download-status', ...query });
-    return status && !status.error ? status : { found: false, error: status && status.error };
+    if (status && !status.error) return status;
+    return { found: false, error: status && status.error, orphaned: !chrome.runtime.id };
   }
 
   async function sendToWorker(message) {

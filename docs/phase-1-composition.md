@@ -111,3 +111,14 @@ CPU: drawing takes about 20 ms per second of the main thread. Chrome's total CPU
 
 - **Brief `empty` shot when the screen share stops.** For a moment Slack's re-render leaves no participant tiles, and the director went `grid → empty → grid` within the same second, fading through the background. Fixed: when the huddle view has no tiles for less than 1 s (`holdEmptyMs`), the compositor skips drawing and the last frame stays on the canvas. Held frames are counted in `data-sr-perf` (`frozenFrames`).
 - **Slack switches the huddle window to compact mode when a screen share starts.** Found while testing the fix above: on each new screen share the window shrank to 807×527 and went to the compact view, with no participant tiles. Only the screen share `<video>` (`p-presented_items_pane__screenshare`) and an unidentified floating camera (`p-presented_items_pane__video`) are left, so the director went to `empty` after the 1 s hold. In the first live test this did not show because the window had been switched back to the expanded view by hand after the share started. Fixed with both measures in [Compact view](#compact-view).
+
+## Profile photos on the cards (added on 2026-12-18)
+
+Participants without a camera were drawn as a card with their initials. Now the card shows their Slack profile photo in the same circle, with the initials as the fallback.
+
+- **Where the photo is:** each tile has an `<img class="c-base_icon">` (selector `tileAvatar`), a 512×512 JPEG from `ca.slack-edge.com`. The state tracker reads its `src` as `avatarUrl`; the URL is never built by hand.
+- **Why it cannot be drawn directly:** `ca.slack-edge.com` sends no CORS headers (checked with `curl -H 'Origin: https://app.slack.com'`). Drawing the `<img>` would taint the canvas and break `captureStream()`; loading it with `crossOrigin = "anonymous"` fails to decode, and `fetch()` from the page fails.
+- **How:** the service worker fetches it, with a host permission for `https://*.slack-edge.com/*` (any subdomain, in case Slack moves its photos within its CDN), and sends it back as base64; `content/avatars.js` turns it into an `ImageBitmap`, which does not taint the canvas. Each photo is fetched once.
+- **Fallback:** a URL outside `*.slack-edge.com`, a failed fetch or no photo leaves the initials. The recording is never affected.
+
+Checked live (version 0.3.2): both cards showed the photos, `toDataURL()` on the canvas still worked (not tainted), and a recording showed them.

@@ -61,3 +61,9 @@ At the end OPFS was empty.
 - **Leaving or closing loses the last seconds.** The window is gone before the recorder can stop cleanly, so the file is trimmed to the last complete fragment: up to about 3.3 s plus the last 1-second chunk. In practice that is the "goodbye" at the very end. Backlog: stop cleanly when the leave button is pressed.
 - **Nothing ends a recording when everyone else leaves.** The person recording has to press Stop or leave. Backlog: stop on its own after some time alone in the huddle.
 - **A "Leave site?" prompt in the huddle window freezes the main tab too** (they share a renderer) until it is answered.
+
+### Fix after the tests: the extension reloaded or updated while Slack is open
+
+Found on 2026-12-18 (version 0.3.2). Reloading the extension leaves the main tab's `saver.js` orphaned: it keeps running but can no longer reach the extension (`chrome.runtime.id` is undefined). It fell back to downloading from the page, which worked, but could not confirm the download, marked it `failed` after 60 s and would have asked to save it again on the next load. The same happens when the Chrome Web Store updates the extension during a huddle.
+
+Version 0.3.3: an orphaned saver leaves the recording as `downloading`, and on load both `downloading` and `failed` recordings are first looked up in Chrome's downloads by file name; only one that is not found complete goes to the panel. Checked live: the recording left by the orphaned saver was confirmed and removed on the next load, with no panel.

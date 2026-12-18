@@ -4,7 +4,7 @@ Where the project stands and how to pick it up. Last updated on 2026-12-18, afte
 
 ## Status
 
-A Chrome extension (Manifest V3, unpacked, version 0.3.1) that records a Slack huddle opened in Chrome as one composed 1080p MP4, Zoom style:
+A Chrome extension (Manifest V3, unpacked, version 0.3.3) that records a Slack huddle opened in Chrome as one composed 1080p MP4, Zoom style:
 
 - **Phase 0, reconnaissance:** done. [phase-0-recon.md](phase-0-recon.md)
 - **Phase 1, live composition:** done. [phase-1-composition.md](phase-1-composition.md)
@@ -22,6 +22,7 @@ Git: branch `main`, pushed to https://github.com/nilovelez/slack-recorder (publi
 - Compositor: 1920×1080 canvas at 30 fps, clocked from a worker, working with the huddle window covered or minimized.
 - Recording: canvas plus the attendees' mixed audio (from the main tab) plus the recording person's microphone (muted when muted in Slack); MP4 H.264 High + AAC, 3 Mb/s video target; chunks written to OPFS by a worker.
 - Saving: the main Slack tab downloads each recording when it stops, or on its own when the huddle window goes away while recording (trimmed to the last complete fragment), and deletes it from OPFS once Chrome confirms the download (`downloads` permission). When Slack opens, a panel offers to save or discard anything left behind by a crash or a failed download.
+- Participants without a camera are shown with their Slack profile photo (fetched by the extension, host permission `*.slack-edge.com`), or their initials if it cannot be loaded.
 - Control bar in the huddle window: Record, Pause/Resume, Stop, time and size, Preview.
 - The Slack desktop app's green frame around shared screens is covered (pixel for pixel, only when detected).
 - Shared desktop audio (Slack's "share audio") is recorded, mixed with the voices.
