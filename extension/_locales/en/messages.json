@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "Slack Huddle Recorder" },
+  "extName": { "message": "Huddle Recorder for Slack" },
   "extDescription": {
     "message": "Records Slack huddles opened in Chrome as one automatically composed video: grid, active speaker and screen share."
   },
@@ -34,7 +34,7 @@
   },
   "close": { "message": "Close" },
 
-  "previewWindowTitle": { "message": "Slack Huddle Recorder: preview" },
+  "previewWindowTitle": { "message": "Huddle Recorder for Slack: preview" },
 
   "hintText": { "message": "To record this huddle, open it in its own window." },
   "hintButton": { "message": "Open in a new window" },

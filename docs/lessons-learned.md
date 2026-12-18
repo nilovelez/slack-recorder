@@ -58,3 +58,10 @@ Useful findings about the workflow, including dead ends and wrong assumptions.
 - **Slack opens the huddle window by itself when joining** once it has been used in window mode, with a preview and an "Entrar" button; closing that preview cancels the join.
 
 - **Running an installed app's binary can trip macOS's App Management protection.** Launching `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --headless` from the agent's shell made macOS show "Privacy & Security: Claude was prevented from modifying apps on your Mac". Nothing needed changing and the screenshot was produced anyway; there is no need to allow it. Prefer a scratch browser profile (`--user-data-dir` in the scratch folder) or the built-in browser next time.
+
+## 2026-12-18: Phase 4, publishing
+
+- **Check the brand rules before naming.** Slack's brand terms allow "Slack" only as an adjective before a description of its service and forbid its logo; the Web Store forbids implying endorsement. Knowing this up front made the name a quick, informed decision (the user kept "for Slack" and accepted the risk).
+- **Render store images from HTML with Playwright.** `playwright-core` (global, `npm link`) and its own Chromium render 1280×800 screenshots without touching the installed Chrome. The extension's real `popup.html` can be framed in them, with `chrome.i18n` stubbed by `addInitScript`.
+- **Real recordings make poor store screenshots by default.** The available test recordings showed a dark desktop and a home camera; a clean demo needs content made to be shown.
+- **The Web Store summary is the manifest description and has a 132-character limit**, per language: the Spanish one was 148.

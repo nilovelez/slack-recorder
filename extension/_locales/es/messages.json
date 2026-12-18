@@ -1,7 +1,7 @@
 {
-  "extName": { "message": "Slack Huddle Recorder" },
+  "extName": { "message": "Huddle Recorder for Slack" },
   "extDescription": {
-    "message": "Graba las juntas (huddles) de Slack abiertas en Chrome como un único vídeo compuesto automáticamente: cuadrícula, quien habla y pantalla compartida."
+    "message": "Graba las juntas (huddles) de Slack en Chrome como un solo vídeo, compuesto solo: cuadrícula, quien habla y pantalla compartida."
   },
 
   "record": { "message": "● Grabar" },
@@ -34,7 +34,7 @@
   },
   "close": { "message": "Cerrar" },
 
-  "previewWindowTitle": { "message": "Slack Huddle Recorder: vista previa" },
+  "previewWindowTitle": { "message": "Huddle Recorder for Slack: vista previa" },
 
   "hintText": { "message": "Para grabar esta junta, ábrela en su propia ventana." },
   "hintButton": { "message": "Abrir en una ventana nueva" },

@@ -21,7 +21,7 @@ Plan: [phase-3-plan.md](phase-3-plan.md), sections 2 and 3. Done on 2026-12-18 (
 
 ### Languages
 
-All interface texts are in `_locales/en/messages.json` and `_locales/es/messages.json` (English by default, `default_locale: en`), read with `chrome.i18n.getMessage()` through `SR.t()` (`content/i18n.js`) and, in the popup, `data-i18n` attributes. Chrome picks the language of the browser. The Spanish texts say "junta", the word Slack's Spanish interface uses for a huddle. The extension name stays "Slack Huddle Recorder" in both languages (see the Phase 4 note below).
+All interface texts are in `_locales/en/messages.json` and `_locales/es/messages.json` (English by default, `default_locale: en`), read with `chrome.i18n.getMessage()` through `SR.t()` (`content/i18n.js`) and, in the popup, `data-i18n` attributes. Chrome picks the language of the browser. The Spanish texts say "junta", the word Slack's Spanish interface uses for a huddle. The extension name is the same in both languages ("Slack Huddle Recorder" at the time; renamed in Phase 4, see [phase-4-publishing.md](phase-4-publishing.md)).
 
 To add a language: copy `_locales/en/messages.json` to `_locales/<code>/messages.json` and translate the `message` values.
 
