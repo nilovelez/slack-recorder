@@ -10,6 +10,8 @@ Approved on 2026-12-17. Not started.
 
 - **Stop and save on its own** when the person recording leaves the huddle or the huddle ends. Today the huddle window would close and the recording would stay in OPFS, never downloaded. Detect the exit (the leave button, or the huddle state going away) and save before the window closes.
 - **Recover an interrupted recording** (Chrome crash, window closed by mistake, computer off). What was recorded stays in OPFS (`slack-recorder/` in Slack's origin). Next time Slack opens, offer "Save the interrupted recording". First check that an MP4 cut short by MediaRecorder still plays (it is fragmented, so it should up to the last complete fragment). OPFS belongs to Slack's origin, so the recovery UI has to live in a Slack page, not in the extension popup.
+- **Delete each file once it is really in Downloads.** Decided on 2026-12-18: the extension asks for the `downloads` permission as a required permission (shown at install as "Manage your downloads"). The download is still started from the page; the service worker watches it with `chrome.downloads` and, when Chrome reports it complete, the file is deleted from OPFS. Nothing is deleted by age any more (Phase 2 deleted files older than 24 hours because the page cannot tell when a download finishes).
+- **Safety net on every Slack load:** check OPFS for anything left behind (a recording cut short, or a download that failed or never completed) and offer to save it or discard it.
 
 ## 2. Guidance for non-technical users
 
