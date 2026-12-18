@@ -49,3 +49,10 @@ Useful findings about the workflow, including dead ends and wrong assumptions.
 - **A CDN with no CORS headers needs the extension, not the page.** Slack's profile photos (`ca.slack-edge.com`) cannot be read by the page: `fetch()` fails, `crossOrigin = "anonymous"` does not decode, and drawing the plain `<img>` taints the canvas. The service worker can fetch them with a host permission and pass the bytes back.
 - **Reloading the extension orphans content scripts in open tabs.** They keep running, but `chrome.runtime` calls fail with "Extension context invalidated" and `chrome.runtime.id` is undefined. Code that talks to the service worker has to expect it: it is also what happens when the Web Store updates the extension during a huddle.
 - **The browser tool gives up after 45 s.** A test script that waits longer times out on the agent's side (the page keeps running it); split long waits into several calls.
+
+## 2026-12-18: Phase 3, steps 2 and 3 (guidance and release build)
+
+- **A click inside your own click keeps the user gesture.** Opening the huddle window needs a real gesture, so a programmatic `click()` on Slack's button does nothing by itself, but called from the handler of a button the user clicked (the extension's hint), it opens the window.
+- **"Is the window open?" is easier to publish than to detect.** Slack's huddle bar in the main tab looks the same with or without the huddle window. A Web Lock held by the huddle window answers it exactly, and Chrome releases it when the window goes away.
+- **The browser automation cannot open `chrome-extension://` pages.** To look at the popup, render its HTML with a stub of `chrome.i18n` in headless Chrome (`--headless=new --screenshot`). An unpacked extension's ID is the first 32 hex digits of the SHA-256 of its folder path, mapped to `a`–`p`, if it is ever needed.
+- **Slack opens the huddle window by itself when joining** once it has been used in window mode, with a preview and an "Entrar" button; closing that preview cancels the join.

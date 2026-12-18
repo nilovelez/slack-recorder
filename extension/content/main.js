@@ -4,6 +4,7 @@ globalThis.SR = globalThis.SR || {};
 (() => {
   const PREFIX = '[slack-recorder]';
   // Diagnostic mode: log state changes and mirror them on <html data-sr-state>.
+  // Set to false by scripts/build.mjs for the release build.
   SR.debug = true;
 
   function summarize(state) {
@@ -45,6 +46,15 @@ globalThis.SR = globalThis.SR || {};
 
   // Start composing the first time the huddle view shows something to compose,
   // so the preview works before recording; drawing costs well under 1 ms a frame.
+  // Tell the main tab (hint.js) that the huddle window is open, for as long as
+  // this document lives.
+  SR.HUDDLE_WINDOW_LOCK = 'slack-recorder:huddle-window';
+  const stopLocking = SR.huddleState.subscribe((state) => {
+    if (!state) return;
+    stopLocking();
+    navigator.locks.request(SR.HUDDLE_WINDOW_LOCK, () => new Promise(() => {}));
+  });
+
   const stopWaiting = SR.huddleState.subscribe((state) => {
     if (!state || !(state.hasTiles || state.screenshare) || SR.compositor) return;
     stopWaiting();

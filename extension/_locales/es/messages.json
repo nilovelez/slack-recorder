@@ -1,0 +1,85 @@
+{
+  "extName": { "message": "Slack Huddle Recorder" },
+  "extDescription": {
+    "message": "Graba las juntas (huddles) de Slack abiertas en Chrome como un único vídeo compuesto automáticamente: cuadrícula, quien habla y pantalla compartida."
+  },
+
+  "record": { "message": "● Grabar" },
+  "recordTitle": { "message": "Empezar a grabar esta junta" },
+  "pause": { "message": "❚❚ Pausar" },
+  "pauseTitle": { "message": "Pausar la grabación" },
+  "resume": { "message": "▶ Reanudar" },
+  "resumeTitle": { "message": "Reanudar la grabación" },
+  "stop": { "message": "■ Detener" },
+  "stopTitle": { "message": "Detener y guardar la grabación en Descargas" },
+  "preview": { "message": "Vista previa" },
+  "previewTitle": { "message": "Abrir una vista previa en directo del vídeo compuesto" },
+  "statusRecording": { "message": "REC" },
+  "statusPaused": { "message": "En pausa" },
+  "saving": { "message": "Guardando…" },
+  "savedTo": {
+    "message": "✓ Guardado en Descargas: $FILE$",
+    "placeholders": { "file": { "content": "$1", "example": "huddle-equipo-2026-12-18-1430.mp4" } }
+  },
+  "saveFailed": { "message": "⚠ No se ha podido guardar. Mira la pestaña de Slack." },
+  "startFailed": {
+    "message": "No se ha podido empezar: $ERROR$",
+    "placeholders": { "error": { "content": "$1", "example": "Permission denied" } }
+  },
+
+  "reminderTitle": { "message": "Grabación iniciada" },
+  "reminderAnnounce": { "message": "Avisa a los asistentes de que estás grabando." },
+  "reminderVisible": {
+    "message": "Mantén esta ventana visible, aunque sea en parte: no la minimices ni la tapes del todo."
+  },
+  "close": { "message": "Cerrar" },
+
+  "previewWindowTitle": { "message": "Slack Huddle Recorder: vista previa" },
+
+  "hintText": { "message": "Para grabar esta junta, ábrela en su propia ventana." },
+  "hintButton": { "message": "Abrir en una ventana nueva" },
+
+  "reasonInterrupted": {
+    "message": "Una grabación se interrumpió (Chrome o el ordenador se cerraron mientras se grababa)."
+  },
+  "reasonUnknown": { "message": "Quedó una grabación en el almacenamiento del navegador." },
+  "reasonNotSaved": { "message": "Puede que una grabación no llegara a la carpeta Descargas." },
+  "reasonFailed": { "message": "Una grabación no se pudo guardar en Descargas." },
+  "reasonEmpty": { "message": "Una grabación se interrumpió antes de que se pudiera guardar nada." },
+  "saveToDownloads": { "message": "Guardar en Descargas" },
+  "discard": { "message": "Descartar" },
+  "discardConfirm": {
+    "message": "¿Borrar $FILE$ del almacenamiento del navegador? No se podrá recuperar.",
+    "placeholders": { "file": { "content": "$1", "example": "huddle-equipo-2026-12-18-1430.mp4" } }
+  },
+  "toastSaving": {
+    "message": "Guardando $FILE$ en Descargas…",
+    "placeholders": { "file": { "content": "$1", "example": "huddle-equipo-2026-12-18-1430.mp4" } }
+  },
+  "toastSaved": {
+    "message": "Guardado en Descargas: $FILE$",
+    "placeholders": { "file": { "content": "$1", "example": "huddle-equipo-2026-12-18-1430.mp4" } }
+  },
+  "noticeWindowClosed": { "message": "La ventana de la junta se cerró mientras se grababa." },
+  "noticeCutShort": { "message": "Una grabación se cortó antes de tiempo." },
+
+  "popupIntro": {
+    "message": "Graba una junta (huddle) de Slack como un único vídeo, con el audio de todos, listo para publicar."
+  },
+  "popupStepsTitle": { "message": "Cómo grabar" },
+  "popupStep1": { "message": "Abre Slack en Chrome (app.slack.com), no en la aplicación de Slack." },
+  "popupStep2": { "message": "Entra en la junta." },
+  "popupStep3": {
+    "message": "Abre la junta en su propia ventana (con el botón de la barra de la junta, o con el aviso que muestra la extensión)."
+  },
+  "popupStep4": { "message": "Pulsa ● Grabar arriba en la ventana de la junta y avisa a los asistentes." },
+  "popupStep5": { "message": "Al terminar, pulsa ■ Detener. El vídeo se guarda en tu carpeta Descargas." },
+  "popupVisibleTitle": { "message": "Mantén visible la ventana de la junta" },
+  "popupVisible": {
+    "message": "Basta con que se vea un trozo. Si está minimizada o tapada del todo, Slack no muestra las pantallas compartidas ni las cámaras nuevas, y no se graban."
+  },
+  "popupSafeTitle": { "message": "No se pierde nada" },
+  "popupSafe": {
+    "message": "Si sales de la junta o cierras su ventana mientras grabas, el vídeo se guarda igualmente. Si Chrome se cierra, Slack te ofrece guardarlo la próxima vez que lo abras."
+  }
+}

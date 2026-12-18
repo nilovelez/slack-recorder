@@ -1,17 +1,35 @@
 {
   "manifest_version": 3,
-  "name": "Slack Huddle Recorder",
-  "version": "0.3.3",
-  "description": "Composes Slack huddles (grid, active speaker, screen share) into a single video.",
+  "name": "__MSG_extName__",
+  "version": "0.4.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
   "permissions": ["downloads"],
   "host_permissions": ["https://*.slack-edge.com/*"],
   "background": {
     "service_worker": "background/service-worker.js"
   },
+  "web_accessible_resources": [
+    { "resources": ["icons/icon-32.png"], "matches": ["https://app.slack.com/*"] }
+  ],
   "content_scripts": [
     {
       "matches": ["https://app.slack.com/*"],
       "js": [
+        "content/i18n.js",
         "content/selectors.js",
         "content/huddle-state.js",
         "content/layout.js",
@@ -25,6 +43,7 @@
         "content/view-keeper.js",
         "content/main.js",
         "content/saver.js",
+        "content/hint.js",
         "content/dev-reload.js"
       ],
       "run_at": "document_start",

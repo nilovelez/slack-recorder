@@ -86,13 +86,13 @@ globalThis.SR = globalThis.SR || {};
           await download(name);
         } else {
           event(name, 'huddle window closed while recording');
-          await download(name, { notice: 'The huddle window closed while recording.' });
+          await download(name, { notice: SR.t('noticeWindowClosed') });
         }
       } else if (atLoad) {
         ask(entry, 'interrupted');
       } else {
         // Cut short since this tab was opened, without being seen recording.
-        await download(name, { notice: 'A recording was cut short.' });
+        await download(name, { notice: SR.t('noticeCutShort') });
       }
       return;
     }
@@ -158,7 +158,7 @@ globalThis.SR = globalThis.SR || {};
       a.remove();
       event(name, `download started by the page (${(startResult && startResult.error) || 'no answer'})`);
     }
-    showToast(`${notice ? notice + ' ' : ''}Saving ${name} to Downloads…`);
+    showToast(`${notice ? notice + ' ' : ''}${SR.t('toastSaving', name)}`);
 
     const started = Date.now();
     for (;;) {
@@ -177,7 +177,7 @@ globalThis.SR = globalThis.SR || {};
         await store.remove(name);
         handling.delete(name);
         event(name, 'download complete, removed');
-        showToast(`Saved to Downloads: ${name}`);
+        showToast(SR.t('toastSaved', name));
         return;
       }
       const failed =
@@ -213,11 +213,11 @@ globalThis.SR = globalThis.SR || {};
   // Panel: recordings that need a decision ------------------------------------
 
   const REASONS = {
-    interrupted: 'A recording was interrupted (Chrome or the computer closed while recording).',
-    unknown: 'A recording was left in the browser storage.',
-    'not-saved': 'A recording may not have reached your Downloads folder.',
-    failed: 'A recording could not be saved to Downloads.',
-    empty: 'A recording was interrupted before anything could be saved.',
+    interrupted: 'reasonInterrupted',
+    unknown: 'reasonUnknown',
+    'not-saved': 'reasonNotSaved',
+    failed: 'reasonFailed',
+    empty: 'reasonEmpty',
   };
 
   function ask(entry, reason) {
@@ -255,14 +255,14 @@ globalThis.SR = globalThis.SR || {};
     }
     panel.replaceChildren();
     const heading = document.createElement('div');
-    heading.textContent = 'Slack Huddle Recorder';
+    heading.textContent = SR.t('extName');
     heading.style.cssText = 'font-weight:700;margin-bottom:8px';
     panel.append(heading);
     for (const [name, { entry, reason }] of pending) {
       const row = document.createElement('div');
       row.style.cssText = 'padding:8px 0;border-top:1px solid #3f3f3f';
       const text = document.createElement('div');
-      text.textContent = REASONS[reason] || REASONS.unknown;
+      text.textContent = SR.t(REASONS[reason] || REASONS.unknown);
       const detail = document.createElement('div');
       const size = entry.file ? ` · ${(entry.file.size / 1e6).toFixed(1)} MB` : '';
       detail.textContent = `${name}${size}`;
@@ -271,7 +271,7 @@ globalThis.SR = globalThis.SR || {};
       buttons.style.cssText = 'display:flex;gap:6px';
       if (reason !== 'empty') {
         buttons.append(
-          button('Save to Downloads', '#007a5a', () => {
+          button(SR.t('saveToDownloads'), '#007a5a', () => {
             pending.delete(name);
             renderPanel();
             download(name).catch((error) =>
@@ -281,8 +281,8 @@ globalThis.SR = globalThis.SR || {};
         );
       }
       buttons.append(
-        button('Discard', '#3f3f3f', async () => {
-          const ok = window.confirm(`Delete ${name} from the browser storage? It cannot be recovered.`);
+        button(SR.t('discard'), '#3f3f3f', async () => {
+          const ok = window.confirm(SR.t('discardConfirm', name));
           if (!ok) return;
           await store.remove(name);
           pending.delete(name);

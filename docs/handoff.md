@@ -4,12 +4,12 @@ Where the project stands and how to pick it up. Last updated on 2026-12-18, afte
 
 ## Status
 
-A Chrome extension (Manifest V3, unpacked, version 0.3.3) that records a Slack huddle opened in Chrome as one composed 1080p MP4, Zoom style:
+A Chrome extension (Manifest V3, unpacked, version 0.4.0) that records a Slack huddle opened in Chrome as one composed 1080p MP4, Zoom style:
 
 - **Phase 0, reconnaissance:** done. [phase-0-recon.md](phase-0-recon.md)
 - **Phase 1, live composition:** done. [phase-1-composition.md](phase-1-composition.md)
 - **Phase 2, recording:** done and tested, including a 31-minute recording. [phase-2-recording.md](phase-2-recording.md)
-- **Phase 3, usable by anyone:** in progress. [phase-3-plan.md](phase-3-plan.md). Step 1 (never lose a recording) done and tested: [phase-3-step-1.md](phase-3-step-1.md).
+- **Phase 3, usable by anyone:** done. [phase-3-plan.md](phase-3-plan.md). Step 1 (never lose a recording): [phase-3-step-1.md](phase-3-step-1.md). Steps 2 and 3 (guidance, English and Spanish, icon, release build): [phase-3-steps-2-3.md](phase-3-steps-2-3.md).
 
 The design is in [design.md](design.md), pending ideas in [backlog.md](backlog.md), dead ends and lessons in [lessons-learned.md](lessons-learned.md).
 
@@ -23,6 +23,8 @@ Git: branch `main`, pushed to https://github.com/nilovelez/slack-recorder (publi
 - Recording: canvas plus the attendees' mixed audio (from the main tab) plus the recording person's microphone (muted when muted in Slack); MP4 H.264 High + AAC, 3 Mb/s video target; chunks written to OPFS by a worker.
 - Saving: the main Slack tab downloads each recording when it stops, or on its own when the huddle window goes away while recording (trimmed to the last complete fragment), and deletes it from OPFS once Chrome confirms the download (`downloads` permission). When Slack opens, a panel offers to save or discard anything left behind by a crash or a failed download.
 - Participants without a camera are shown with their Slack profile photo (fetched by the extension, host permission `*.slack-edge.com`), or their initials if it cannot be loaded.
+- Guidance: popup on the extension icon with the steps, a hint in the Slack tab when the huddle window is not open (with a button that opens it), a non-blocking reminder when recording starts. English and Spanish.
+- Release build: `node scripts/build.mjs`, without the development and diagnostic code.
 - Control bar in the huddle window: Record, Pause/Resume, Stop, time and size, Preview.
 - The Slack desktop app's green frame around shared screens is covered (pixel for pixel, only when detected).
 - Shared desktop audio (Slack's "share audio") is recorded, mixed with the voices.
@@ -36,9 +38,7 @@ Git: branch `main`, pushed to https://github.com/nilovelez/slack-recorder (publi
 
 ## Next step
 
-Phase 3, step 2: **guidance for non-technical users** (see [phase-3-plan.md](phase-3-plan.md)): extension popup with the steps, hint in the Slack tab when the huddle window is not open, a non-blocking reminder when recording starts (announce it, keep the window visible), and a clearer control bar.
-
-Then step 3 (release build without the diagnostic and development code; English and Spanish). The icon is in `assets/` (designed by the user). Ask for as few permissions as possible.
+Phase 4, publishing (not started; needs the user's go-ahead): license (GPL proposed), README for users, privacy policy, the extension's name (check Slack's trademark rules), and the Chrome Web Store listing. Before it, the release build could be given to a meetup group to try. Pending ideas are in [backlog.md](backlog.md).
 
 ## How to resume the tests
 

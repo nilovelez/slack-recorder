@@ -4,6 +4,7 @@ Work in progress (Phase 3). In the huddle window, the content scripts track the 
 
 ## Content scripts
 
+- `content/i18n.js`: `SR.t()`, the interface texts from `_locales/` (English and Spanish).
 - `content/selectors.js`: every Slack selector, in one place.
 - `content/huddle-state.js`: huddle state tracker; it activates only in the huddle window and observes its whole document.
 - `content/layout.js`: the director, which picks the shot (grid, speaker, screen share with picture-in-picture).
@@ -16,6 +17,7 @@ Work in progress (Phase 3). In the huddle window, the content scripts track the 
 - `content/recorder.js`: MediaRecorder on the canvas and the mixed audio, written to OPFS as it records.
 - `content/controls.js`: floating Record / Pause / Stop bar in the huddle window.
 - `content/saver.js`: main Slack tab only; downloads finished and interrupted recordings, deletes them once Chrome confirms the download, and shows the recovery panel.
+- `content/hint.js`: main Slack tab only; a hint above Slack's huddle bar when the huddle window is not open, with a button that opens it.
 - `content/main.js`: entry point; starts the compositor when the huddle view shows something to compose.
 - `background/service-worker.js`: starts downloads and reports their status (`downloads` permission), and fetches profile photos (host permission for `*.slack-edge.com`).
 - `content/dev-reload.js` + `background/service-worker.js`: development reload hook. In diagnostic mode, setting `data-sr-dev-reload` on `<html>` reloads the extension from disk; for example, from the main tab, `huddleWindow.document.documentElement.dataset.srDevReload = Date.now()`. It is an attribute, not a message, because Slack's `document.open()` on the huddle window erases event listeners. Remove before distributing. It only works in documents that got the content scripts: a Slack tab opened before the extension was loaded did not, the huddle window opened afterwards does. Requests and errors are marked on `<html data-sr-reload-requested>` and `data-sr-reload-error`. The loaded version is on `<html data-sr-version>`.
@@ -30,3 +32,13 @@ The huddle window should be in its expanded view, the only one with participant 
 3. If a huddle window is already open, close it and open it again from the huddle bar ("Abrir la junta en una ventana nueva"): content scripts only reach documents created after the extension loads.
 
 Console messages are prefixed with `[slack-recorder]`.
+
+## Other files
+
+- `popup/`: the popup of the extension icon, with the steps to record.
+- `_locales/`: interface texts. English is the default; Chrome picks the browser's language.
+- `icons/`: the extension icon (source in `../assets/`).
+
+## Release build
+
+`node scripts/build.mjs` (from the repository root) builds `dist/slack-huddle-recorder/` and `dist/slack-huddle-recorder-<version>.zip` without the development reload hook and with diagnostic mode off. See [docs/phase-3-steps-2-3.md](../docs/phase-3-steps-2-3.md#build-script).

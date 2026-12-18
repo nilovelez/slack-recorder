@@ -1,0 +1,85 @@
+{
+  "extName": { "message": "Slack Huddle Recorder" },
+  "extDescription": {
+    "message": "Records Slack huddles opened in Chrome as one automatically composed video: grid, active speaker and screen share."
+  },
+
+  "record": { "message": "● Record" },
+  "recordTitle": { "message": "Start recording this huddle" },
+  "pause": { "message": "❚❚ Pause" },
+  "pauseTitle": { "message": "Pause the recording" },
+  "resume": { "message": "▶ Resume" },
+  "resumeTitle": { "message": "Resume the recording" },
+  "stop": { "message": "■ Stop" },
+  "stopTitle": { "message": "Stop and save the recording to Downloads" },
+  "preview": { "message": "Preview" },
+  "previewTitle": { "message": "Open a live preview of the composed video" },
+  "statusRecording": { "message": "REC" },
+  "statusPaused": { "message": "Paused" },
+  "saving": { "message": "Saving…" },
+  "savedTo": {
+    "message": "✓ Saved to Downloads: $FILE$",
+    "placeholders": { "file": { "content": "$1", "example": "huddle-team-2026-12-18-1430.mp4" } }
+  },
+  "saveFailed": { "message": "⚠ Could not save. Check the Slack tab." },
+  "startFailed": {
+    "message": "Could not start: $ERROR$",
+    "placeholders": { "error": { "content": "$1", "example": "Permission denied" } }
+  },
+
+  "reminderTitle": { "message": "Recording started" },
+  "reminderAnnounce": { "message": "Tell the attendees that you are recording." },
+  "reminderVisible": {
+    "message": "Keep this window visible, even if only partly: do not minimize it or cover it completely."
+  },
+  "close": { "message": "Close" },
+
+  "previewWindowTitle": { "message": "Slack Huddle Recorder: preview" },
+
+  "hintText": { "message": "To record this huddle, open it in its own window." },
+  "hintButton": { "message": "Open in a new window" },
+
+  "reasonInterrupted": {
+    "message": "A recording was interrupted (Chrome or the computer closed while recording)."
+  },
+  "reasonUnknown": { "message": "A recording was left in the browser storage." },
+  "reasonNotSaved": { "message": "A recording may not have reached your Downloads folder." },
+  "reasonFailed": { "message": "A recording could not be saved to Downloads." },
+  "reasonEmpty": { "message": "A recording was interrupted before anything could be saved." },
+  "saveToDownloads": { "message": "Save to Downloads" },
+  "discard": { "message": "Discard" },
+  "discardConfirm": {
+    "message": "Delete $FILE$ from the browser storage? It cannot be recovered.",
+    "placeholders": { "file": { "content": "$1", "example": "huddle-team-2026-12-18-1430.mp4" } }
+  },
+  "toastSaving": {
+    "message": "Saving $FILE$ to Downloads…",
+    "placeholders": { "file": { "content": "$1", "example": "huddle-team-2026-12-18-1430.mp4" } }
+  },
+  "toastSaved": {
+    "message": "Saved to Downloads: $FILE$",
+    "placeholders": { "file": { "content": "$1", "example": "huddle-team-2026-12-18-1430.mp4" } }
+  },
+  "noticeWindowClosed": { "message": "The huddle window closed while recording." },
+  "noticeCutShort": { "message": "A recording was cut short." },
+
+  "popupIntro": {
+    "message": "Records a Slack huddle as one video, with everyone's audio, ready to publish."
+  },
+  "popupStepsTitle": { "message": "How to record" },
+  "popupStep1": { "message": "Open Slack in Chrome (app.slack.com), not in the Slack app." },
+  "popupStep2": { "message": "Join the huddle." },
+  "popupStep3": {
+    "message": "Open the huddle in its own window (the button in the huddle bar, or the hint the extension shows)."
+  },
+  "popupStep4": { "message": "Press ● Record at the top of the huddle window, and tell the attendees." },
+  "popupStep5": { "message": "When you finish, press ■ Stop. The video goes to your Downloads folder." },
+  "popupVisibleTitle": { "message": "Keep the huddle window visible" },
+  "popupVisible": {
+    "message": "Even a small part of it on screen is enough. If it is minimized or completely covered, Slack does not show new screen shares or cameras, so they are not recorded."
+  },
+  "popupSafeTitle": { "message": "Nothing is lost" },
+  "popupSafe": {
+    "message": "If you leave the huddle or close its window while recording, the video is saved anyway. If Chrome closes, Slack offers to save it the next time you open it."
+  }
+}

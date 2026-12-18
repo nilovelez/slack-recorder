@@ -3,13 +3,15 @@
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message) return false;
 
+  // BEGIN DEVELOPMENT ONLY (removed by scripts/build.mjs)
   // Development reload hook: content scripts forward a reload request from the
   // page (see content/dev-reload.js) and the extension reloads itself, which
-  // re-reads an unpacked extension from disk. Remove before distributing.
+  // re-reads an unpacked extension from disk.
   if (message.type === 'sr-dev-reload') {
     chrome.runtime.reload();
     return false;
   }
+  // END DEVELOPMENT ONLY
 
   // Start a download for the main Slack tab. Downloads started by the
   // extension do not trigger Chrome's "download multiple files" prompt, which

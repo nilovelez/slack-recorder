@@ -1,6 +1,6 @@
 # Phase 3: usable by anyone (plan)
 
-Approved on 2026-12-17. Step 1 done on 2026-12-18 ([phase-3-step-1.md](phase-3-step-1.md)).
+Approved on 2026-12-17. Done on 2026-12-18: step 1 in [phase-3-step-1.md](phase-3-step-1.md), steps 2 and 3 in [phase-3-steps-2-3.md](phase-3-steps-2-3.md).
 
 **Goal:** someone from a meetup group, with no technical background, installs the extension, joins the huddle in Chrome, presses Record and ends up with the MP4 in Downloads, without losing the recording if something goes wrong.
 

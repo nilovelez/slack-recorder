@@ -15,7 +15,7 @@ SR.createPreview = (compositor) => {
     popup = window.open('', POPUP_NAME, 'popup,width=980,height=580');
     if (!popup) return;
     const doc = popup.document;
-    doc.title = 'Slack Huddle Recorder: preview';
+    doc.title = SR.t('previewWindowTitle');
     doc.body.style.cssText = 'margin:0;background:#000;display:flex;align-items:center;justify-content:center;height:100vh';
     const video = doc.createElement('video');
     video.autoplay = true;

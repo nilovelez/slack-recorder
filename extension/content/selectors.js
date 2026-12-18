@@ -46,4 +46,10 @@ SR.selectors = {
   // Present in the huddle toolbar while the person running the browser is
   // muted ("huddle_mic_icon_mute" while the microphone is on).
   selfMutedIcon: '[data-qa="huddle_mic_icon_unmute"]',
+
+  // Main Slack tab: the huddle bar at the bottom (present while in a huddle,
+  // whether or not the huddle window is open) and its "open in a new window"
+  // button.
+  huddleBottomBar: '[data-qa="huddle_bottom_bar_content"]',
+  openInNewWindowButton: '[data-qa="huddle_bottom_bar_open_in_new_window_button"]',
 };
