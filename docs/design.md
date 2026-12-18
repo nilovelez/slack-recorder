@@ -69,17 +69,23 @@ Status: done manually in December 2026, see [phase-0-recon.md](phase-0-recon.md)
 - Canvas compositor with the layout rules.
 - Preview in an extension window or panel to check the composition live.
 
+Status: done in December 2026, see [phase-1-composition.md](phase-1-composition.md).
+
 ### Phase 2: recording
 
 - Audio mix (tab + microphone).
 - `MediaRecorder` on the canvas and the mixed audio.
 - Record, pause and stop buttons in the popup or a floating bar; file download when finished.
 
+Status: done in December 2026, see [phase-2-recording.md](phase-2-recording.md).
+
 ### Phase 3: use by non-technical people
 
 - A single button and sensible defaults.
 - Automatic notice that recording is in progress (consent); at the very least, remind the person recording to announce it in the channel.
 - Later: direct upload to wherever it is published (for example WordPress.tv or YouTube).
+
+Status: planned, see [phase-3-plan.md](phase-3-plan.md).
 
 ## Known risks and limitations
 
@@ -95,5 +101,5 @@ Status: done manually in December 2026, see [phase-0-recon.md](phase-0-recon.md)
 
 - ~~What stable attributes does the huddle DOM offer today to identify participants, who is speaking and the shared screen?~~ Answered in [phase-0-recon.md](phase-0-recon.md); who is sharing comes from React props, not from DOM attributes.
 - Can the UI be made to keep the presenter's video at good resolution while the screen is shared?
-- Final format: WebM directly, or MP4 conversion in the browser?
+- ~~Final format: WebM directly, or MP4 conversion in the browser?~~ Answered in [phase-2-recording.md](phase-2-recording.md): Chrome's `MediaRecorder` writes MP4 (H.264 + AAC) directly, with no conversion.
 - Where and how will the meetup recordings be published?
