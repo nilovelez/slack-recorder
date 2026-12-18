@@ -58,7 +58,7 @@ No `tabs`, `storage`, `notifications`, `tabCapture` or `<all_urls>`.
 | Reminder | Shown when recording started, in Spanish; gone by itself after 12 s. |
 | After Stop | "✓ Guardado en Descargas: huddle-nilo-wceu-lead-org-2026-12-18-1505.mp4". |
 | Hint | With the huddle joined and its window closed, the bubble appeared above Slack's huddle bar. Clicking "Abrir en una ventana nueva" opened the huddle window, and the bubble went away. |
-| Popup | Rendered outside the extension with headless Chrome and the Spanish texts (the browser automation cannot open `chrome-extension://` pages). Fixed a width overflow (`box-sizing`). |
+| Popup | Rendered outside the extension with headless Chrome and the Spanish texts (the browser automation cannot open `chrome-extension://` pages). Fixed a width overflow (`box-sizing`). The real popup of the release build, checked by the user in Chrome in Spanish, looks the same. |
 
 ## Release build test
 
