@@ -55,7 +55,7 @@ From the same Chrome that records.
 | 16 | Main Slack tab in the background (another tab active in that window) for 5 minutes, talking | Other participant's voice recorded the whole time | |
 | 17 | Main Slack window minimized for 5 minutes, talking | As above | |
 | 18 | Huddle window moved to a second monitor | Nothing changes | |
-| 19 | While recording, put the huddle back into the Slack tab (close its window or Slack's option to bring it back) | Recording stops and is saved (up to the last few seconds); the hint shows again | |
+| 19 | While recording, put the huddle back into the Slack tab (close its window or Slack's option to bring it back) | Recording stops and is saved (up to the last few seconds); the hint shows again || Pass on 2026-12-19: after 15 s of recording, closing the huddle window downloaded the recording on its own (missing the last moments, as expected) and the hint showed in the Slack tab |
 
 ### People and cameras
 
