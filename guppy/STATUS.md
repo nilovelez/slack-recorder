@@ -6,6 +6,7 @@ Huddle Recorder for Slack (formerly Slack Huddle Recorder), version 1.0.0: the C
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-19: Slack Marketplace app researched and dropped (no API access to huddle media). Windows test list written (`docs/windows-tests.md`).
 - 2026-12-19: Backlog cleaned up: dropped folder choice, stop on leave or when alone, window recovery, hidden-window notification and recording notice, with the reasons under Decided.
 - 2026-12-19: Version 1.0.0 submitted to the Chrome Web Store as Unlisted; waiting for Google's review.
 - 2026-12-18: Phase 4 prepared: renamed to Huddle Recorder for Slack, version 1.0.0, license, README, privacy policy, store listing and images.

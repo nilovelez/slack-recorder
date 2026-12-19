@@ -39,7 +39,7 @@ Git: branch `main`, pushed to https://github.com/nilovelez/slack-recorder (publi
 
 ## Next step
 
-Phase 4, publishing ([phase-4-publishing.md](phase-4-publishing.md)): version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and is waiting for Google's review. Once approved: put the store link in the README, a meetup group tries it, and it goes public. Pending ideas are in [backlog.md](backlog.md).
+Phase 4, publishing ([phase-4-publishing.md](phase-4-publishing.md)): version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and is waiting for Google's review. Once approved: put the store link in the README, a meetup group tries it, and it goes public. Meanwhile, Nilo runs the hand tests on Windows with the release build: [windows-tests.md](windows-tests.md). Pending ideas are in [backlog.md](backlog.md).
 
 ## How to resume the tests
 

@@ -1,0 +1,68 @@
+# Tests on Windows with the release build
+
+Hand tests on Nilo's Windows computer (Marcianito), with the extension as close as possible to the one users will install, before giving it to a meetup group. Listed on 2026-12-19; results go in the tables below as they are run.
+
+## Setup
+
+- **Extension:** the release build, `dist/slack-huddle-recorder-1.0.0.zip`, unzipped to a folder and loaded with "Load unpacked" in `chrome://extensions` (developer mode). It is the same package sent to the Chrome Web Store. Once the store approves it, repeat test 1 with the store version.
+- **Recorder:** Chrome on Windows, the only Slack tab open, signed in to the test workspace.
+- **Other participant:** a second device (Bender with the Slack desktop app or Slack in Chrome, or a phone), with camera on.
+- After each recording, open the file in Windows Media Player and VLC, and check: picture, both voices, the layout, and the length.
+
+## Tests
+
+### Getting started
+
+| # | Test | Expected | Result |
+|---|------|----------|--------|
+| 1 | Install the zip, open the popup | Popup in the Chrome language, icon in the toolbar | |
+| 2 | Join a huddle without opening it in a new window | Hint above Slack's "open in a new window" button; its button opens the window | |
+| 3 | Record, then Stop after 1–2 minutes | Reminder for 12 s, "Saved to Downloads", file plays | |
+
+### Screen sharing by the other participant
+
+| # | Test | Expected | Result |
+|---|------|----------|--------|
+| 4 | Full screen from the Slack desktop app on macOS | Screen share layout with the presenter's camera in a corner, no green frame | |
+| 5 | A single window (not the whole screen) | Window shown whole and centered, no distortion | |
+| 6 | Full screen at another size or scaling (laptop screen, 4K, 150 %) | Scaled to fit, no distortion | |
+| 7 | Presenter on Slack in Chrome: share a tab | As above | |
+| 8 | Presenter on Slack in Chrome: share a window | As above | |
+| 9 | Presenter stops sharing and starts again | Back to the grid, then the share again | |
+
+### The person recording shares their screen
+
+From the same Chrome that records.
+
+| # | Test | Expected | Result |
+|---|------|----------|--------|
+| 10 | Share a browser tab (for example slides in Google Slides) | The share is recorded; note whether the recorder's own camera appears | |
+| 11 | Share a window (for example PowerPoint) | As above | |
+| 12 | Share the whole screen | As above; note whether the huddle window shows inside the share (mirror effect) | |
+| 13 | Alone in the huddle, sharing the screen as a demo, for 5 minutes | Recording goes on with nobody else, share and voice recorded | |
+
+### Windows, tabs and focus
+
+| # | Test | Expected | Result |
+|---|------|----------|--------|
+| 14 | Huddle window mostly covered by another window, a sliver visible, then the other participant starts sharing | Share recorded | |
+| 15 | Huddle window minimized, then the other participant starts sharing | Known limit: the share may not be recorded. Note what happens and whether it recovers when the window is restored | |
+| 16 | Main Slack tab in the background (another tab active in that window) for 5 minutes, talking | Other participant's voice recorded the whole time | |
+| 17 | Main Slack window minimized for 5 minutes, talking | As above | |
+| 18 | Huddle window moved to a second monitor | Nothing changes | |
+| 19 | While recording, put the huddle back into the Slack tab (close its window or Slack's option to bring it back) | Recording stops and is saved (up to the last few seconds); the hint shows again | |
+
+### People and cameras
+
+| # | Test | Expected | Result |
+|---|------|----------|--------|
+| 20 | Other participant turns the camera off and on | Profile photo while off, video while on | |
+| 21 | A third participant joins late and leaves | Grid adapts both times | |
+
+### Ending and recovery
+
+| # | Test | Expected | Result |
+|---|------|----------|--------|
+| 22 | Leave the huddle with Slack's button while recording | No prompt, file saved (last 3–4 s lost) | |
+| 23 | Close Chrome completely while recording, then open Slack again | Recording saved, or the panel offers to save it | |
+| 24 | A long recording (45–60 min, like a meetup) | File plays to the end; note size and whether the computer struggles | |
