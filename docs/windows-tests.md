@@ -41,8 +41,8 @@ From the same Chrome that records.
 
 | # | Test | Expected | Result |
 |---|------|----------|--------|
-| 10 | Share a browser tab (for example slides in Google Slides) | The share is recorded; note whether the recorder's own camera appears | |
-| 11 | Share a window (for example PowerPoint) | As above | |
+| 10 | Share a browser tab (for example slides in Google Slides) | The share is recorded; note whether the recorder's own camera appears | Pass on 2026-12-19: tab shown whole, camera in the corner in grid and enlarged |
+| 11 | Share a window (for example PowerPoint) | As above || Pass on 2026-12-19: a small window (scaled up a lot) and a very wide, short browser window, letterboxed with no distortion |
 | 12 | Share the whole screen | As above; note whether the huddle window shows inside the share (mirror effect) | |
 | 13 | Alone in the huddle, sharing the screen as a demo, for 5 minutes | Recording goes on with nobody else, share and voice recorded | |
 
