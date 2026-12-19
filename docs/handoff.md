@@ -4,7 +4,7 @@ Where the project stands and how to pick it up. Last updated on 2026-12-19, afte
 
 ## Status
 
-A Chrome extension (Manifest V3, version 1.0.0, named Huddle Recorder for Slack) that records a Slack huddle opened in Chrome as one composed 1080p MP4, Zoom style:
+A Chrome extension (Manifest V3, version 1.0.1, named Huddle Recorder for Slack) that records a Slack huddle opened in Chrome as one composed 1080p MP4, Zoom style:
 
 - **Phase 0, reconnaissance:** done. [phase-0-recon.md](phase-0-recon.md)
 - **Phase 1, live composition:** done. [phase-1-composition.md](phase-1-composition.md)
@@ -39,7 +39,7 @@ Git: branch `main`, pushed to https://github.com/nilovelez/slack-recorder (publi
 
 ## Next step
 
-Phase 4, publishing ([phase-4-publishing.md](phase-4-publishing.md)): version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and is waiting for Google's review. Once approved: put the store link in the README, a meetup group tries it, and it goes public. Since the submission, two changes are on `main` and not in the store yet: the presenter's camera when the person recording enlarges their own screen share (Slack's peer "self"), and the control bar moved to the top left of the huddle window. They will go out as 1.0.1. The Windows tests that need only one person passed; the rest are parked ([windows-tests.md](windows-tests.md)) while Nilo uses the extension for real as a beta and gathers feedback. Pending ideas are in [backlog.md](backlog.md).
+Phase 4, publishing ([phase-4-publishing.md](phase-4-publishing.md)): version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and is waiting for Google's review. Once approved: put the store link in the README, a meetup group tries it, and it goes public. Since the submission, two changes are on `main` and not in the store yet: the presenter's camera when the person recording enlarges their own screen share (Slack's peer "self"), and the control bar moved to the top left of the huddle window. They are version 1.0.1 (`dist/slack-huddle-recorder-1.0.1.zip`, version bumped on 2026-12-19), which Nilo uses unpacked; it goes to the store once 1.0.0 is approved. The Windows tests that need only one person passed; the rest are parked ([windows-tests.md](windows-tests.md)) while Nilo uses the extension for real as a beta and gathers feedback. Pending ideas are in [backlog.md](backlog.md).
 
 ## How to resume the tests
 
