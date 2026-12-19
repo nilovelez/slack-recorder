@@ -160,6 +160,8 @@ Implemented in `extension/content/react-peers.js` (first as `sharer.js`), declar
 
 Camera `<video>` elements carry the same `peer` prop (one level up), so this also identifies the compact view's floating camera, which sits outside any tile.
 
+**The local participant is `peer = { id: "self" }`, with no `userId`** (found on 2026-12-19, Windows tests). Phase 0 only checked a screen share by someone else. When the person recording shares their own screen, both their screen share video and their camera video carry `peer.id === "self"` and nothing else, so `react-peers.js`, which required `peer.userId`, wrote no attributes at all. In the grid the sharer still came from the screen share tile's id; in the zoom viewer there was no clue left, so the recording showed the screen share without the presenter's camera. The camera tile's own fiber has `userId` further up (about 20 levels, the tile component's props `peerId, userId, …`); the zoom viewer's screen share video has none.
+
 ## Active speaker
 
 Observed with a `MutationObserver` on the grid (`attributes`, `subtree`, `childList`). When someone speaks, their tile gets:

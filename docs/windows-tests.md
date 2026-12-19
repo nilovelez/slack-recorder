@@ -9,6 +9,10 @@ Hand tests on Nilo's Windows computer (Marcianito), with the extension as close 
 - **Other participant:** a second device (Bender with the Slack desktop app or Slack in Chrome, or a phone), with camera on.
 - After each recording, open the file in Windows Media Player and VLC, and check: picture, both voices, the layout, and the length.
 
+## Findings
+
+- **2026-12-19, own screen share enlarged loses the camera.** Sharing from the recording browser, the recording showed the share with the camera in the grid view, but only the share once the share was enlarged (zoom viewer). Cause: Slack gives the local participant `peer = { id: "self" }` with no user ID, and `react-peers.js` skipped peers without one (see [phase-0-recon.md](phase-0-recon.md)).
+
 ## Tests
 
 ### Getting started
