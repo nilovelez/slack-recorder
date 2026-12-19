@@ -1,6 +1,6 @@
 # Handoff
 
-Where the project stands and how to pick it up. Last updated on 2026-12-18, after Phase 3 step 1.
+Where the project stands and how to pick it up. Last updated on 2026-12-19, after the first Windows tests.
 
 ## Status
 
@@ -34,12 +34,12 @@ Git: branch `main`, pushed to https://github.com/nilovelez/slack-recorder (publi
 ## Known limits
 
 - **The huddle window must stay at least partly visible while recording** (a 10–15 px sliver is enough). Fully covered or minimized, Slack renders no screen share or camera that starts afterwards. Phase 3 will tell users so.
-- Not tested: the main Slack tab in the background (the browser automation keeps it "visible"), huddles with many participants, a modest machine, screen sharing a window or tab, presenters on macOS or Slack in the browser.
+- Not tested: the main Slack tab in the background (the browser automation keeps it "visible"), huddles with many participants, a modest machine, screen sharing by someone else from a window or tab, presenters on macOS or Slack in the browser. Pending tests are listed in [windows-tests.md](windows-tests.md).
 - Leaving the huddle or closing its window while recording loses the last 3–4 seconds; when everyone else leaves, the recording goes on until stopped. Both accepted as they are (see [backlog.md](backlog.md#decided)).
 
 ## Next step
 
-Phase 4, publishing ([phase-4-publishing.md](phase-4-publishing.md)): version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and is waiting for Google's review. Once approved: put the store link in the README, a meetup group tries it, and it goes public. Meanwhile, Nilo runs the hand tests on Windows with the release build: [windows-tests.md](windows-tests.md). Pending ideas are in [backlog.md](backlog.md).
+Phase 4, publishing ([phase-4-publishing.md](phase-4-publishing.md)): version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and is waiting for Google's review. Once approved: put the store link in the README, a meetup group tries it, and it goes public. Since the submission, two changes are on `main` and not in the store yet: the presenter's camera when the person recording enlarges their own screen share (Slack's peer "self"), and the control bar moved to the top left of the huddle window. They will go out as 1.0.1. The Windows tests that need only one person passed; the rest are parked ([windows-tests.md](windows-tests.md)) while Nilo uses the extension for real as a beta and gathers feedback. Pending ideas are in [backlog.md](backlog.md).
 
 ## How to resume the tests
 
