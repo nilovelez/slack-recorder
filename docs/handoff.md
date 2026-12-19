@@ -10,7 +10,7 @@ A Chrome extension (Manifest V3, version 1.0.0, named Huddle Recorder for Slack)
 - **Phase 1, live composition:** done. [phase-1-composition.md](phase-1-composition.md)
 - **Phase 2, recording:** done and tested, including a 31-minute recording. [phase-2-recording.md](phase-2-recording.md)
 - **Phase 3, usable by anyone:** done. [phase-3-plan.md](phase-3-plan.md). Step 1 (never lose a recording): [phase-3-step-1.md](phase-3-step-1.md). Steps 2 and 3 (guidance, English and Spanish, icon, release build): [phase-3-steps-2-3.md](phase-3-steps-2-3.md).
-- **Phase 4, publishing:** prepared, waiting for the user to submit it. [phase-4-publishing.md](phase-4-publishing.md)
+- **Phase 4, publishing:** version 1.0.0 submitted to the Chrome Web Store as Unlisted on 2026-12-19, waiting for Google's review. [phase-4-publishing.md](phase-4-publishing.md)
 
 The design is in [design.md](design.md), pending ideas in [backlog.md](backlog.md), dead ends and lessons in [lessons-learned.md](lessons-learned.md).
 
@@ -39,7 +39,7 @@ Git: branch `main`, pushed to https://github.com/nilovelez/slack-recorder (publi
 
 ## Next step
 
-Phase 4, publishing: prepared ([phase-4-publishing.md](phase-4-publishing.md)). The user submits it to the Chrome Web Store as unlisted with `store/listing.md` and `dist/slack-huddle-recorder-1.0.0.zip`; then a meetup group tries it, and it goes public. Pending ideas are in [backlog.md](backlog.md).
+Phase 4, publishing ([phase-4-publishing.md](phase-4-publishing.md)): version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and is waiting for Google's review. Once approved: put the store link in the README, a meetup group tries it, and it goes public. Pending ideas are in [backlog.md](backlog.md).
 
 ## How to resume the tests
 

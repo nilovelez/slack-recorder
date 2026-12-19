@@ -23,6 +23,6 @@ Started on 2026-12-18. Goal: anyone can install the extension from the Chrome We
 
 ## Still to do
 
-- **Submit** (the user): create the developer account, upload the zip, fill in the listing from `store/listing.md`, set the visibility to Unlisted, submit for review.
+- ~~Submit~~: done on 2026-12-19. Nilo created the developer account and submitted version 1.0.0 as Unlisted. Waiting for Google's review.
 - Optional: a screenshot from a real recording (a shared slide deck with the presenter's camera) for the listing.
 - After the review: put the store link in the README, and give it to a meetup group to try.
