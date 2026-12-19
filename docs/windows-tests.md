@@ -61,7 +61,7 @@ From the same Chrome that records.
 
 | # | Test | Expected | Result |
 |---|------|----------|--------|
-| 20 | Other participant turns the camera off and on | Profile photo while off, video while on | |
+| 20 | Other participant turns the camera off and on | Profile photo while off, video while on || Pass on 2026-12-19, tested with the recorder's own camera: profile photo while off, video when on, no black frame, back to the photo when off again |
 | 21 | A third participant joins late and leaves | Grid adapts both times | |
 
 ### Ending and recovery
