@@ -22,15 +22,30 @@
     return key ? el[key] : null;
   }
 
+  // Returns { id, userId } or null. The local participant (the person running
+  // the browser) is `peer = { id: "self" }` with no userId: for them, the user
+  // ID is looked for further up, in a component whose props have the same
+  // peerId and a userId (the participant tile, about 20 levels up). The zoom
+  // viewer's screen share video has no such component, so its userId stays
+  // null; huddle-state.js then finds the sharer through the tile whose
+  // data-huddle-tile-peer-id is "self".
   function findPeer(el) {
     let fiber = fiberOf(el);
+    let peer = null;
     for (let i = 0; fiber && i < MAX_DEPTH; i++, fiber = fiber.return) {
       const props = fiber.memoizedProps;
-      if (props && typeof props === 'object' && props.peer && props.peer.userId) {
-        return props.peer;
+      if (!props || typeof props !== 'object') continue;
+      if (!peer) {
+        if (props.peer && props.peer.id) {
+          peer = { id: props.peer.id, userId: props.peer.userId || null };
+          if (peer.userId) return peer;
+        }
+      } else if (props.peerId === peer.id && typeof props.userId === 'string' && props.userId) {
+        peer.userId = props.userId;
+        return peer;
       }
     }
-    return null;
+    return peer;
   }
 
   function setAttr(el, name, value) {
