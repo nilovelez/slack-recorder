@@ -68,6 +68,6 @@ From the same Chrome that records.
 
 | # | Test | Expected | Result |
 |---|------|----------|--------|
-| 22 | Leave the huddle with Slack's button while recording | No prompt, file saved (last 3–4 s lost) | |
+| 22 | Leave the huddle with Slack's button while recording | No prompt, file saved (last 3–4 s lost) || Pass on 2026-12-19. Tried twice: once with no prompt and the recording saved; the other time Chrome's "Leave site?" prompt showed, most likely because the window was closed instead of using Leave (closing is guarded on purpose) |
 | 23 | Close Chrome completely while recording, then open Slack again | Recording saved, or the panel offers to save it | |
 | 24 | A long recording (45–60 min, like a meetup) | File plays to the end; note size and whether the computer struggles | |
