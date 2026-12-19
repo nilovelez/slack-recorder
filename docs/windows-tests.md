@@ -22,7 +22,7 @@ Hand tests on Nilo's Windows computer (Marcianito), with the extension as close 
 | 1 | Install the zip, open the popup | Popup in the Chrome language, icon in the toolbar | |
 | 2 | Join a huddle without opening it in a new window | Hint above Slack's "open in a new window" button; its button opens the window | |
 | 3 | Record, then Stop after 1–2 minutes | Reminder for 12 s, "Saved to Downloads", file plays | |
-| 3b | Look at the control bar, idle and while recording, with the window wide and narrow | Top left, inside the purple header strip, not over the title or the video (moved there on 2026-12-19; before, it sat centered over the title) | Pass on 2026-12-19 (wide window, idle and recording); narrow window not checked |
+| 3b | Look at the control bar, idle and while recording, with the window wide and narrow | Top left, inside the purple header strip, not over the title or the video (moved there on 2026-12-19; before, it sat centered over the title) | Pass on 2026-12-19 (wide window, idle and recording); narrow window not needed: idle it only shows Record and Preview, and covering the title while recording or saving is acceptable (Nilo, 2026-12-19) |
 
 ### Screen sharing by the other participant
 
