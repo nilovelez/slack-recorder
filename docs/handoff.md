@@ -35,7 +35,7 @@ Git: branch `main`, pushed to https://github.com/nilovelez/slack-recorder (publi
 
 - **The huddle window must stay at least partly visible while recording** (a 10–15 px sliver is enough). Fully covered or minimized, Slack renders no screen share or camera that starts afterwards. Phase 3 will tell users so.
 - Not tested: the main Slack tab in the background (the browser automation keeps it "visible"), huddles with many participants, a modest machine, screen sharing a window or tab, presenters on macOS or Slack in the browser.
-- Leaving the huddle or closing its window while recording loses the last 3–4 seconds; when everyone else leaves, the recording goes on until stopped. Both in the backlog.
+- Leaving the huddle or closing its window while recording loses the last 3–4 seconds; when everyone else leaves, the recording goes on until stopped. Both accepted as they are (see [backlog.md](backlog.md#decided)).
 
 ## Next step
 

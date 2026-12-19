@@ -58,8 +58,8 @@ At the end OPFS was empty.
 
 ### Limits found
 
-- **Leaving or closing loses the last seconds.** The window is gone before the recorder can stop cleanly, so the file is trimmed to the last complete fragment: up to about 3.3 s plus the last 1-second chunk. In practice that is the "goodbye" at the very end. Backlog: stop cleanly when the leave button is pressed.
-- **Nothing ends a recording when everyone else leaves.** The person recording has to press Stop or leave. Backlog: stop on its own after some time alone in the huddle.
+- **Leaving or closing loses the last seconds.** The window is gone before the recorder can stop cleanly, so the file is trimmed to the last complete fragment: up to about 3.3 s plus the last 1-second chunk. In practice that is the "goodbye" at the very end. Accepted on 2026-12-19: not worth catching the leave button (see [backlog.md](backlog.md#decided)).
+- **Nothing ends a recording when everyone else leaves.** The person recording has to press Stop or leave. This is intended: someone may record a demo with nobody else in the huddle (decided on 2026-12-19, see [backlog.md](backlog.md#decided)).
 - **A "Leave site?" prompt in the huddle window freezes the main tab too** (they share a renderer) until it is answered.
 
 ### Fix after the tests: the extension reloaded or updated while Slack is open
