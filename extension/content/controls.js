@@ -15,17 +15,20 @@ SR.createControls = ({ compositor, preview }) => {
   let message = { text: '', tone: '' };
   let watchTimer = null;
 
+  // Top left, inside the purple header strip of the huddle window (about 32 px
+  // tall), so it covers neither the video nor the window title in the middle.
   const bar = document.createElement('div');
   bar.style.cssText = [
     'position:fixed',
-    'top:8px',
-    'left:50%',
-    'transform:translateX(-50%)',
+    'top:3px',
+    'left:8px',
     'z-index:2147483647',
     'display:flex',
     'align-items:center',
-    'gap:6px',
-    'padding:4px 6px',
+    'gap:4px',
+    'padding:2px 4px',
+    'box-sizing:border-box',
+    'height:26px',
     'border-radius:999px',
     'background:rgba(29,28,29,0.92)',
     'color:#fff',
@@ -39,7 +42,7 @@ SR.createControls = ({ compositor, preview }) => {
     b.type = 'button';
     b.textContent = label;
     b.title = title;
-    b.style.cssText = `padding:4px 10px;border:0;border-radius:999px;background:${color};color:#fff;font:inherit;cursor:pointer;white-space:nowrap`;
+    b.style.cssText = `padding:3px 10px;border:0;border-radius:999px;background:${color};color:#fff;font:inherit;line-height:16px;cursor:pointer;white-space:nowrap`;
     b.addEventListener('click', onClick);
     return b;
   }
@@ -61,9 +64,8 @@ SR.createControls = ({ compositor, preview }) => {
   reminder.setAttribute('role', 'status');
   reminder.style.cssText = [
     'position:fixed',
-    'top:48px',
-    'left:50%',
-    'transform:translateX(-50%)',
+    'top:36px',
+    'left:8px',
     'z-index:2147483647',
     'display:none',
     'width:min(420px,calc(100vw - 32px))',
