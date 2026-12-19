@@ -43,7 +43,7 @@ From the same Chrome that records.
 |---|------|----------|--------|
 | 10 | Share a browser tab (for example slides in Google Slides) | The share is recorded; note whether the recorder's own camera appears | Pass on 2026-12-19: tab shown whole, camera in the corner in grid and enlarged |
 | 11 | Share a window (for example PowerPoint) | As above || Pass on 2026-12-19: a small window (scaled up a lot) and a very wide, short browser window, letterboxed with no distortion |
-| 12 | Share the whole screen | As above; note whether the huddle window shows inside the share (mirror effect) | |
+| 12 | Share the whole screen | As above; note whether the huddle window shows inside the share (mirror effect) || Pass on 2026-12-19: camera in the corner in both views; the usual tunnel effect when the huddle window is in the shared screen, acceptable. The recorder's own camera is mirrored in Slack's self view but recorded unmirrored, as the others see it |
 | 13 | Alone in the huddle, sharing the screen as a demo, for 5 minutes | Recording goes on with nobody else, share and voice recorded | |
 
 ### Windows, tabs and focus
