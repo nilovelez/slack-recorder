@@ -10,7 +10,7 @@ A Chrome extension (Manifest V3, version 1.0.1, named Huddle Recorder for Slack)
 - **Phase 1, live composition:** done. [phase-1-composition.md](phase-1-composition.md)
 - **Phase 2, recording:** done and tested, including a 31-minute recording. [phase-2-recording.md](phase-2-recording.md)
 - **Phase 3, usable by anyone:** done. [phase-3-plan.md](phase-3-plan.md). Step 1 (never lose a recording): [phase-3-step-1.md](phase-3-step-1.md). Steps 2 and 3 (guidance, English and Spanish, icon, release build): [phase-3-steps-2-3.md](phase-3-steps-2-3.md).
-- **Phase 4, publishing:** version 1.0.0 submitted to the Chrome Web Store as Unlisted on 2026-12-19, waiting for Google's review. [phase-4-publishing.md](phase-4-publishing.md)
+- **Phase 4, publishing:** version 1.0.0 submitted to the Chrome Web Store as Unlisted on 2026-12-19 and approved on 2026-12-20 ([store page](https://chromewebstore.google.com/detail/huddle-recorder-for-slack/jhmnhdbcielbgmhknecbmccblclakeom)). [phase-4-publishing.md](phase-4-publishing.md)
 
 The design is in [design.md](design.md), pending ideas in [backlog.md](backlog.md), dead ends and lessons in [lessons-learned.md](lessons-learned.md).
 
@@ -39,7 +39,7 @@ Git: branch `main`, pushed to https://github.com/nilovelez/slack-recorder (publi
 
 ## Next step
 
-Phase 4, publishing ([phase-4-publishing.md](phase-4-publishing.md)): version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and is waiting for Google's review. Once approved: put the store link in the README, a meetup group tries it, and it goes public. Since the submission, two changes are on `main` and not in the store yet: the presenter's camera when the person recording enlarges their own screen share (Slack's peer "self"), and the control bar moved to the top left of the huddle window. They are version 1.0.1 (`dist/slack-huddle-recorder-1.0.1.zip`, version bumped on 2026-12-19), which Nilo uses unpacked; it goes to the store once 1.0.0 is approved. The Windows tests that need only one person passed; the rest are parked ([windows-tests.md](windows-tests.md)) while Nilo uses the extension for real as a beta and gathers feedback. Pending ideas are in [backlog.md](backlog.md).
+Phase 4, publishing ([phase-4-publishing.md](phase-4-publishing.md)): version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and approved on 2026-12-20; the store link is in the README. Next: upload 1.0.1, a meetup group tries it, and it goes public. Since the submission, two changes are on `main` and not in the store yet: the presenter's camera when the person recording enlarges their own screen share (Slack's peer "self"), and the control bar moved to the top left of the huddle window. They are version 1.0.1 (`dist/slack-huddle-recorder-1.0.1.zip`, version bumped on 2026-12-19), which Nilo uses unpacked; it is the next upload to the store. The Windows tests that need only one person passed; the rest are parked ([windows-tests.md](windows-tests.md)) while Nilo uses the extension for real as a beta and gathers feedback. Pending ideas are in [backlog.md](backlog.md).
 
 ## How to resume the tests
 

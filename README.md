@@ -15,7 +15,7 @@ Everything happens in your browser: the video is composed and recorded on your c
 
 ## Install
 
-Install it from the Chrome Web Store (link coming soon), or load it from source (see [Development](#development)).
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/huddle-recorder-for-slack/jhmnhdbcielbgmhknecbmccblclakeom), or load it from source (see [Development](#development)).
 
 It works in Google Chrome and other Chromium browsers on the desktop, with Slack opened in the browser (`app.slack.com`). It does not work in the Slack desktop app.
 

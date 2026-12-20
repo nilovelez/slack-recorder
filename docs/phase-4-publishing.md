@@ -23,6 +23,8 @@ Started on 2026-12-18. Goal: anyone can install the extension from the Chrome We
 
 ## Still to do
 
-- ~~Submit~~: done on 2026-12-19. Nilo created the developer account and submitted version 1.0.0 as Unlisted. Waiting for Google's review.
+- ~~Submit~~: done on 2026-12-19. Nilo created the developer account and submitted version 1.0.0 as Unlisted. Google approved it on 2026-12-20: [store page](https://chromewebstore.google.com/detail/huddle-recorder-for-slack/jhmnhdbcielbgmhknecbmccblclakeom).
 - Optional: a screenshot from a real recording (a shared slide deck with the presenter's camera) for the listing.
-- After the review: put the store link in the README, and give it to a meetup group to try.
+- ~~Put the store link in the README~~: done on 2026-12-20.
+- Upload version 1.0.1 to the store.
+- Give it to a meetup group to try, then switch it to Public.
