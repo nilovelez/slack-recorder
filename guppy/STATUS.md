@@ -1,11 +1,12 @@
 # Status
 
-Huddle Recorder for Slack (formerly Slack Huddle Recorder), version 1.0.0: the Chrome extension composes a Slack huddle live and records it to MP4 with everyone's audio, never loses a recording, and guides non-technical users, in English and Spanish. Phase 4 (publishing) is prepared: GPL-2.0-or-later license, README, privacy policy, Chrome Web Store listing and images (`store/`), and the release zip. Version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and approved on 2026-12-20; the store link is in the README. Since then, two fixes on `main` (own enlarged screen share kept the presenter's camera out; control bar moved to the top left), now version 1.0.1. Single-person Windows tests passed; the rest are parked while Nilo uses it for real as a beta. Next: upload 1.0.1 to the store, gather feedback, then go public. Details in `docs/handoff.md`.
+Huddle Recorder for Slack (formerly Slack Huddle Recorder), version 1.0.0: the Chrome extension composes a Slack huddle live and records it to MP4 with everyone's audio, never loses a recording, and guides non-technical users, in English and Spanish. Phase 4 (publishing) is prepared: GPL-2.0-or-later license, README, privacy policy, Chrome Web Store listing and images (`store/`), and the release zip. Version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and approved on 2026-12-20; the store link is in the README. Since then, two fixes on `main` (own enlarged screen share kept the presenter's camera out; control bar moved to the top left), now version 1.0.1. Single-person Windows tests passed; the rest are parked while Nilo uses it for real as a beta. Version 1.0.1 submitted to the store on 2026-12-20, waiting for review. Next: gather feedback, then go public. Details in `docs/handoff.md`.
 
 ## Log
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-20: Version 1.0.1 submitted to the Chrome Web Store; waiting for Google's review.
 - 2026-12-20: Google approved version 1.0.0 (unlisted); store link added to the README and docs.
 - 2026-12-19: Windows tests with the release build: fixed the presenter's camera on an enlarged own screen share (peer "self") and moved the control bar; single-person tests passed, the rest parked; real beta use starts.
 - 2026-12-19: Slack Marketplace app researched and dropped (no API access to huddle media). Windows test list written (`docs/windows-tests.md`).
