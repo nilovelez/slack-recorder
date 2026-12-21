@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huddle Recorder for Slack: record a huddle as one ready-to-publish video</title>
+  <meta name="description" content="A free Chrome extension that records a Slack huddle as one video, composed automatically: the grid, the person speaking, and shared screens with the presenter's camera. Everything stays on your computer.">
+  <link rel="canonical" href="https://huddlerecorder.nilovelez.com/">
+  <link rel="alternate" hreflang="en" href="https://huddlerecorder.nilovelez.com/">
+  <link rel="alternate" hreflang="es" href="https://huddlerecorder.nilovelez.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://huddlerecorder.nilovelez.com/">
+  <meta property="og:title" content="Huddle Recorder for Slack">
+  <meta property="og:description" content="Record a Slack huddle as one ready-to-publish video, composed automatically.">
+  <meta property="og:image" content="https://huddlerecorder.nilovelez.com/img/screenshot-shots.png">
+  <meta property="og:url" content="https://huddlerecorder.nilovelez.com/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+  <link rel="apple-touch-icon" href="img/icon-256.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="dark">
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="img/icon.svg" alt="" width="36" height="36">
+      <span>Huddle Recorder for Slack</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/nilovelez/slack-recorder">GitHub</a>
+      <a href="es/" hreflang="es" lang="es">Español</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="hello">
+    <div>
+      <h1 id="hello">Record your Slack huddle as <span class="accent">one ready-to-publish video</span></h1>
+      <p>The video edits itself while you record: everyone in a grid, the person speaking full screen, and shared slides with the presenter's camera in a corner.</p>
+      <p>No editing afterwards, no technical person needed.</p>
+      <p class="actions">
+        <a class="button primary" href="https://chromewebstore.google.com/detail/huddle-recorder-for-slack/jhmnhdbcielbgmhknecbmccblclakeom">Add to Chrome, it's free</a>
+        <a class="button" href="#how">How it works</a>
+      </p>
+      <p class="note">For Google Chrome and other Chromium browsers on the desktop, with Slack opened in the browser.</p>
+    </div>
+    <figure>
+      <img src="img/screenshot-shots.png" alt="Three composed frames: a grid of participants, the person speaking full screen, and a shared slide with the presenter's camera in a corner." width="1280" height="800">
+    </figure>
+  </section>
+</div>
+
+<main id="main" class="page">
+
+  <section class="band" aria-labelledby="what">
+    <h2 id="what">What you get</h2>
+    <p>It was made so that WordPress meetup groups can hold their meetups in Slack huddles and publish the recording, but it works with any Slack workspace.</p>
+    <ul class="features">
+      <li>
+        <h3>Composed automatically</h3>
+        <p>A grid when nobody stands out, the speaker full screen when someone talks, and a shared screen large with the presenter's camera in a corner. It switches shots by itself, like a paid Zoom recording.</p>
+      </li>
+      <li>
+        <h3>Everyone's audio</h3>
+        <p>The voices of everyone in the huddle, your own microphone (silent while you are muted), and the sound of a shared screen if the presenter shares it.</p>
+      </li>
+      <li>
+        <h3>Ready to publish</h3>
+        <p>An MP4 file, 1080p at 30 frames per second, that YouTube and any video player accept as it is. About 1 GB for a 40-minute talk.</p>
+      </li>
+      <li>
+        <h3>Nothing is lost</h3>
+        <p>The recording is saved while it happens. If you leave the huddle, close the window or Chrome closes, the video is still there.</p>
+      </li>
+      <li>
+        <h3>Names and faces</h3>
+        <p>Each participant's name is drawn on their image, and people without a camera appear with their Slack profile photo.</p>
+      </li>
+      <li>
+        <h3>In your language</h3>
+        <p>English and Spanish, following your browser's language.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="split">
+      <div>
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>Install the extension from the <a href="https://chromewebstore.google.com/detail/huddle-recorder-for-slack/jhmnhdbcielbgmhknecbmccblclakeom">Chrome Web Store</a>.</li>
+          <li>Open Slack in Chrome, at <a href="https://app.slack.com">app.slack.com</a>, and join the huddle.</li>
+          <li>Open the huddle in its own window, with Slack's "open in a new window" button or the hint the extension shows.</li>
+          <li>Press <strong>● Record</strong> at the top of the huddle window, and tell the attendees you are recording.</li>
+          <li>Press <strong>■ Stop</strong> when you finish. The video is saved to your Downloads folder.</li>
+        </ol>
+        <div class="callout">
+          <p><strong>Keep the huddle window visible</strong>, even partly. If it is minimized or completely covered, Slack stops showing new cameras and screen shares, so they cannot be recorded.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="img/screenshot-simple.png" alt="The extension's popup with the steps to record, and the controls in the huddle window: the recording time, Pause and Stop, the reminder to tell the attendees, and Saved to Downloads when you stop." width="1280" height="800" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="safe-title">
+    <div class="split">
+      <figure>
+        <img src="img/screenshot-safe.png" alt="Two panels in the Slack tab: one offers to save an interrupted recording to Downloads or discard it, the other offers to open the huddle in its own window." width="1280" height="800" loading="lazy">
+      </figure>
+      <div>
+        <h2 id="safe-title">Nothing is lost</h2>
+        <p>The recording is written to your browser's storage while it happens, and moved to Downloads when it ends.</p>
+        <p>If you leave the huddle or close its window by mistake, the video is saved anyway, minus the last few seconds. If Chrome or the computer closes, Slack offers to save the recording the next time you open it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Everything stays on your computer</h2>
+    <p>The video is composed and recorded in your browser and saved to your Downloads folder. Nothing is sent to the author or to anyone else: no account, no analytics, no servers.</p>
+    <p>The extension does not read your messages, channels or files, and it does not use your Slack credentials. Read the <a href="privacy/">privacy policy</a>.</p>
+    <div class="callout">
+      <p><strong>Recording people is your responsibility.</strong> Tell the participants you are recording, and get their consent where the law or your community's rules require it. The extension reminds you when recording starts.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="free-title">
+    <h2 id="free-title">Free software</h2>
+    <p>Huddle Recorder for Slack is free and open source, released under the GPL-2.0-or-later license. The code, the design notes and the issue tracker are on <a href="https://github.com/nilovelez/slack-recorder">GitHub</a>.</p>
+    <p class="actions">
+      <a class="button primary" href="https://chromewebstore.google.com/detail/huddle-recorder-for-slack/jhmnhdbcielbgmhknecbmccblclakeom">Add to Chrome</a>
+      <a class="button" href="https://github.com/nilovelez/slack-recorder/issues">Report an issue</a>
+    </p>
+  </section>
+
+</main>
+
+<footer class="bottom dark">
+  <p>Huddle Recorder for Slack, by Nilo Vélez. Free software under the GPL-2.0-or-later license.</p>
+  <p>Huddle Recorder for Slack is not created by, affiliated with, or supported by Slack Technologies, LLC.</p>
+  <p><a href="privacy/">Privacy policy</a> · <a href="https://github.com/nilovelez/slack-recorder">Source code</a> · <a href="https://github.com/nilovelez/slack-recorder/issues">Report an issue</a> · <a href="es/" hreflang="es" lang="es">Español</a></p>
+</footer>
+
+</body>
+</html>

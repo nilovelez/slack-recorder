@@ -5,3 +5,4 @@ dist/
 *.webm
 *.mp4
 .env
+_site/

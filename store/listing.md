@@ -102,7 +102,7 @@ A screenshot of a real recording (a shared slide deck with the presenter's camer
 
 ### Links
 
-- **Homepage:** https://github.com/nilovelez/slack-recorder
+- **Homepage:** https://huddlerecorder.nilovelez.com/ (was the GitHub repository; change it in the dashboard once the website is live)
 - **Support:** https://github.com/nilovelez/slack-recorder/issues
 
 ## Privacy practices
@@ -136,7 +136,7 @@ Record a Slack huddle opened in Chrome as one automatically composed video (grid
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** https://github.com/nilovelez/slack-recorder/blob/main/PRIVACY.md
+**Privacy policy URL:** https://huddlerecorder.nilovelez.com/privacy/ (was https://github.com/nilovelez/slack-recorder/blob/main/PRIVACY.md; change it in the dashboard once the website is live)
 
 ## Account
 

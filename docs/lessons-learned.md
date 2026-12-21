@@ -65,3 +65,8 @@ Useful findings about the workflow, including dead ends and wrong assumptions.
 - **Render store images from HTML with Playwright.** `playwright-core` (global, `npm link`) and its own Chromium render 1280×800 screenshots without touching the installed Chrome. The extension's real `popup.html` can be framed in them, with `chrome.i18n` stubbed by `addInitScript`.
 - **Real recordings make poor store screenshots by default.** The available test recordings showed a dark desktop and a home camera; a clean demo needs content made to be shown.
 - **The Web Store summary is the manifest description and has a 132-character limit**, per language: the Spanish one was 148.
+
+## 2026-12-21: Website
+
+- **A two-language static site needs no framework.** One folder per language (English at the root, Spanish in `es/`), `hreflang` links in both directions, a visible link to the other language, and no redirect by browser language. Texts that must not drift, like the privacy policy, are written once per language in Markdown and rendered by the build, so each lives in a single file.
+- **The built-in browser preview cannot follow links between local files.** A file opened from disk stays on its tab; to check a site with several pages, build it and serve it on `127.0.0.1`.
