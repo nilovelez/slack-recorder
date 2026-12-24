@@ -10,8 +10,10 @@
 //   PRIVACY.es.md (Spanish), and rendered into privacy/index.html and
 //   es/privacy/index.html through site/privacy.template.html and
 //   site/es/privacy.template.html, where <!-- privacy --> marks the spot.
-// - The store screenshots and the icon are copied from store/images/ and
-//   assets/, so each image has a single source.
+// - The extension's texts are not written in the pages: %%key%% is replaced by
+//   the message of that name in extension/_locales/, in the page's language.
+// - The icon and the social image are copied from assets/ and store/images/,
+//   so each image has a single source.
 //
 // No dependencies: the Markdown converter below covers only what the privacy
 // policies use (headings, paragraphs, lists, bold, code, links).
@@ -35,9 +37,7 @@ cpSync(src, out, {
 
 // Images that live elsewhere in the repository.
 const images = {
-  'store/images/screenshot-1-shots.png': 'img/screenshot-shots.png',
-  'store/images/screenshot-2-simple.png': 'img/screenshot-simple.png',
-  'store/images/screenshot-3-safe.png': 'img/screenshot-safe.png',
+  'store/images/screenshot-1-shots.png': 'img/social.png',
   'assets/icon.svg': 'img/icon.svg',
   'assets/icon-128.png': 'img/icon-128.png',
   'assets/icon-256.png': 'img/icon-256.png',
@@ -45,6 +45,18 @@ const images = {
 for (const [from, to] of Object.entries(images)) {
   mkdirSync(dirname(join(out, to)), { recursive: true });
   cpSync(join(root, from), join(out, to));
+}
+
+// The extension's texts.
+const SAMPLE_FILE = 'huddle-meetup-2026-12-18-1900.mp4';
+for (const [page, locale] of [['index.html', 'en'], ['es/index.html', 'es']]) {
+  const messages = JSON.parse(readFileSync(join(root, 'extension/_locales', locale, 'messages.json'), 'utf8'));
+  const html = readFileSync(join(out, page), 'utf8').replace(/%%(\w+)%%/g, (_, key) => {
+    if (key === 'file') return SAMPLE_FILE;
+    if (!messages[key]) throw new Error(`site/${page} uses %%${key}%%, which is not in _locales/${locale}.`);
+    return escapeHtml(messages[key].message.replace('$FILE$', SAMPLE_FILE));
+  });
+  writeFileSync(join(out, page), html);
 }
 
 // The privacy policies.

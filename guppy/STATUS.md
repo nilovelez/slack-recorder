@@ -1,11 +1,12 @@
 # Status
 
-Huddle Recorder for Slack (formerly Slack Huddle Recorder), version 1.0.0: the Chrome extension composes a Slack huddle live and records it to MP4 with everyone's audio, never loses a recording, and guides non-technical users, in English and Spanish. Phase 4 (publishing) is prepared: GPL-2.0-or-later license, README, privacy policy, Chrome Web Store listing and images (`store/`), and the release zip. Version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and approved on 2026-12-20; the store link is in the README. Since then, two fixes on `main` (own enlarged screen share kept the presenter's camera out; control bar moved to the top left), now version 1.0.1. Single-person Windows tests passed; the rest are parked while Nilo uses it for real as a beta. Version 1.0.1 approved in the store on 2026-12-20, still unlisted. A bilingual landing page with the privacy policy is ready for huddlerecorder.nilovelez.com (GitHub Pages), waiting for the subdomain. Next: gather feedback, then go public. Details in `docs/handoff.md`.
+Huddle Recorder for Slack (formerly Slack Huddle Recorder), version 1.0.0: the Chrome extension composes a Slack huddle live and records it to MP4 with everyone's audio, never loses a recording, and guides non-technical users, in English and Spanish. Phase 4 (publishing) is prepared: GPL-2.0-or-later license, README, privacy policy, Chrome Web Store listing and images (`store/`), and the release zip. Version 1.0.0 was submitted to the Chrome Web Store as Unlisted on 2026-12-19 and approved on 2026-12-20; the store link is in the README. Since then, two fixes on `main` (own enlarged screen share kept the presenter's camera out; control bar moved to the top left), now version 1.0.1. Single-person Windows tests passed; the rest are parked while Nilo uses it for real as a beta. Version 1.0.1 approved in the store on 2026-12-20, still unlisted. The bilingual website with the privacy policy is live at huddlerecorder.nilovelez.com (GitHub Pages), with its design system in `DESIGN.md`. Next: gather feedback, then go public. Details in `docs/handoff.md`.
 
 ## Log
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-24: Website redesigned (always dark, one accent, details instead of store slides) and `DESIGN.md` written. Real captures still to come.
 - 2026-12-21: Website written: one-page landing in English and Spanish plus the privacy policy, built by `scripts/build-site.mjs` and deployed to GitHub Pages by `pages.yml`.
 - 2026-12-20: Version 1.0.1 approved and live in the Chrome Web Store (unlisted).
 - 2026-12-20: Version 1.0.1 submitted to the Chrome Web Store; waiting for Google's review.

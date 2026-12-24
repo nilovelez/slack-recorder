@@ -70,3 +70,10 @@ Useful findings about the workflow, including dead ends and wrong assumptions.
 
 - **A two-language static site needs no framework.** One folder per language (English at the root, Spanish in `es/`), `hreflang` links in both directions, a visible link to the other language, and no redirect by browser language. Texts that must not drift, like the privacy policy, are written once per language in Markdown and rendered by the build, so each lives in a single file.
 - **The built-in browser preview cannot follow links between local files.** A file opened from disk stays on its tab; to check a site with several pages, build it and serve it on `127.0.0.1`.
+
+## 2026-12-24: Website redesign
+
+- **A store slide is not a web illustration.** The first version put whole store images beside the text they already contained: everything was said twice, and the picture shrank until it could not be read. On a page, show only the detail (the panel, the button) at a readable size. Rebuilding it in HTML keeps it sharp and translated.
+- **"Make a landing page" with no design brief gives a generic one.** Hero, grid of six equal cards, alternating image and text. What fixed it was deciding the rules first (DESIGN.md) and giving each part the shape of its content: steps as a list, facts as a table, the shot changes as something you can play.
+- **Take interface texts from the extension's own `_locales`.** Copies typed by hand in two languages would drift with the first change.
+- **`python3 -m http.server` drops connections under parallel browser tests.** The missing images were the server's fault, not the page's. Playwright's `page.route` can serve the built files from disk, with no server.

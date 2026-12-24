@@ -17,6 +17,7 @@ on:
       - 'PRIVACY.es.md'
       - 'store/images/**'
       - 'assets/**'
+      - 'extension/_locales/**'
       - 'scripts/build-site.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:

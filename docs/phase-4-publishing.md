@@ -27,19 +27,19 @@ Started on 2026-12-18. Goal: anyone can install the extension from the Chrome We
 - Optional: a screenshot from a real recording (a shared slide deck with the presenter's camera) for the listing.
 - ~~Put the store link in the README~~: done on 2026-12-20.
 - ~~Upload version 1.0.1 to the store~~: submitted and approved on 2026-12-20.
-- Website: written on 2026-12-21, see below. Nilo sets up the subdomain and turns on Pages.
+- ~~Website~~: live since 2026-12-21, redesigned on 2026-12-24, see below.
 - Real screenshots (a test huddle with several people and a shared slide deck) for the listing and the website.
 - Give it to a meetup group to try, then switch it to Public.
 
 ## Website
 
-A one-page landing, in English and Spanish, with the privacy policy, at https://huddlerecorder.nilovelez.com/ on GitHub Pages, like LadyQR's.
+A one-page landing, in English and Spanish, with the privacy policy, at https://huddlerecorder.nilovelez.com/ on GitHub Pages, like LadyQR's. How it looks, and why, is in [DESIGN.md](../DESIGN.md): always dark, one accent, details instead of whole slides.
 
 - `site/`: the pages, by hand. English at the root (`site/index.html`), Spanish in `site/es/`. Each page links to the other language and declares both with `hreflang`; there is no automatic redirect by browser language, so every URL always shows the same page.
 - The privacy policy is written once per language, in `PRIVACY.md` and `PRIVACY.es.md` (a translation; the English one prevails), and rendered into `/privacy/` and `/es/privacy/` through `site/privacy.template.html` and `site/es/privacy.template.html`.
-- `scripts/build-site.mjs` (Node, no dependencies) builds `_site/` (gitignored): it copies `site/`, the store screenshots from `store/images/` and the icon from `assets/`, and renders the privacy policies with a small Markdown converter.
+- `scripts/build-site.mjs` (Node, no dependencies) builds `_site/` (gitignored): it copies `site/`, the icon from `assets/` and the first store image (the preview social networks show), and renders the privacy policies with a small Markdown converter. It also replaces `%%key%%` in the pages with that message from `extension/_locales/`, so the controls shown on the website always say what the extension says.
 - `.github/workflows/pages.yml` builds and deploys it on every push to `main` that touches those files, or by hand from the Actions tab.
 - To test locally: `node scripts/build-site.mjs`, then serve `_site/` (for example `python3 -m http.server -d _site 8765 --bind 127.0.0.1`).
-- The screenshots are the store images for now; they are replaced with real ones in both places when they exist.
+- The three shots at the top (`site/img/shot-*.svg`) are drawings for now. Real captures, 16:9, replace them there and in the store.
 
-Setup, by Nilo: a CNAME record for `huddlerecorder` pointing to `nilovelez.github.io`; in the repository settings, Pages with "GitHub Actions" as the source and `huddlerecorder.nilovelez.com` as the custom domain, with HTTPS enforced; then run the Website workflow (or push). After that, change the homepage and privacy policy URLs in the store dashboard (`store/listing.md`).
+Setup, done by Nilo on 2026-12-21: a CNAME record for `huddlerecorder` pointing to `nilovelez.github.io`; in the repository settings, Pages with "GitHub Actions" as the source and `huddlerecorder.nilovelez.com` as the custom domain, with HTTPS enforced; then run the Website workflow (or push). After that, change the homepage and privacy policy URLs in the store dashboard (`store/listing.md`).
