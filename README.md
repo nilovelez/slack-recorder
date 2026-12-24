@@ -7,7 +7,7 @@ A Chrome extension that records a Slack huddle as one ready-to-publish video, co
 - a shared screen, large, with the presenter's camera in a corner;
 - everyone's audio, including yours.
 
-It was made so that WordPress meetup groups can hold their meetups in Slack huddles and publish the recording without a technical person or any editing, but it works with any Slack workspace.
+It was made so that anyone can hold their meetings in Slack and record them, with no editing and no technical skills. It works with any Slack workspace.
 
 Everything happens in your browser: the video is composed and recorded on your computer and saved to your Downloads folder. Nothing is sent anywhere.
 

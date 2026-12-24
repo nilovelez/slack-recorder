@@ -6,6 +6,7 @@ Huddle Recorder for Slack (formerly Slack Huddle Recorder), version 1.0.0: the C
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-24: New opening for the store descriptions (it repeated the summary shown above it), without mentioning meetup groups; README too.
 - 2026-12-24: Real video in the website's opening (Nilo's loops and slide). New promo tile and social images, one per language, around a video editor's timeline; screenshots 2 and 3 with the same pictures.
 - 2026-12-24: Store screenshots redone in English and Spanish, one idea each; Nilo chose four: record button, whole huddle, shared screen, saved on the computer.
 - 2026-12-24: Website redesigned (always dark, one accent, details instead of store slides) and `DESIGN.md` written. Later that day: new opening, official store badge, and shots that fade like the recorded video. Video loops and a WordPress picture still to come from Nilo.

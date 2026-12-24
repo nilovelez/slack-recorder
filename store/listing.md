@@ -6,7 +6,7 @@ Everything the Chrome Web Store developer dashboard asks for, ready to copy. The
 
 - **File:** `dist/slack-huddle-recorder-1.0.1.zip` (1.0.0 and 1.0.1 both approved on 2026-12-20)
 - **Store page:** https://chromewebstore.google.com/detail/huddle-recorder-for-slack/jhmnhdbcielbgmhknecbmccblclakeom
-- **Visibility (first release):** Unlisted (only people with the link can find and install it). Switch to Public after a meetup group has tried it.
+- **Visibility (first release):** Unlisted (only people with the link can find and install it). Switch to Public after a WordPress group has tried it.
 - **Distribution:** all regions.
 
 ## Store listing
@@ -22,12 +22,14 @@ Everything the Chrome Web Store developer dashboard asks for, ready to copy. The
 
 **Language:** English (Spanish is included through `_locales/es`; add a Spanish listing with the texts below).
 
+The store shows the summary right above the description, as if it were its first line: the description must not start by saying the same.
+
 ### Description (English)
 
 ```
-Record a Slack huddle as one ready-to-publish video, composed automatically.
+Hold your meetings in Slack and keep the recording: a class, a talk, your community or your team.
 
-Made so that meetup groups can hold their meetups in Slack huddles and publish the recording without a technical person or any editing. It works with any Slack workspace.
+Open the huddle in Chrome and press Record. When you finish, the video is in your Downloads folder, ready to publish. No editing, no technical skills, and it works with any Slack workspace.
 
 WHAT YOU GET
 • Everyone in a grid when nobody stands out.
@@ -59,9 +61,9 @@ Huddle Recorder for Slack is not created by, affiliated with, or supported by Sl
 ### Description (Spanish)
 
 ```
-Graba una junta (huddle) de Slack como un único vídeo listo para publicar, compuesto automáticamente.
+Haz tus reuniones en Slack y quédate con la grabación: una clase, una charla, tu comunidad o tu equipo.
 
-Pensada para que los grupos de meetup puedan hacer sus encuentros en juntas de Slack y publicar la grabación sin nadie técnico y sin editar. Funciona con cualquier espacio de trabajo de Slack.
+Abre la junta en Chrome y pulsa Grabar. Al terminar, tienes el vídeo en la carpeta Descargas, listo para publicar. No hay que editar nada ni tener conocimientos técnicos, y funciona con cualquier espacio de trabajo de Slack.
 
 QUÉ CONSIGUES
 • Todo el mundo en cuadrícula cuando nadie destaca.
