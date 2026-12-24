@@ -95,10 +95,11 @@ Huddle Recorder for Slack no ha sido creada por Slack Technologies, LLC, ni est�
 | Field | File |
 |---|---|
 | Store icon (128×128) | `extension/icons/icon-128.png` |
-| Screenshots (1280×800) | `store/images/screenshot-1-shots.png`, `screenshot-2-simple.png`, `screenshot-3-safe.png` |
+| Screenshots (1280×800), English | `store/images/en/`, `1-meeting.png` to `5-saved.png`, in that order |
+| Screenshots (1280×800), Spanish | `store/images/es/`, the same five |
 | Small promo tile (440×280) | `store/images/promo-small-440x280.png` |
 
-A screenshot of a real recording (a shared slide deck with the presenter's camera) would be a good first screenshot; it needs a demo huddle with content that can be shown publicly.
+The store shows the screenshots in a carousel about 590 px wide, with 90 px thumbnails: one idea, one short title and one big picture each. To change them, edit `store/src/slides.html`.
 
 ### Links
 

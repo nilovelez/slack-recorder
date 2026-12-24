@@ -68,6 +68,8 @@ Sentence case everywhere. No labels in capitals above headings.
 
 - **The store badge** (`site/img/chrome-web-store.png`). Google's official one, the variant with a border, for dark backgrounds, from the [branding guidelines](https://developer.chrome.com/docs/webstore/branding). It always links to the extension's page in the store. 206 px wide, never more: it is a button, not a banner. Rounded corners (10 px) and a shadow make it look like one, and it rises a little on hover. Google allows resizing it but not recoloring or translating it, and there is no Spanish version. The line about compatible browsers goes under it.
 
+- **The store screenshots** (`store/src/slides.html`). The store shows them about 590 px wide, less than half their size: one idea, a title of five words at most at 80 px, and one big picture. No paragraphs, no captions.
+
 ## Languages
 
 English at the root and Spanish in `es/`, with the same structure. Write each one, do not translate word for word. In Spanish a huddle is a "junta", as in Slack. Check both at every width: Spanish runs longer.

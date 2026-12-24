@@ -12,7 +12,7 @@
 //   site/es/privacy.template.html, where <!-- privacy --> marks the spot.
 // - The extension's texts are not written in the pages: %%key%% is replaced by
 //   the message of that name in extension/_locales/, in the page's language.
-// - The icon and the social image are copied from assets/ and store/images/,
+// - The icon and the social images are copied from assets/ and store/images/,
 //   so each image has a single source.
 //
 // No dependencies: the Markdown converter below covers only what the privacy
@@ -38,7 +38,8 @@ cpSync(src, out, {
 
 // Images that live elsewhere in the repository.
 const images = {
-  'store/images/screenshot-1-shots.png': 'img/social.png',
+  'store/images/en/1-meeting.png': 'img/social.png',
+  'store/images/es/1-meeting.png': 'img/social-es.png',
   'assets/icon.svg': 'img/icon.svg',
   'assets/icon-128.png': 'img/icon-128.png',
   'assets/icon-256.png': 'img/icon-256.png',

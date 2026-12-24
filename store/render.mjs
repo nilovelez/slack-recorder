@@ -1,39 +1,43 @@
-// Renders the Chrome Web Store images from store/src/*.html into store/images/.
+// Renders the Chrome Web Store images into store/images/: the five screenshots
+// (1280x800) of store/src/slides.html, in English (en/) and Spanish (es/), and
+// the small promo tile.
 //
 // Needs playwright-core and its Chromium (installed globally, linked here with
-// `npm link playwright-core`). The popup is the extension's own popup.html,
-// with chrome.i18n stubbed from _locales/en.
+// `npm link playwright-core`).
 //
 // Usage: node store/render.mjs
 import { chromium } from 'playwright-core';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const messages = JSON.parse(readFileSync(join(here, '../extension/_locales/en/messages.json'), 'utf8'));
-const texts = Object.fromEntries(Object.entries(messages).map(([key, value]) => [key, value.message]));
-
-const IMAGES = [
-  { src: '1-shots.html', out: 'screenshot-1-shots.png', width: 1280, height: 800 },
-  { src: '2-simple.html', out: 'screenshot-2-simple.png', width: 1280, height: 800 },
-  { src: '3-safe.html', out: 'screenshot-3-safe.png', width: 1280, height: 800 },
-  { src: 'promo-small.html', out: 'promo-small-440x280.png', width: 440, height: 280 },
-];
+const url = (name) => pathToFileURL(join(here, 'src', name)).href;
 
 const browser = await chromium.launch();
 try {
-  for (const image of IMAGES) {
-    const page = await browser.newPage({ viewport: { width: image.width, height: image.height } });
-    await page.addInitScript((strings) => {
-      window.chrome = { i18n: { getUILanguage: () => 'en', getMessage: (key) => strings[key] || '' } };
-    }, texts);
-    await page.goto(pathToFileURL(join(here, 'src', image.src)).href);
-    await page.waitForLoadState('networkidle');
-    await page.screenshot({ path: join(here, 'images', image.out) });
-    await page.close();
-    console.log('store/images/' + image.out);
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await page.goto(url('slides.html'));
+  for (const lang of ['en', 'es']) {
+    const messages = JSON.parse(readFileSync(join(here, '../extension/_locales', lang, 'messages.json'), 'utf8'));
+    await page.evaluate(([language, texts]) => {
+      document.documentElement.lang = language;
+      for (const el of document.querySelectorAll('[data-message]')) {
+        // "Saved to Downloads: $FILE$" without the file name.
+        el.textContent = texts[el.dataset.message].message.replace(/: \$FILE\$$/, '');
+      }
+    }, [lang, messages]);
+    mkdirSync(join(here, 'images', lang), { recursive: true });
+    for (const slide of await page.locator('.slide').all()) {
+      const file = join('images', lang, `${await slide.getAttribute('id')}.png`);
+      await slide.screenshot({ path: join(here, file) });
+      console.log(`store/${file}`);
+    }
   }
+  await page.setViewportSize({ width: 440, height: 280 });
+  await page.goto(url('promo-small.html'));
+  await page.screenshot({ path: join(here, 'images/promo-small-440x280.png') });
+  console.log('store/images/promo-small-440x280.png');
 } finally {
   await browser.close();
 }

@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- The five Chrome Web Store screenshots, one idea each. The store shows them
+     about 590 px wide, less than half their size, so: one short title and one
+     big picture, nothing else. See DESIGN.md. render.mjs photographs each
+     .slide in each language; data-message texts come from extension/_locales/. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: #fff;
+      }
+      .slide {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: 1280px;
+        height: 800px;
+        padding: 52px 0 56px;
+        overflow: hidden;
+        background: radial-gradient(circle at 80% 20%, #3b2a3e 0%, #1d1c1d 55%);
+      }
+      h1 {
+        margin: 0;
+        font-size: 80px;
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        text-align: center;
+        white-space: nowrap;
+      }
+      html[lang='en'] [data-lang='es'],
+      html[lang='es'] [data-lang='en'] {
+        display: none;
+      }
+      .shot {
+        width: 1000px;
+        height: 562px;
+        border-radius: 18px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+      .big {
+        justify-content: center;
+        gap: 90px;
+      }
+      .pill {
+        padding: 44px 88px;
+        border-radius: 999px;
+        font-size: 92px;
+        font-weight: 600;
+        line-height: 1.1;
+        white-space: nowrap;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+      .record {
+        background: #e01e5a;
+      }
+      .saved {
+        padding: 40px 64px;
+        background: #007a5a;
+        font-size: 72px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide" id="1-meeting">
+      <h1><span data-lang="en">Your whole huddle on video</span><span data-lang="es">Toda la junta en vídeo</span></h1>
+      <img class="shot" src="../../site/img/shot-grid.svg" alt="" />
+    </div>
+    <div class="slide" id="2-screen">
+      <h1><span data-lang="en">Shared screens go large</span><span data-lang="es">La pantalla, en grande</span></h1>
+      <img class="shot" src="../../site/img/shot-slides.svg" alt="" />
+    </div>
+    <div class="slide" id="3-speaker">
+      <h1><span data-lang="en">It follows who is talking</span><span data-lang="es">Sigue a quien habla</span></h1>
+      <img class="shot" src="../../site/img/shot-speaker.svg" alt="" />
+    </div>
+    <div class="slide big" id="4-button">
+      <h1><span data-lang="en">One button to record</span><span data-lang="es">Un botón para grabar</span></h1>
+      <div class="pill record" data-message="record"></div>
+    </div>
+    <div class="slide big" id="5-saved">
+      <h1><span data-lang="en">It stays on your computer</span><span data-lang="es">Se queda en tu ordenador</span></h1>
+      <div class="pill saved" data-message="savedTo"></div>
+    </div>
+  </body>
+</html>
