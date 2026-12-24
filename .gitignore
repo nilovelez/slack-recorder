@@ -4,5 +4,6 @@ dist/
 *.zip
 *.webm
 *.mp4
+!site/img/*.mp4
 .env
 _site/
