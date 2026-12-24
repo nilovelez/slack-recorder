@@ -1,7 +1,7 @@
 {
   "id": "nilovelez-slack-recorder",
   "title": "Huddle Recorder for Slack",
-  "description": "Chrome extension that records Slack huddles as one automatically composed video, so WordPress meetup groups can record without editing.",
+  "description": "Chrome extension that records Slack huddles as one automatically composed video, so anyone can record their meetings without editing.",
   "status": "active",
   "status_text": "Version 1.0.1 is on the Chrome Web Store (unlisted) and the website, now with real video, is live in English and Spanish. Next: a WordPress group tries it, then the listing goes public.",
   "last_update": "2026-12-24 19:08:30 +0100",
