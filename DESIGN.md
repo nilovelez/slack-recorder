@@ -7,7 +7,7 @@ The tokens live in `site/site.css`. If you change one, change it here too.
 ## Principles
 
 1. **Always dark.** Dark background, light text, on every page and image, whatever the system preference. There is no light version. `color-scheme: dark` is declared so native controls match.
-2. **One accent.** Salmon pink is for small signals: link underlines, step numbers, the shot that is on. Never for text: headings are white, in one color.
+2. **One accent.** Salmon pink is for signals: the timeline that plays at the top, step numbers, link underlines. Never for words: headings are white, in one color. Every screenful should have a touch of it, or the page goes flat.
 3. **Say it once.** A picture next to a text shows what the text cannot. Never place a picture that contains the text it sits beside, such as a whole store slide.
 4. **Show the detail, at a size you can read.** Crop to the panel or the button being explained. Text inside a picture is never smaller than the caption under it.
 5. **The content decides the layout.** Steps are a list, facts are a table, a promise is a big sentence. No grids of identical cards.
@@ -44,7 +44,7 @@ System fonts, no downloads: `system-ui, -apple-system, "Segoe UI", Roboto, "Helv
 
 | Element | Size | Weight |
 |---|---|---|
-| Page title | 40 to 72 px, line height 1.02, tracking -0.03em | 700 |
+| Page title | 40 to 50 px, each sentence on its own line, line height 1.05, tracking -0.03em | 700 |
 | Section heading | 30 to 46 px, line height 1.08, tracking -0.025em | 700 |
 | Step or list heading | 22 px | 700 |
 | Lead | 20 to 22 px | 400 |
@@ -62,11 +62,11 @@ Sentence case everywhere. No labels in capitals above headings.
 
 ## Pieces
 
-- **The director** (`.director`, top of the page). A video frame and the three situations that decide the shot. It plays in a loop, five seconds per shot, until the visitor chooses one. It works without JavaScript (radio buttons) and does not play with `prefers-reduced-motion`.
+- **The director** (`.director`, top of the page). A video frame and, under it, a timeline with the three situations that decide the shot; the salmon bar shows how much of each has played. It plays in a loop, five seconds per shot, until the visitor chooses one. It works without JavaScript (radio buttons) and does not play with `prefers-reduced-motion`.
 - **The extension's controls** (`.ui-*`). HTML copies of the real bar, reminder, panels and messages, a little larger than the originals, with a `--line` border so they stand out from the page, which is as dark as they are. Their texts are not written in the pages: `%%key%%` is replaced by the message of that name in `extension/_locales/`, in the language of the page, so they always match the extension.
 - **Drawings of the shots** (`site/img/shot-*.svg`). Placeholders until there are real captures. To replace one, change the file in the `<img>`; the captures must be 16:9.
 
-- **The store badge** (`site/img/chrome-web-store.png`). Google's official one, the variant with a border, for dark backgrounds, from the [branding guidelines](https://developer.chrome.com/docs/webstore/branding). It always links to the extension's page in the store. It can be resized keeping its proportions, but not recolored, cropped or translated; there is no Spanish version. The line about compatible browsers goes under it.
+- **The store badge** (`site/img/chrome-web-store.png`). Google's official one, the variant with a border, for dark backgrounds, from the [branding guidelines](https://developer.chrome.com/docs/webstore/branding). It always links to the extension's page in the store. 206 px wide, never more: it is a button, not a banner. Rounded corners (10 px) and a shadow make it look like one, and it rises a little on hover. Google allows resizing it but not recoloring or translating it, and there is no Spanish version. The line about compatible browsers goes under it.
 
 ## Languages
 

@@ -18,6 +18,7 @@
 // No dependencies: the Markdown converter below covers only what the privacy
 // policies use (headings, paragraphs, lists, bold, code, links).
 
+import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -73,6 +74,16 @@ for (const { markdown, template, page } of policies) {
   const body = renderMarkdown(readFileSync(join(root, markdown), 'utf8'));
   mkdirSync(dirname(join(out, page)), { recursive: true });
   writeFileSync(join(out, page), html.replace(marker, () => body));
+}
+
+// Browsers keep the stylesheet and the script for a while, and an old one with
+// a new page breaks it: the address changes when the content does.
+for (const page of ['index.html', 'es/index.html', 'privacy/index.html', 'es/privacy/index.html']) {
+  const html = readFileSync(join(out, page), 'utf8').replace(/(href|src)="([^":]*\/)?(site\.css|director\.js)"/g, (_, attribute, path = '', name) => {
+    const hash = createHash('sha256').update(readFileSync(join(out, name))).digest('hex').slice(0, 10);
+    return `${attribute}="${path}${name}?v=${hash}"`;
+  });
+  writeFileSync(join(out, page), html);
 }
 
 // GitHub Pages runs Jekyll unless this file exists.
