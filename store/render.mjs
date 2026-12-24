@@ -1,4 +1,4 @@
-// Renders the Chrome Web Store images into store/images/: the five screenshots
+// Renders the Chrome Web Store images into store/images/: the four screenshots
 // (1280x800) of store/src/slides.html, in English (en/) and Spanish (es/), and
 // the small promo tile.
 //

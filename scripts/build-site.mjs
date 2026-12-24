@@ -38,8 +38,8 @@ cpSync(src, out, {
 
 // Images that live elsewhere in the repository.
 const images = {
-  'store/images/en/1-meeting.png': 'img/social.png',
-  'store/images/es/1-meeting.png': 'img/social-es.png',
+  'store/images/en/2-meeting.png': 'img/social.png',
+  'store/images/es/2-meeting.png': 'img/social-es.png',
   'assets/icon.svg': 'img/icon.svg',
   'assets/icon-128.png': 'img/icon-128.png',
   'assets/icon-256.png': 'img/icon-256.png',

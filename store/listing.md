@@ -95,8 +95,8 @@ Huddle Recorder for Slack no ha sido creada por Slack Technologies, LLC, ni est�
 | Field | File |
 |---|---|
 | Store icon (128×128) | `extension/icons/icon-128.png` |
-| Screenshots (1280×800), English | `store/images/en/`, `1-meeting.png` to `5-saved.png`, in that order |
-| Screenshots (1280×800), Spanish | `store/images/es/`, the same five |
+| Screenshots (1280×800), English | `store/images/en/`, `1-button.png` to `4-saved.png`, in that order |
+| Screenshots (1280×800), Spanish | `store/images/es/`, the same four |
 | Small promo tile (440×280) | `store/images/promo-small-440x280.png` |
 
 The store shows the screenshots in a carousel about 590 px wide, with 90 px thumbnails: one idea, one short title and one big picture each. To change them, edit `store/src/slides.html`.
