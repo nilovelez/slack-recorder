@@ -6,7 +6,7 @@ Huddle Recorder for Slack (formerly Slack Huddle Recorder), version 1.0.0: the C
 
 Newest entries first. One per work session, brief.
 
-- 2026-12-24: Website redesigned (always dark, one accent, details instead of store slides) and `DESIGN.md` written. Real captures still to come.
+- 2026-12-24: Website redesigned (always dark, one accent, details instead of store slides) and `DESIGN.md` written. Later that day: new opening, official store badge, and shots that fade like the recorded video. Video loops and a WordPress picture still to come from Nilo.
 - 2026-12-21: Website written: one-page landing in English and Spanish plus the privacy policy, built by `scripts/build-site.mjs` and deployed to GitHub Pages by `pages.yml`.
 - 2026-12-20: Version 1.0.1 approved and live in the Chrome Web Store (unlisted).
 - 2026-12-20: Version 1.0.1 submitted to the Chrome Web Store; waiting for Google's review.

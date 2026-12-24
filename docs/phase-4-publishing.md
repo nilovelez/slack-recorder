@@ -28,7 +28,9 @@ Started on 2026-12-18. Goal: anyone can install the extension from the Chrome We
 - ~~Put the store link in the README~~: done on 2026-12-20.
 - ~~Upload version 1.0.1 to the store~~: submitted and approved on 2026-12-20.
 - ~~Website~~: live since 2026-12-21, redesigned on 2026-12-24, see below.
-- Real screenshots (a test huddle with several people and a shared slide deck) for the listing and the website.
+- Video loops for the shots at the top of the website, instead of the drawings: people listening in the grid, and one talking, full screen and in the corner of the slide. Nilo makes and compresses them; use the files as they come.
+- A real WordPress picture (such as an online meetup) for the "Made for the WordPress community" section, in the empty space on its right. Nilo provides it, with permission from the people in it.
+- New images for the store listing, once the loops exist.
 - Give it to a meetup group to try, then switch it to Public.
 
 ## Website
@@ -40,6 +42,6 @@ A one-page landing, in English and Spanish, with the privacy policy, at https://
 - `scripts/build-site.mjs` (Node, no dependencies) builds `_site/` (gitignored): it copies `site/`, the icon from `assets/` and the first store image (the preview social networks show), and renders the privacy policies with a small Markdown converter. It also replaces `%%key%%` in the pages with that message from `extension/_locales/`, so the controls shown on the website always say what the extension says.
 - `.github/workflows/pages.yml` builds and deploys it on every push to `main` that touches those files, or by hand from the Actions tab.
 - To test locally: `node scripts/build-site.mjs`, then serve `_site/` (for example `python3 -m http.server -d _site 8765 --bind 127.0.0.1`).
-- The three shots at the top (`site/img/shot-*.svg`) are drawings for now. Real captures, 16:9, replace them there and in the store.
+- The three shots at the top (`site/img/shot-*.svg`) are drawings for now, until Nilo's video loops arrive.
 
 Setup, done by Nilo on 2026-12-21: a CNAME record for `huddlerecorder` pointing to `nilovelez.github.io`; in the repository settings, Pages with "GitHub Actions" as the source and `huddlerecorder.nilovelez.com` as the custom domain, with HTTPS enforced; then run the Website workflow (or push). After that, change the homepage and privacy policy URLs in the store dashboard (`store/listing.md`).
