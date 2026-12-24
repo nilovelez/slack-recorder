@@ -231,6 +231,7 @@ figcaption {
 
 .frame {
   position: relative;
+  container-type: inline-size;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 12px;
@@ -238,14 +239,55 @@ figcaption {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 
-.frame img {
+.shot {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+
+.shot img,
+.shot video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  visibility: hidden;
-  transition: visibility 0s 0.4s;
+}
+
+/* The presenter's camera, over the slide. */
+.shot .corner {
+  inset: auto 2.5% 2.2% auto;
+  width: 23.75%;
+  height: 23.75%;
+  outline: 0.16cqw solid #000;
+}
+
+/* The names, as the extension draws them. They grow with the frame. */
+.shot span {
+  position: absolute;
+  left: 1.4cqw;
+  bottom: 1.4cqw;
+  padding: 0 1.3cqw;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 2.7cqw;
+  line-height: 4.2cqw;
+}
+
+.shot-grid span {
+  left: 3.7cqw;
+  bottom: 2.4cqw;
+  padding: 0 0.95cqw;
+  font-size: 2cqw;
+  line-height: 3.3cqw;
+}
+
+.shot-grid span:nth-of-type(even) {
+  left: 52cqw;
+}
+
+.shot-grid span:nth-of-type(-n + 2) {
+  bottom: 30.1cqw;
 }
 
 /* The same fade as in the video (transitionMs in extension/content/
@@ -671,7 +713,7 @@ section > h2 {
     scroll-behavior: auto;
   }
 
-  .director .frame img {
+  .director .shot {
     animation: none !important;
     transition: none;
   }

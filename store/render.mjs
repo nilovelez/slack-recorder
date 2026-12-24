@@ -1,6 +1,7 @@
 // Renders the Chrome Web Store images into store/images/: the four screenshots
-// (1280x800) of store/src/slides.html, in English (en/) and Spanish (es/), and
-// the small promo tile.
+// (1280x800) of store/src/slides.html and the image social networks show for
+// the website (1200x630), in English (en/) and Spanish (es/), and the small
+// promo tile.
 //
 // Needs playwright-core and its Chromium (installed globally, linked here with
 // `npm link playwright-core`).
@@ -33,6 +34,13 @@ try {
       await slide.screenshot({ path: join(here, file) });
       console.log(`store/${file}`);
     }
+  }
+  await page.setViewportSize({ width: 1200, height: 630 });
+  await page.goto(url('social.html'));
+  for (const lang of ['en', 'es']) {
+    await page.evaluate((language) => { document.documentElement.lang = language; }, lang);
+    await page.screenshot({ path: join(here, 'images', lang, 'social.png') });
+    console.log(`store/images/${lang}/social.png`);
   }
   await page.setViewportSize({ width: 440, height: 280 });
   await page.goto(url('promo-small.html'));

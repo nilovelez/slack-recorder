@@ -1,47 +1,60 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<!-- The small promo tile of the Chrome Web Store: the simple version of
+     social.html. The logo is dark gray, so it goes on a light background, and it
+     is never recolored. -->
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <style>
-      html,
       body {
-        margin: 0;
+        position: relative;
         width: 440px;
         height: 280px;
+        margin: 0;
         overflow: hidden;
         font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-        color: #fff;
-        background: radial-gradient(circle at 80% 20%, #3b2a3e 0%, #1d1c1d 60%);
+        color: #1d1c1d;
+        background: #f6f1e9;
       }
-      .tile {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        height: 100%;
-        padding: 0 34px;
-      }
-      img {
-        width: 72px;
-        height: 72px;
-        margin-bottom: 16px;
+      .logo {
+        position: absolute;
+        left: 26px;
+        top: 20px;
+        width: 68px;
       }
       h1 {
-        margin: 0 0 8px;
-        font-size: 30px;
-        line-height: 1.1;
-      }
-      p {
+        position: absolute;
+        left: 27px;
+        top: 98px;
         margin: 0;
-        font-size: 17px;
-        color: #d6d3d6;
+        font-size: 25px;
+        font-weight: 650;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+      .screen {
+        position: absolute;
+        left: 166px;
+        top: 22px;
+        width: 242px;
+        border: 4px solid #121212;
+        border-radius: 8px;
+        box-shadow: 0 22px 48px rgba(59, 42, 62, 0.32);
       }
     </style>
   </head>
   <body>
-    <div class="tile">
-      <img src="../../extension/icons/icon-128.png" alt="" />
-      <h1>Huddle Recorder for Slack</h1>
-      <p>Record Slack huddles as one composed video.</p>
-    </div>
+    <img class="logo" src="../../assets/icon.svg" alt="" />
+    <h1>Huddle<br />Recorder<br />for Slack</h1>
+    <div class="screen" data-shot="grid"></div>
+    <div data-timeline='{
+      "height": 90, "from": -12, "radius": 3,
+      "ruler": { "from": -6, "step": 8, "tick": 4 },
+      "video": { "top": 16, "height": 34 },
+      "audio": { "top": 55, "height": 24, "step": 3 },
+      "head": { "at": 236, "size": 15 },
+      "clips": [["speaker", 44], ["slide", 82], ["speaker", 34], ["grid", 121], ["speaker", 38], ["slide", 70], ["grid", 61], ["speaker", 40]]
+    }'></div>
+    <script src="pieces.js"></script>
   </body>
 </html>

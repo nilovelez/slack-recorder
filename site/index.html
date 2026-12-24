@@ -55,9 +55,18 @@
       <input type="radio" name="shot" id="shot-slides" checked>
       <input type="radio" name="shot" id="shot-speaker">
       <div class="frame">
-        <img class="shot-grid" src="img/shot-grid.svg" alt="Four participants in a grid. One has no camera and appears with her profile picture." width="1280" height="720">
-        <img class="shot-slides" src="img/shot-slides.svg" alt="A slide fills the frame, with the presenter's camera in the bottom right corner." width="1280" height="720">
-        <img class="shot-speaker" src="img/shot-speaker.svg" alt="One participant fills the whole frame, with his name in a corner." width="1280" height="720">
+        <div class="shot shot-grid" role="img" aria-label="Four participants in a grid, each with their name.">
+          <video src="img/grid.mp4" poster="img/grid.webp" width="1024" height="576" muted loop playsinline></video>
+          <span>Luis</span><span>Dani</span><span>Omar</span><span>Alex</span>
+        </div>
+        <div class="shot shot-slides" role="img" aria-label="A slide fills the frame, with the presenter's camera in the bottom right corner.">
+          <img src="img/slide.webp" alt="" width="1024" height="576">
+          <video class="corner" src="img/speaker.mp4" poster="img/speaker.webp" width="1024" height="576" muted loop playsinline></video>
+        </div>
+        <div class="shot shot-speaker" role="img" aria-label="One participant fills the whole frame, with his name in a corner.">
+          <video src="img/speaker.mp4" poster="img/speaker.webp" width="1024" height="576" muted loop playsinline></video>
+          <span>Luis</span>
+        </div>
       </div>
       <div class="cues">
         <label for="shot-grid"><b>The whole meeting</b> Everyone on screen, in a grid.</label>

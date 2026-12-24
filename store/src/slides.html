@@ -39,7 +39,6 @@
       }
       .shot {
         width: 1000px;
-        height: 562px;
         border-radius: 18px;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       }
@@ -73,15 +72,16 @@
     </div>
     <div class="slide" id="2-meeting">
       <h1><span data-lang="en">Your whole huddle on video</span><span data-lang="es">Toda la junta en vídeo</span></h1>
-      <img class="shot" src="../../site/img/shot-grid.svg" alt="" />
+      <div class="shot" data-shot="grid"></div>
     </div>
     <div class="slide" id="3-screen">
       <h1><span data-lang="en">Shared screens go large</span><span data-lang="es">La pantalla, en grande</span></h1>
-      <img class="shot" src="../../site/img/shot-slides.svg" alt="" />
+      <div class="shot" data-shot="slide"></div>
     </div>
     <div class="slide big" id="4-saved">
       <h1><span data-lang="en">It stays on your computer</span><span data-lang="es">Se queda en tu ordenador</span></h1>
       <div class="pill saved" data-message="savedTo"></div>
     </div>
+    <script src="pieces.js"></script>
   </body>
 </html>

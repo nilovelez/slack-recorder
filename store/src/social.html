@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- The image social networks show when the website is shared (Open Graph,
+     1200x630), one per language. The three shots of the recorded video over its
+     timeline; the large one is the shot under the playhead. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-weight: 650;
+        color: #1d1c1d;
+        background: #f6f1e9;
+      }
+      html[lang='en'] [data-lang='es'],
+      html[lang='es'] [data-lang='en'] {
+        display: none;
+      }
+      .brand {
+        position: absolute;
+        left: 56px;
+        top: 36px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 32px;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+      .brand img {
+        width: 92px;
+      }
+      h1 {
+        position: absolute;
+        right: 56px;
+        top: 44px;
+        margin: 0;
+        font-size: 34px;
+        font-weight: inherit;
+        line-height: 1.16;
+        letter-spacing: -0.025em;
+      }
+      .screen {
+        position: absolute;
+        top: 222px;
+        width: 314px;
+        border: 5px solid #121212;
+        border-radius: 10px;
+        box-shadow: 0 22px 48px rgba(59, 42, 62, 0.32);
+      }
+      .screen.on {
+        left: 404px;
+        top: 166px;
+        width: 380px;
+        border-width: 6px;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <img src="../../assets/icon.svg" alt="" />
+      <span>Huddle Recorder<br />for Slack</span>
+    </div>
+    <h1>
+      <span data-lang="en">Record the huddle.<br />The video comes out already edited.</span>
+      <span data-lang="es">Graba la junta.<br />El vídeo sale ya montado.</span>
+    </h1>
+    <div class="screen" style="left: 56px" data-shot="grid"></div>
+    <div class="screen on" data-shot="speaker"></div>
+    <div class="screen" style="right: 56px" data-shot="slide"></div>
+    <div data-timeline='{
+      "height": 184, "from": -20, "radius": 5,
+      "ruler": { "from": -40, "step": 14, "tick": 6, "codes": true },
+      "video": { "top": 34, "height": 64 },
+      "audio": { "top": 106, "height": 48, "step": 4 },
+      "head": { "at": 600, "size": 22 },
+      "clips": [["speaker", 70], ["grid", 228], ["speaker", 60], ["slide", 114], ["speaker", 74], ["grid", 60], ["speaker", 228], ["grid", 70], ["speaker", 54], ["slide", 228], ["grid", 114], ["speaker", 80]]
+    }'></div>
+    <script src="pieces.js"></script>
+  </body>
+</html>

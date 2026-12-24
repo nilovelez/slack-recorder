@@ -18,7 +18,7 @@ Started on 2026-12-18. Goal: anyone can install the extension from the Chrome We
 - `LICENSE`, `README.md`, `PRIVACY.md` at the repository root.
 - Name and version in the manifest and `_locales` (the Spanish summary was shortened to 128 characters: the Web Store limit is 132).
 - `store/listing.md`: every field of the developer dashboard (summary, descriptions in English and Spanish, category, single purpose, permission justifications, remote code, data usage, links).
-- `store/images/`: five 1280×800 screenshots in English and Spanish (redone on 2026-12-24, one idea each) and the 440×280 small promo tile, rendered from `store/src/*.html` with `node store/render.mjs` (Playwright). They use the drawings of the website and the extension's own texts, with no real people.
+- `store/images/`: four 1280×800 screenshots in English and Spanish (redone on 2026-12-24, one idea each), the 440×280 small promo tile and the website's social images, rendered from `store/src/*.html` with `node store/render.mjs` (Playwright). They use full-size frames of the website's videos (`store/src/img/`, stock footage edited by Nilo) and the extension's own texts.
 - `dist/slack-huddle-recorder-<version>.zip`, from `node scripts/build.mjs`.
 
 ## Still to do
@@ -28,9 +28,9 @@ Started on 2026-12-18. Goal: anyone can install the extension from the Chrome We
 - ~~Put the store link in the README~~: done on 2026-12-20.
 - ~~Upload version 1.0.1 to the store~~: submitted and approved on 2026-12-20.
 - ~~Website~~: live since 2026-12-21, redesigned on 2026-12-24, see below.
-- Video loops for the shots at the top of the website, instead of the drawings: people listening in the grid, and one talking, full screen and in the corner of the slide. Nilo makes and compresses them; use the files as they come.
+- ~~Video loops for the shots at the top of the website~~: done on 2026-12-24, with Nilo's files.
 - A real WordPress picture (such as an online meetup) for the "Made for the WordPress community" section, in the empty space on its right. Nilo provides it, with permission from the people in it.
-- Upload the new store screenshots (`store/images/en/` and `store/images/es/`) in the dashboard.
+- Upload the new store screenshots (`1-button.png` to `4-saved.png` in `store/images/en/` and `store/images/es/`) and the promo tile in the dashboard.
 - Give it to a meetup group to try, then switch it to Public.
 
 ## Website
@@ -39,9 +39,9 @@ A one-page landing, in English and Spanish, with the privacy policy, at https://
 
 - `site/`: the pages, by hand. English at the root (`site/index.html`), Spanish in `site/es/`. Each page links to the other language and declares both with `hreflang`; there is no automatic redirect by browser language, so every URL always shows the same page.
 - The privacy policy is written once per language, in `PRIVACY.md` and `PRIVACY.es.md` (a translation; the English one prevails), and rendered into `/privacy/` and `/es/privacy/` through `site/privacy.template.html` and `site/es/privacy.template.html`.
-- `scripts/build-site.mjs` (Node, no dependencies) builds `_site/` (gitignored): it copies `site/`, the icon from `assets/` and the first store image in each language (the preview social networks show), and renders the privacy policies with a small Markdown converter. It also replaces `%%key%%` in the pages with that message from `extension/_locales/`, so the controls shown on the website always say what the extension says.
+- `scripts/build-site.mjs` (Node, no dependencies) builds `_site/` (gitignored): it copies `site/`, the icon from `assets/` and the social image in each language (`store/images/*/social.png`, the preview social networks show), and renders the privacy policies with a small Markdown converter. It also replaces `%%key%%` in the pages with that message from `extension/_locales/`, so the controls shown on the website always say what the extension says.
 - `.github/workflows/pages.yml` builds and deploys it on every push to `main` that touches those files, or by hand from the Actions tab.
 - To test locally: `node scripts/build-site.mjs`, then serve `_site/` (for example `python3 -m http.server -d _site 8765 --bind 127.0.0.1`).
-- The three shots at the top (`site/img/shot-*.svg`) are drawings for now, until Nilo's video loops arrive.
+- The three shots at the top are Nilo's video loops and slide (`site/img/`), with the names and the presenter's camera placed in HTML.
 
 Setup, done by Nilo on 2026-12-21: a CNAME record for `huddlerecorder` pointing to `nilovelez.github.io`; in the repository settings, Pages with "GitHub Actions" as the source and `huddlerecorder.nilovelez.com` as the custom domain, with HTTPS enforced; then run the Website workflow (or push). After that, change the homepage and privacy policy URLs in the store dashboard (`store/listing.md`).
