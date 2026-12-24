@@ -1,10 +1,10 @@
 // Plays the three shots at the top of the page in a loop, until the visitor
 // chooses one. Without JavaScript, or with reduced motion, the page simply
-// stays on the slide.
+// stays on the shared screen.
 
 const SHOT_MS = 5000;
 const director = document.querySelector('.director');
-const shots = ['shot-grid', 'shot-speaker', 'shot-slides'].map((id) => document.getElementById(id));
+const shots = ['shot-grid', 'shot-slides', 'shot-speaker'].map((id) => document.getElementById(id));
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let current = 0;

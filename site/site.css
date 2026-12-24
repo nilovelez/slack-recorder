@@ -245,13 +245,25 @@ figcaption {
   height: 100%;
   object-fit: cover;
   visibility: hidden;
+  transition: visibility 0s 0.4s;
 }
 
-/* A straight cut, like the video: no fades. */
+/* The same fade as in the video (transitionMs in extension/content/
+   compositor.js): the new shot appears over the previous one, which stays
+   until it is covered. */
 #shot-grid:checked ~ .frame .shot-grid,
 #shot-speaker:checked ~ .frame .shot-speaker,
 #shot-slides:checked ~ .frame .shot-slides {
+  z-index: 1;
   visibility: visible;
+  transition: none;
+  animation: fade 0.4s linear;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
 }
 
 .cues {
@@ -657,5 +669,10 @@ section > h2 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .director .frame img {
+    animation: none !important;
+    transition: none;
   }
 }

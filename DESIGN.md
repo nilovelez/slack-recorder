@@ -62,7 +62,7 @@ Sentence case everywhere. No labels in capitals above headings.
 
 ## Pieces
 
-- **The director** (`.director`, top of the page). A video frame and, under it, a timeline with the three situations that decide the shot; the salmon bar shows how much of each has played. It plays in a loop, five seconds per shot, until the visitor chooses one. It works without JavaScript (radio buttons) and does not play with `prefers-reduced-motion`.
+- **The director** (`.director`, top of the page). A video frame and, under it, a timeline with the three situations that decide the shot; the salmon bar shows how much of each has played. The order is the whole meeting, a shared screen, one person talking. It plays in a loop, five seconds per shot, until the visitor chooses one. The shots change with the same fade as the recorded video: 400 ms, linear, the new one over the old one. It works without JavaScript (radio buttons) and does not play with `prefers-reduced-motion`.
 - **The extension's controls** (`.ui-*`). HTML copies of the real bar, reminder, panels and messages, a little larger than the originals, with a `--line` border so they stand out from the page, which is as dark as they are. Their texts are not written in the pages: `%%key%%` is replaced by the message of that name in `extension/_locales/`, in the language of the page, so they always match the extension.
 - **Drawings of the shots** (`site/img/shot-*.svg`). Placeholders until there are real captures. To replace one, change the file in the `<img>`; the captures must be 16:9.
 
