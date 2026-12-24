@@ -1,6 +1,6 @@
 // Plays the three shots at the top of the page in a loop, until the visitor
 // chooses one, and the videos in them. Without JavaScript, or with reduced
-// motion, the page simply stays on the shared screen, with still pictures.
+// motion, the page simply stays on the grid, with still pictures.
 
 const SHOT_MS = 5000;
 const director = document.querySelector('.director');
