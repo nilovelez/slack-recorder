@@ -48,7 +48,7 @@ for (const [from, to] of Object.entries(images)) {
 }
 
 // The extension's texts.
-const SAMPLE_FILE = 'huddle-meetup-2026-12-18-1900.mp4';
+const SAMPLE_FILE = 'huddle-community-2026-12-18-1900.mp4';
 for (const [page, locale] of [['index.html', 'en'], ['es/index.html', 'es']]) {
   const messages = JSON.parse(readFileSync(join(root, 'extension/_locales', locale, 'messages.json'), 'utf8'));
   const html = readFileSync(join(out, page), 'utf8').replace(/%%(\w+)%%/g, (_, key) => {

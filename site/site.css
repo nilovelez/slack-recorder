@@ -8,7 +8,6 @@
   --quiet: #d6d3d6;
   --line: rgba(255, 255, 255, 0.18);
   --accent: #ff4f6d;
-  --accent-ink: #1d1c1d;
 
   /* The extension's own colors inside Slack, only to reproduce its controls. */
   --ui-panel: #1d1c1d;
@@ -59,7 +58,7 @@ figure {
 
 h1,
 h2 {
-  font-weight: 800;
+  font-weight: 700;
   text-wrap: balance;
 }
 
@@ -73,12 +72,6 @@ h2 {
   font-size: clamp(1.875rem, 4.2vw, 2.875rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
-}
-
-h1 em,
-h2 em {
-  font-style: normal;
-  color: var(--accent);
 }
 
 p {
@@ -179,30 +172,21 @@ a:hover {
 }
 
 .get {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
   margin-top: 24px;
 }
 
-.button {
-  display: inline-block;
-  padding: 13px 28px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
+/* Google's badge: it can be resized, but not changed in any other way. */
+.store {
+  display: block;
 }
 
-.button:hover {
-  background: var(--ink);
-}
-
-.button:focus-visible {
-  border-radius: 999px;
+.store img {
+  display: block;
+  width: 248px;
+  height: auto;
 }
 
 .get small,
@@ -321,7 +305,7 @@ section > h2 {
 .steps > li::before {
   content: counter(step);
   font-size: 2.5rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.95;
   color: var(--accent);
 }

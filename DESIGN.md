@@ -7,7 +7,7 @@ The tokens live in `site/site.css`. If you change one, change it here too.
 ## Principles
 
 1. **Always dark.** Dark background, light text, on every page and image, whatever the system preference. There is no light version. `color-scheme: dark` is declared so native controls match.
-2. **One accent.** Salmon pink marks the one thing to look at in each area: the main button, a few words of a heading, the shot that is on. If two things compete in it, one is wrong.
+2. **One accent.** Salmon pink is for small signals: link underlines, step numbers, the shot that is on. Never for text: headings are white, in one color.
 3. **Say it once.** A picture next to a text shows what the text cannot. Never place a picture that contains the text it sits beside, such as a whole store slide.
 4. **Show the detail, at a size you can read.** Crop to the panel or the button being explained. Text inside a picture is never smaller than the caption under it.
 5. **The content decides the layout.** Steps are a list, facts are a table, a promise is a big sentence. No grids of identical cards.
@@ -22,8 +22,7 @@ The tokens live in `site/site.css`. If you change one, change it here too.
 | `--ink` | `#ffffff` | All text: headings, body, links |
 | `--quiet` | `#d6d3d6` | Captions and the footer only |
 | `--line` | `rgba(255, 255, 255, 0.18)` | Dividers |
-| `--accent` | `#ff4f6d` | Main button, highlighted words in headings, link underlines, the active shot, focus ring |
-| `--accent-ink` | `#1d1c1d` | Text on `--accent` |
+| `--accent` | `#ff4f6d` | Link underlines, step numbers, the active shot, focus ring |
 
 The background is `radial-gradient(circle at 80% 20%, var(--glow) 0%, var(--bg) 55%)`. On the website it is fixed to the window and the content scrolls over it, so there are no bands of different backgrounds.
 
@@ -34,10 +33,8 @@ Contrast (WCAG), against the lightest point of the gradient, `--glow`, and again
 | `--ink` | 13.2 | 17.0 | 4.5 |
 | `--quiet` | 8.9 | 11.4 | 4.5 |
 | `--accent` | 4.2 | 5.3 | 3 (large text and graphics) |
-| `--accent-ink` on `--accent` | 5.3 | 5.3 | 4.5 |
 
-- `--accent` is for large text and graphics, never for small text. Links are white with an accent underline.
-- Text on the accent is dark. White on it is only 3.2:1.
+- Links are white with an accent underline.
 
 The `--ui-*` tokens (red `#e01e5a`, green `#007a5a`, grays) are the extension's own colors inside Slack. Use them only to reproduce its controls, never for the page.
 
@@ -47,8 +44,8 @@ System fonts, no downloads: `system-ui, -apple-system, "Segoe UI", Roboto, "Helv
 
 | Element | Size | Weight |
 |---|---|---|
-| Page title | 40 to 72 px, line height 1.02, tracking -0.03em | 800 |
-| Section heading | 30 to 46 px, line height 1.08, tracking -0.025em | 800 |
+| Page title | 40 to 72 px, line height 1.02, tracking -0.03em | 700 |
+| Section heading | 30 to 46 px, line height 1.08, tracking -0.025em | 700 |
 | Step or list heading | 22 px | 700 |
 | Lead | 20 to 22 px | 400 |
 | Body | 18 px, line height 1.6, 62 characters at most | 400 |
@@ -58,16 +55,18 @@ Sentence case everywhere. No labels in capitals above headings.
 
 ## Shape and space
 
-- Radius: 12 px for pictures of the video, 8 px for the extension's panels, full for buttons.
+- Radius: 12 px for pictures of the video, 8 px for the extension's panels.
 - Sections are separated by space (72 to 144 px), not by boxes or background changes. Thin lines only divide rows of a list.
 - Shadows only under things that float in real life: the video frame and the extension's panels.
 - Content is 1120 px wide at most, with 24 px margins. Everything becomes one column under 820 px.
 
 ## Pieces
 
-- **The director** (`.director`, top of the page). A video frame and the three situations that decide the shot. It plays once, in under five seconds, and stops on the shared slide; from then on, the visitor chooses. It works without JavaScript (radio buttons) and does not play with `prefers-reduced-motion`.
+- **The director** (`.director`, top of the page). A video frame and the three situations that decide the shot. It plays in a loop, five seconds per shot, until the visitor chooses one. It works without JavaScript (radio buttons) and does not play with `prefers-reduced-motion`.
 - **The extension's controls** (`.ui-*`). HTML copies of the real bar, reminder, panels and messages, a little larger than the originals, with a `--line` border so they stand out from the page, which is as dark as they are. Their texts are not written in the pages: `%%key%%` is replaced by the message of that name in `extension/_locales/`, in the language of the page, so they always match the extension.
 - **Drawings of the shots** (`site/img/shot-*.svg`). Placeholders until there are real captures. To replace one, change the file in the `<img>`; the captures must be 16:9.
+
+- **The store badge** (`site/img/chrome-web-store.png`). Google's official one, the variant with a border, for dark backgrounds, from the [branding guidelines](https://developer.chrome.com/docs/webstore/branding). It always links to the extension's page in the store. It can be resized keeping its proportions, but not recolored, cropped or translated; there is no Spanish version. The line about compatible browsers goes under it.
 
 ## Languages
 
