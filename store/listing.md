@@ -105,7 +105,8 @@ The store shows the screenshots in a carousel about 590 px wide, with 90 px thum
 
 ### Links
 
-- **Homepage:** https://huddlerecorder.nilovelez.com/ (was the GitHub repository; change it in the dashboard once the website is live)
+- **Official URL:** https://huddlerecorder.nilovelez.com/ (not the developer's own site: on the live page this URL appeared both under the title and as the developer's "Website")
+- **Homepage:** https://huddlerecorder.nilovelez.com/
 - **Support:** https://github.com/nilovelez/slack-recorder/issues
 
 ## Privacy practices
@@ -139,7 +140,7 @@ Record a Slack huddle opened in Chrome as one automatically composed video (grid
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** https://huddlerecorder.nilovelez.com/privacy/ (was https://github.com/nilovelez/slack-recorder/blob/main/PRIVACY.md; change it in the dashboard once the website is live)
+**Privacy policy URL:** https://huddlerecorder.nilovelez.com/privacy/
 
 ## Account
 
