@@ -30,8 +30,8 @@ Started on 2026-12-18. Goal: anyone can install the extension from the Chrome We
 - ~~Website~~: live since 2026-12-21, redesigned on 2026-12-24, see below.
 - ~~Video loops for the shots at the top of the website~~: done on 2026-12-24, with Nilo's files.
 - A real WordPress picture (such as an online meetup) for the "Made for the WordPress community" section, in the empty space on its right. Nilo provides it, with permission from the people in it.
-- Upload the new store screenshots (`1-button.png` to `4-saved.png` in `store/images/en/` and `store/images/es/`) and the promo tile in the dashboard.
-- Give it to a meetup group to try, then switch it to Public.
+- ~~Upload the new store screenshots and texts~~: live, checked on 2026-12-27 in English and Spanish. Other languages (French, German and Japanese checked) show the English texts and screenshots.
+- ~~Switch it to Public~~: done by Nilo, noted on 2026-12-29.
 
 ## Website
 

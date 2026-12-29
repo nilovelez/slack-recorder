@@ -6,7 +6,7 @@ Everything the Chrome Web Store developer dashboard asks for, ready to copy. The
 
 - **File:** `dist/slack-huddle-recorder-1.0.1.zip` (1.0.0 and 1.0.1 both approved on 2026-12-20)
 - **Store page:** https://chromewebstore.google.com/detail/huddle-recorder-for-slack/jhmnhdbcielbgmhknecbmccblclakeom
-- **Visibility (first release):** Unlisted (only people with the link can find and install it). Switch to Public after a WordPress group has tried it.
+- **Visibility:** Public since late December 2026 (Unlisted at first).
 - **Distribution:** all regions.
 
 ## Store listing
